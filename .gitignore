@@ -1,0 +1,15 @@
+# Local agent / test workspaces
+.work*/
+
+# Personal screenshots and generated distribution copies
+截图/
+分发文件/
+
+# Tooling / OS noise
+.vs/
+bin/
+obj/
+*.user
+*.log
+Thumbs.db
+.DS_Store

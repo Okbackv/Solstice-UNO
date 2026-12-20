@@ -89,7 +89,7 @@ namespace SolsticeLanHost
             if (html == null || html.Length == 0) throw new ArgumentException("The imported HTML file is empty.");
             if (port < 1024 || port > 65535) throw new ArgumentException("Port must be between 1024 and 65535.");
             _html = html;
-            _htmlName = htmlName ?? "Solstice UNO v1.8.0.html";
+            _htmlName = htmlName ?? "Solstice UNO v1.9.1.html";
             _port = port;
             _roomCode = NormalizeRoom(roomCode);
             RoomCode = _roomCode;
@@ -416,7 +416,7 @@ namespace SolsticeLanHost
             Dictionary<string, object> d = new Dictionary<string, object>();
             d["ok"] = true;
             d["app"] = "solstice-lan";
-            d["version"] = "1.5.0";
+            d["version"] = "1.5.1";
             d["transport"] = "HTTP + WebSocket over TCP";
             d["room"] = _roomCode;
             d["wsPath"] = "/ws";
@@ -436,7 +436,7 @@ namespace SolsticeLanHost
             {
                 d["ok"] = _running;
                 d["app"] = "solstice-lan";
-                d["version"] = "1.5.0";
+                d["version"] = "1.5.1";
                 d["transport"] = "HTTP + WebSocket over TCP";
                 d["room"] = _roomCode;
                 d["hostConnected"] = _host != null;

@@ -4,9 +4,13 @@ using System.Diagnostics;
 using System.Drawing;
 using System.Drawing.Drawing2D;
 using System.IO;
+using System.Net;
+using System.Net.Http;
 using System.Reflection;
 using System.Text;
 using System.Threading;
+using System.Threading.Tasks;
+using System.Web.Script.Serialization;
 using System.Windows.Forms;
 using System.Text.RegularExpressions;
 
@@ -16,17 +20,17 @@ using System.Text.RegularExpressions;
 [assembly: AssemblyProduct("Solstice UNO · 至日优诺")]
 [assembly: AssemblyCopyright("Copyright © 回梦小依 (BackDream)")]
 [assembly: AssemblyTrademark("回梦小依 / BackDream")]
-[assembly: AssemblyVersion("1.5.0.0")]
-[assembly: AssemblyFileVersion("1.5.0.0")]
-[assembly: AssemblyInformationalVersion("1.5.0 · 回梦小依 (BackDream)")]
+[assembly: AssemblyVersion("1.5.1.0")]
+[assembly: AssemblyFileVersion("1.5.1.0")]
+[assembly: AssemblyInformationalVersion("1.5.1 · 回梦小依 (BackDream)")]
 
 namespace SolsticeLanHost
 {
     static class Program
     {
         public const string GameHtmlLegacyFileName = "Solstice UNO.html";
-        public const string GameHtmlExampleFileName = "Solstice UNO v1.8.0.html";
-        // Accept the legacy unversioned name and the versioned name (v1.8.0, 1.8.0, v2.3.1-beta, ...).
+        public const string GameHtmlExampleFileName = "Solstice UNO v1.9.1.html";
+        // Accept the legacy unversioned name and any versioned name (v1.9.1, 1.9.1, v2.3.1-beta, ...).
         static readonly Regex GameHtmlNamePattern = new Regex(
             @"^Solstice UNO(?:[ _.-]*v?(?<version>\d+(?:\.\d+){1,3})(?:[-+][0-9A-Za-z.-]+)?)?\.html$",
             RegexOptions.IgnoreCase | RegexOptions.CultureInvariant | RegexOptions.Compiled);
@@ -557,7 +561,7 @@ namespace SolsticeLanHost
             _chipProtocol.SetLook(Color.FromArgb(232, 245, 255), Color.FromArgb(41, 111, 178), Color.FromArgb(192, 222, 247));
             _chipProtocol.Anchor = AnchorStyles.Top | AnchorStyles.Right;
             Controls.Add(_chipProtocol);
-            Label byline = MakeLabel("v1.5.0 · 回梦小依 (BackDream)", 8.5F, FontStyle.Regular, Color.FromArgb(111, 143, 170), 652, 55, 222, 20, ContentAlignment.MiddleRight);
+            Label byline = MakeLabel("v1.5.1 · 回梦小依 (BackDream)", 8.5F, FontStyle.Regular, Color.FromArgb(111, 143, 170), 652, 55, 222, 20, ContentAlignment.MiddleRight);
             byline.Anchor = AnchorStyles.Top | AnchorStyles.Right;
             Controls.Add(byline);
 
@@ -708,7 +712,7 @@ namespace SolsticeLanHost
             card4.Controls.Add(logBox);
 
             // footer
-            Label footL = MakeLabel("© 2026 回梦小依 (BackDream) · Solstice LAN Host 1.5.0", 8.5F, FontStyle.Regular, Color.FromArgb(117, 144, 168), 27, 764, 360, 22, ContentAlignment.MiddleLeft);
+            Label footL = MakeLabel("© 2026 回梦小依 (BackDream) · Solstice LAN Host 1.5.1", 8.5F, FontStyle.Regular, Color.FromArgb(117, 144, 168), 27, 764, 360, 22, ContentAlignment.MiddleLeft);
             footL.Anchor = AnchorStyles.Bottom | AnchorStyles.Left;
             Controls.Add(footL);
             LinkLabel newsLink = new LinkLabel();
@@ -988,12 +992,12 @@ namespace SolsticeLanHost
             title.ForeColor = Color.FromArgb(23, 61, 97);
             title.AutoSize = false;
             title.Location = new Point(24, 18);
-            title.Size = new Size(560, 44);
+            title.Size = new Size(450, 44);
             title.BackColor = Color.Transparent;
             Controls.Add(title);
 
             Label sub = new Label();
-            sub.Text = "Solstice LAN Host v1.5.0 · 2026-12-20";
+            sub.Text = "Solstice LAN Host v1.5.1 · 2026-12-20";
             sub.Font = new Font("Segoe UI", 9.5F, FontStyle.Regular);
             sub.ForeColor = Color.FromArgb(91, 126, 155);
             sub.AutoSize = false;
@@ -1001,6 +1005,21 @@ namespace SolsticeLanHost
             sub.Size = new Size(560, 24);
             sub.BackColor = Color.Transparent;
             Controls.Add(sub);
+
+            LinkLabel check = new LinkLabel();
+            check.Text = "检查更新";
+            check.Font = new Font("Segoe UI", 9.5F, FontStyle.Bold);
+            check.AutoSize = true;
+            check.Location = new Point(596 - check.PreferredWidth, 21);
+            check.BackColor = Color.Transparent;
+            check.LinkColor = Color.FromArgb(40, 111, 177);
+            check.ActiveLinkColor = Color.FromArgb(27, 85, 143);
+            check.VisitedLinkColor = Color.FromArgb(40, 111, 177);
+            check.LinkBehavior = LinkBehavior.HoverUnderline;
+            check.Anchor = AnchorStyles.Top | AnchorStyles.Right;
+            check.Click += async (sender, e) => { await CheckForUpdatesAsync(check); };
+            Controls.Add(check);
+            check.BringToFront();
 
             RichTextBox box = new RichTextBox();
             box.ReadOnly = true;
@@ -1053,24 +1072,128 @@ namespace SolsticeLanHost
             };
         }
 
+        const string CurrentHostVersion = "1.5.1";
+        const string UpdateManifestApi = "https://api.github.com/repos/Okbackv/Solstice-UNO/contents/version.json?ref=main";
+        const string UpdateReleasesUrl = "https://github.com/Okbackv/Solstice-UNO/releases/latest";
+
+        async Task CheckForUpdatesAsync(LinkLabel trigger)
+        {
+            trigger.Enabled = false;
+            string previous = trigger.Text;
+            trigger.Text = "检查中…";
+            try
+            {
+                try { ServicePointManager.SecurityProtocol |= SecurityProtocolType.Tls12; } catch { /* keep system default */ }
+                string latestHost = null;
+                string releaseTag = null;
+                string sourceUrl = UpdateManifestApi;
+                string overrideUrl = Environment.GetEnvironmentVariable("SOLSTICE_UPDATE_MANIFEST_URL");
+                if (!string.IsNullOrWhiteSpace(overrideUrl))
+                {
+                    Uri parsedUri;
+                    if (!Uri.TryCreate(overrideUrl.Trim(), UriKind.Absolute, out parsedUri) || (parsedUri.Scheme != Uri.UriSchemeHttps && parsedUri.Scheme != Uri.UriSchemeHttp))
+                        throw new Exception("SOLSTICE_UPDATE_MANIFEST_URL 不是有效的 HTTP(S) 地址。");
+                    sourceUrl = parsedUri.AbsoluteUri;
+                }
+                using (HttpClient http = new HttpClient())
+                {
+                    http.Timeout = TimeSpan.FromSeconds(15);
+                    http.DefaultRequestHeaders.UserAgent.ParseAdd("SolsticeLanHost/" + CurrentHostVersion);
+                    http.DefaultRequestHeaders.Accept.ParseAdd("application/vnd.github+json");
+                    using (HttpResponseMessage res = await http.GetAsync(sourceUrl))
+                    {
+                        if (!res.IsSuccessStatusCode) throw new Exception("GitHub 返回 HTTP " + (int)res.StatusCode);
+                        string body = await res.Content.ReadAsStringAsync();
+                        JavaScriptSerializer ser = new JavaScriptSerializer();
+                        Dictionary<string, object> outer = ser.Deserialize<Dictionary<string, object>>(body);
+                        Dictionary<string, object> manifest = outer;
+                        object directHost;
+                        if (outer == null || !outer.TryGetValue("host", out directHost) || !(directHost is Dictionary<string, object>))
+                        {
+                            object contentObj;
+                            if (outer == null || !outer.TryGetValue("content", out contentObj) || contentObj == null) throw new Exception("返回的版本清单格式不正确。");
+                            string b64 = Convert.ToString(contentObj).Replace("\n", "").Replace("\r", "").Replace(" ", "");
+                            string manifestText = Encoding.UTF8.GetString(Convert.FromBase64String(b64));
+                            manifest = ser.Deserialize<Dictionary<string, object>>(manifestText);
+                        }
+                        Dictionary<string, object> host = manifest == null ? null : manifest["host"] as Dictionary<string, object>;
+                        if (host == null || host["version"] == null) throw new Exception("版本清单缺少 host 信息。");
+                        latestHost = Convert.ToString(host["version"]);
+                        releaseTag = manifest["releaseTag"] == null ? "" : Convert.ToString(manifest["releaseTag"]);
+                    }
+                }
+                if (CompareVersions(latestHost, CurrentHostVersion) <= 0)
+                {
+                    MessageBox.Show(this, "当前已是最新版本（Solstice LAN Host v" + CurrentHostVersion + "）。", "检查更新", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                }
+                else
+                {
+                    string url = UpdateReleasesUrl;
+                    if (!string.IsNullOrEmpty(releaseTag) && Regex.IsMatch(releaseTag, @"^[0-9A-Za-z._-]+$"))
+                        url = "https://github.com/Okbackv/Solstice-UNO/releases/tag/" + releaseTag;
+                    DialogResult go = MessageBox.Show(this, "发现新版本 Solstice LAN Host v" + latestHost + "！\n\n是否打开 GitHub Releases 页面查看并下载？", "检查更新", MessageBoxButtons.YesNo, MessageBoxIcon.Information);
+                    if (go == DialogResult.Yes) Process.Start(new ProcessStartInfo(url) { UseShellExecute = true });
+                }
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show(this, "暂时无法检查更新，请稍后再试。\n\n" + ex.Message, "检查更新", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+            }
+            finally
+            {
+                if (!IsDisposed) { trigger.Text = previous; trigger.Enabled = true; }
+            }
+        }
+
+        static int[] ParseVersion(string version)
+        {
+            string s = (version ?? "").Trim().TrimStart('v', 'V');
+            int end = 0;
+            while (end < s.Length && (char.IsDigit(s[end]) || s[end] == '.')) end++;
+            string[] parts = s.Substring(0, end).Split(new char[] { '.' }, StringSplitOptions.RemoveEmptyEntries);
+            List<int> nums = new List<int>();
+            foreach (string part in parts)
+            {
+                int n;
+                nums.Add(int.TryParse(part, out n) ? n : 0);
+            }
+            if (nums.Count == 0) nums.Add(0);
+            return nums.ToArray();
+        }
+
+        public static int CompareVersions(string a, string b)
+        {
+            int[] pa = ParseVersion(a), pb = ParseVersion(b);
+            int len = Math.Max(pa.Length, pb.Length);
+            for (int i = 0; i < len; i++)
+            {
+                int x = i < pa.Length ? pa[i] : 0, y = i < pb.Length ? pb[i] : 0;
+                if (x != y) return x > y ? 1 : -1;
+            }
+            return 0;
+        }
+
         static string HostNewsText()
         {
             return string.Join(Environment.NewLine, new string[] {
-                "本版更新（Solstice LAN Host v1.5.0）",
+                "本版更新（Solstice LAN Host v1.5.1）",
                 "",
-                "• 新增「更新公告」：窗口左下角可随时打开本说明，查看当前与往期版本。",
-                "• 掉线重连令牌转发：客人带 resumeToken 重新加入时，exe 会把令牌原样转给房主浏览器；房主浏览器据此把客人接回原座位。只使用已有 relay 内联消息，不新增端口或 HTTP 接口。",
-                "• 配套游戏升级到 v1.9.0：牌桌左下角 BGM / AUTHOR 双行彩色署名、顶栏「更新公告」、房主可设 5 / 10 / 15 / 20 秒掉线重连等待（默认 5 秒，等待期间牌局计时暂停）、多人结算后可回到等待房间继续下一局。",
-                "• 页眉、页脚、/api/config 与 /api/health 的版本同步为 1.5.0。",
+                "• 新增「检查更新」：在更新公告窗口右上角点「检查更新」，读取 GitHub 上公开的 version.json，把本程序的版本与最新房主版本逐段比较；发现新版可打开 GitHub Releases 页面查看并下载，当前已是最新也会明确提示。",
+                "• 检查更新只在你点击时联网访问 api.github.com，不自动下载、安装或执行任何文件；公告正文与下方问卷链接保持内置，离线时照常可看。",
+                "• 配套游戏 v1.9.1 同步新增「检查更新」按钮；本程序的页眉、页脚、/api/config、/api/health 与文件版本同步为 1.5.1。",
                 "",
                 "往期更新",
                 "",
+                "v1.5.0",
+                "• 新增「更新公告」窗口与底部常驻问卷调查链接；透传 resumeToken，支持客人短暂掉线后重连回原座位。",
+                "• 配套游戏 v1.9.0：BGM / AUTHOR 双行彩色署名、更新公告与问卷链接、5 / 10 / 15 / 20 秒掉线重连等待及局内计时暂停、多人结算后返回等待房间。",
+                "",
                 "v1.4.1",
-                "• 游戏 HTML 改名为带版本号的名字（当前为 Solstice UNO v1.9.0.html），exe 改为忽略文件名里的版本号；旧名 Solstice UNO.html 和其他合法版本号名字仍可导入。",
+                "• 游戏 HTML 改名为带版本号的名字（当前为 Solstice UNO v1.9.1.html），exe 改为忽略文件名里的版本号；旧名 Solstice UNO.html 和其他合法版本号名字仍可导入。",
                 "• GUI 启动时会自动挑选上次记住目录里版本号最高的合法游戏文件；显式 --html、拖入或浏览选择的文件按所选路径校验。",
                 "• 仍会拒绝 index.html 等不相关名字，12 MB 与 HTML 内容校验保持不变。",
                 "",
-                "说明：本公告随 exe 内置，不联网获取。版本一致性由游戏 HTML 负责，房主 exe 只转发版本与消息。"
+                "说明：本公告正文随 exe 内置。点击「检查更新」时会联网读取 GitHub 上的公开版本信息，不自动下载、安装或执行任何文件。版本一致性由游戏 HTML 负责，房主 exe 只转发版本与消息。"
             });
         }
     }

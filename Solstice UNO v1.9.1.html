@@ -9,7 +9,7 @@
 <meta name="publisher" content="回梦小依 (BackDream)">
 <meta name="copyright" content="Copyright © 回梦小依 (BackDream)">
 <meta name="application-name" content="Solstice UNO · 至日优诺">
-<meta name="version" content="1.9.0">
+<meta name="version" content="1.9.1">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%2360adf2'/%3E%3Crect x='17' y='11' width='30' height='42' rx='6' transform='rotate(-8 32 32)' fill='%23ffffff'/%3E%3Ccircle cx='32' cy='32' r='9' fill='%234b98e2'/%3E%3Cg stroke='%23ffffff' stroke-width='3' stroke-linecap='round'%3E%3Cpath d='M32 16v5M32 43v5M16 32h5M43 32h5'/%3E%3C/g%3E%3C/svg%3E">
 <title>Solstice UNO</title>
 <style>
@@ -1863,6 +1863,14 @@ html.no-animation .pill--timer.is-urgent{animation:none}
 .news-survey-link:hover{background:#f7fbff;border-color:rgba(53,130,202,.48);box-shadow:0 6px 16px rgba(69,135,190,.14)}
 .news-survey-link:focus-visible{outline:3px solid rgba(78,153,223,.32);outline-offset:2px}
 .news-survey-arrow{font-size:13px;line-height:1}
+.news-update-bar{display:flex;align-items:center;justify-content:space-between;gap:10px 14px;flex-wrap:wrap;margin-top:10px;padding:9px 12px;border-radius:14px;border:1px dashed rgba(91,145,191,.32);background:rgba(248,252,255,.72)}
+.news-update-copy{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap;min-width:0;flex:1 1 220px}
+.news-update-label{font-size:11px;font-weight:800;letter-spacing:.05em;color:#5b87ab;white-space:nowrap}
+.news-update-status{font-size:11.5px;line-height:1.5;color:#3e688b}
+.news-update-actions{display:flex;align-items:center;gap:7px;flex-wrap:wrap}
+.news-update-actions .btn{white-space:nowrap}
+.news-update-link[hidden]{display:none}
+.news-update-actions .btn[disabled]{opacity:.6;cursor:wait;transform:none}
 .news-foot{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-top:14px;color:#7993aa;font-size:11px;line-height:1.5}
 .lan-grace-row{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px 12px;margin:2px 0 1px;padding:8px 10px;border-radius:14px;border:1px solid rgba(86,140,187,.14);background:rgba(247,252,255,.72)}
 .lan-grace-label{display:inline-flex;align-items:center;gap:6px;font-size:11.5px;font-weight:700;color:#547590}
@@ -2118,7 +2126,7 @@ html.no-animation .pill--timer.is-urgent{animation:none}
 <script>
 (function () {
   'use strict';
-const APP_VERSION = "1.9.0";
+const APP_VERSION = "1.9.1";
 /* ==========================================================================
    SOLSTICE UNO — copy deck (简体中文 / English / 日本語)
    ========================================================================== */
@@ -2735,7 +2743,16 @@ const I18N = {
       "close": "知道了",
       "surveyTitle": "问卷调查",
       "surveyDesc": "你的体验和建议对我们很重要，欢迎填写。",
-      "surveyAria": "打开问卷调查（在新窗口）"
+      "surveyAria": "打开问卷调查（在新窗口）",
+      "updateLabel": "版本更新",
+      "updateHint": "检查 GitHub 上是否有更新版本",
+      "updateAction": "检查更新",
+      "updateCheckingAction": "检查中…",
+      "updateChecking": "正在连接 GitHub 检查最新版本…",
+      "updateCurrent": "已是最新版本（v{version}）",
+      "updateAvailable": "发现新版本 v{version}",
+      "updateError": "暂时无法检查更新，请稍后再试。",
+      "updateDownload": "前往下载"
     }
   },
   "en": {
@@ -3350,7 +3367,16 @@ const I18N = {
       "close": "Got it",
       "surveyTitle": "Survey",
       "surveyDesc": "Your experience and suggestions matter — we'd love to hear from you.",
-      "surveyAria": "Open the survey in a new window"
+      "surveyAria": "Open the survey in a new window",
+      "updateLabel": "Updates",
+      "updateHint": "Check GitHub for a newer version",
+      "updateAction": "Check for updates",
+      "updateCheckingAction": "Checking…",
+      "updateChecking": "Connecting to GitHub for the latest release…",
+      "updateCurrent": "You're up to date (v{version})",
+      "updateAvailable": "New version available: v{version}",
+      "updateError": "Couldn't check for updates right now. Please try again later.",
+      "updateDownload": "Get the update"
     }
   },
   "ja": {
@@ -3965,7 +3991,16 @@ const I18N = {
       "close": "了解",
       "surveyTitle": "アンケート",
       "surveyDesc": "ご意見・ご感想をお聞かせください。ぜひご協力お願いします。",
-      "surveyAria": "アンケートを新しいウィンドウで開く"
+      "surveyAria": "アンケートを新しいウィンドウで開く",
+      "updateLabel": "更新",
+      "updateHint": "GitHub に新しい版がないか確認します",
+      "updateAction": "アップデートを確認",
+      "updateCheckingAction": "確認中…",
+      "updateChecking": "GitHub に接続して最新版を確認しています…",
+      "updateCurrent": "最新版です（v{version}）",
+      "updateAvailable": "新しい版があります：v{version}",
+      "updateError": "現在アップデートを確認できません。しばらくしてから再度お試しください。",
+      "updateDownload": "ダウンロードへ"
     }
   }
 };
@@ -6815,7 +6850,33 @@ function chatLobbyBoxHTML() {
 }
 const NEWS_SEEN_STORAGE_KEY = "solstice-uno.news-seen";
 const SURVEY_URL = "https://v.wjx.cn/vm/YYHQQ9v.aspx";
+const UPDATE_REPO = "Okbackv/Solstice-UNO";
+const UPDATE_LATEST_RELEASE_API = "https://api.github.com/repos/Okbackv/Solstice-UNO/releases/latest";
+const UPDATE_RELEASES_URL = "https://github.com/Okbackv/Solstice-UNO/releases/latest";
+const UPDATE_TIMEOUT_MS = 12000;
+let newsUpdateState = { status: "idle", latest: "", url: "" };
 const NEWS_ITEMS = [
+  {
+    version: "1.9.1", date: "2026-12-20",
+    title: { zh: "检查更新", en: "Check for updates", ja: "アップデートを確認" },
+    items: {
+      zh: [
+        "「更新公告」底部新增「检查更新」按钮：点击后查询 GitHub 上的最新正式版本，与当前版本逐段比较。",
+        "有新版本时会显示「前往下载」，点击在浏览器打开 GitHub Releases 页面；当前已是最新时也会明确提示。",
+        "检查更新只在你点击按钮时联网（访问 api.github.com 的公开 Releases 接口），不会自动下载、安装或执行任何文件；离线或检查失败时内置公告照常可看。"
+      ],
+      en: [
+        "A new Check for updates button sits at the bottom of What's new. Click it to ask GitHub for the latest stable release and compare it with your version.",
+        "When a newer version exists, Get the update opens the GitHub Releases page in your browser; if you're up to date, the panel says so.",
+        "The check only contacts the public GitHub Releases API (api.github.com) when you click. It never downloads, installs or runs files automatically; the built-in notes remain fully available offline."
+      ],
+      ja: [
+        "「更新情報」の下部に「アップデートを確認」ボタンを追加しました。クリックすると GitHub の最新安定版を取得し、現在の版と比較します。",
+        "新しい版がある場合は「ダウンロードへ」を表示し、ブラウザーで GitHub Releases を開きます。最新の場合は、そのことを表示します。",
+        "確認はボタンを押したときだけ公開 GitHub Releases API（api.github.com）へ接続します。ファイルの自動ダウンロード・インストール・実行は行いません。オフラインでも内蔵の更新情報は読めます。"
+      ]
+    }
+  },
   {
     version: "1.9.0", date: "2026-12-20",
     title: { zh: "重连守护 · 双色署名 · 等待房间", en: "Reconnect care, colourful credits & a proper waiting room", ja: "再接続のぬくもり・彩りのクレジット・待機ルーム" },
@@ -6887,6 +6948,67 @@ function updateNewsBadge() {
   els.btnNews.setAttribute("aria-label", label);
   els.btnNews.title = label;
 }
+function compareAppVersions(a, b) {
+  const pa = String(a || "").replace(/^v/i, "").split(".").map(function (x) { const n = parseInt(x, 10); return isFinite(n) ? n : 0; });
+  const pb = String(b || "").replace(/^v/i, "").split(".").map(function (x) { const n = parseInt(x, 10); return isFinite(n) ? n : 0; });
+  const len = Math.max(pa.length, pb.length);
+  for (let i = 0; i < len; i++) {
+    const x = pa[i] || 0, y = pb[i] || 0;
+    if (x !== y) return x > y ? 1 : -1;
+  }
+  return 0;
+}
+function newsUpdateStatusText() {
+  const st = newsUpdateState || { status: "idle" };
+  if (st.status === "checking") return t("news.updateChecking");
+  if (st.status === "latest") return t("news.updateCurrent", { version: st.latest });
+  if (st.status === "available") return t("news.updateAvailable", { version: st.latest });
+  if (st.status === "error") return t("news.updateError");
+  return t("news.updateHint");
+}
+function newsUpdateBarHTML() {
+  const st = newsUpdateState || { status: "idle" };
+  const busy = st.status === "checking";
+  const available = st.status === "available" && /^https:\/\/github\.com\/Okbackv\/Solstice-UNO\/releases(?:\/|$)/.test(String(st.url || ""));
+  const linkUrl = available ? st.url : UPDATE_RELEASES_URL;
+  return '<div class="news-update-bar"><div class="news-update-copy"><span class="news-update-label">' + escHTML(t("news.updateLabel")) + '</span><span class="news-update-status" id="newsUpdateStatus" role="status" aria-live="polite">' + escHTML(newsUpdateStatusText()) + '</span></div><div class="news-update-actions"><button type="button" class="btn btn-ghost btn-sm" id="btnNewsUpdate" data-action="check-update"' + (busy ? ' disabled aria-busy="true"' : "") + '><span>' + escHTML(t(busy ? "news.updateCheckingAction" : "news.updateAction")) + '</span></button><a class="btn btn-primary btn-sm news-update-link" id="newsUpdateLink" href="' + escHTML(linkUrl) + '" target="_blank" rel="noopener noreferrer"' + (available ? "" : " hidden") + '>' + escHTML(t("news.updateDownload")) + ' ↗</a></div></div>';
+}
+function refreshNewsUpdateBar() {
+  if (!hasModal("modal-news")) return;
+  const layer = layerFor("modal-news");
+  const bar = layer && layer.querySelector(".news-update-bar");
+  if (!bar) return;
+  const holder = document.createElement("div");
+  holder.innerHTML = newsUpdateBarHTML();
+  const next = holder.firstElementChild;
+  if (next) bar.replaceWith(next);
+}
+async function checkSolsticeUpdates() {
+  if (newsUpdateState && newsUpdateState.status === "checking") return;
+  newsUpdateState = { status: "checking", latest: "", url: "" };
+  refreshNewsUpdateBar();
+  try {
+    const ctrl = new AbortController();
+    const timer = setTimeout(function () { ctrl.abort(); }, UPDATE_TIMEOUT_MS);
+    let res;
+    try {
+      res = await fetch(UPDATE_LATEST_RELEASE_API, { headers: { "Accept": "application/vnd.github+json" }, cache: "no-store", signal: ctrl.signal });
+    } finally {
+      clearTimeout(timer);
+    }
+    if (!res.ok) throw new Error("GitHub HTTP " + res.status);
+    const data = await res.json();
+    const tag = String((data && data.tag_name) || "").replace(/^v/i, "").trim();
+    if (!/^\d+(?:\.\d+)*(?:[-+][0-9A-Za-z.-]+)?$/.test(tag)) throw new Error("Invalid release tag");
+    const releaseUrl = (data && typeof data.html_url === "string" && /^https:\/\/github\.com\/Okbackv\/Solstice-UNO\/releases(?:\/|$)/.test(data.html_url)) ? data.html_url : UPDATE_RELEASES_URL;
+    if (compareAppVersions(tag, APP_VERSION) > 0) newsUpdateState = { status: "available", latest: tag, url: releaseUrl };
+    else newsUpdateState = { status: "latest", latest: tag, url: releaseUrl };
+  } catch (err) {
+    newsUpdateState = { status: "error", latest: "", url: "" };
+    try { console.warn("Solstice update check failed:", err); } catch (e) { /* ignore */ }
+  }
+  refreshNewsUpdateBar();
+}
 function renderNewsCard() {
   if (!hasModal("modal-news")) return;
   const layer = layerFor("modal-news");
@@ -6909,6 +7031,7 @@ function renderNewsCard() {
     '<button type="button" class="icon-btn" data-action="close-news" aria-label="' + closeLabel + '" title="' + closeLabel + '">' + icon("close") + "</button></div>" +
     '<div class="news-list">' + list + "</div>" +
     '<div class="news-survey"><div class="news-survey-info"><span class="news-survey-icon">' + icon("survey") + '</span><div><strong>' + escHTML(t("news.surveyTitle")) + '</strong><span>' + escHTML(t("news.surveyDesc")) + '</span></div></div><a class="news-survey-link" href="' + SURVEY_URL + '" target="_blank" rel="noopener noreferrer" aria-label="' + escHTML(t("news.surveyAria")) + '"><span>' + escHTML(SURVEY_URL) + '</span><span class="news-survey-arrow" aria-hidden="true">↗</span></a></div>' +
+    newsUpdateBarHTML() +
     '<div class="news-foot"><span>' + escHTML(t("news.foot", { version: APP_VERSION })) + '</span><button type="button" class="btn btn-primary btn-sm" data-action="close-news" data-autofocus><span>' + escHTML(t("news.close")) + "</span></button></div>";
 }
 
@@ -7606,6 +7729,9 @@ function handleAction(action, el) {
     case "close-news":
       closeModalById("modal-news");
       break;
+    case "check-update":
+      checkSolsticeUpdates();
+      break;
     case "close-chat":
       closeModalById("modal-chat");
       break;
@@ -7890,6 +8016,8 @@ function setupDebug() {
     get stats() { return stats; },
     get ui() { return ui; },
     APP_VERSION: APP_VERSION,
+    getNewsUpdateState: function () { return Object.assign({}, newsUpdateState); },
+    checkSolsticeUpdates: checkSolsticeUpdates,
     Sound: Sound,
     Music: Music,
     Chat: Chat,

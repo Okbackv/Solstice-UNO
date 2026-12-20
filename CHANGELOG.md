@@ -2,6 +2,25 @@
 
 本项目采用「文件名带版本号」的发布方式：游戏 `Solstice UNO v<版本>.html`，房主程序 `SolsticeLanHost v<版本>.exe`。
 
+## v1.9.1 · 2026-12-20
+
+### 游戏
+- 「更新公告」底部新增三语「检查更新」栏：点击后访问 GitHub 公开的 Releases API，读取最新正式版 `tag_name` 与本地 `APP_VERSION` 按数字段比较。
+- 已是最新版本会明确提示；发现新版本会显示「前往下载」按钮，点击在新窗口打开 GitHub Releases 页面。只在你点击时联网，不自动下载、安装或执行文件；离线或失败时内置公告照常可看。
+- 更新公告顶部新增 v1.9.1 条目；版本字段同步为 1.9.1。
+
+### 房主程序
+- 更新公告窗口右上角新增「检查更新」：读取 GitHub 上的公开 `version.json`（GitHub Contents API，自动解码 base64），比较 `host.version` 与当前程序版本。
+- 已是最新 / 发现新版 / 暂时无法检查均有明确提示；发现新版可选择打开 GitHub Releases 页面，不自动下载或执行文件。
+- 支持环境变量 `SOLSTICE_UPDATE_MANIFEST_URL` 指向自定义清单（镜像 / 测试；支持 GitHub Contents API 结构或直接 manifest JSON）。
+- 页眉、页脚、关于 / 公告窗口、Assembly 版本、`/api/config` 与 `/api/health` 同步为 1.5.1；默认示例文件名更新为 `Solstice UNO v1.9.1.html`。
+
+### 发布文件
+| 文件 | 大小 | SHA-256 |
+| --- | --- | --- |
+| `Solstice UNO v1.9.1.html` | 6,928,058 字节 | `866f30e6b25d44dff621bab36c1e872ee97366c6cbadc6b79ced7bc62567a01c` |
+| `SolsticeLanHost v1.5.1.exe` | 807,424 字节 | `ede7e4abe4decabeea18868802079d5b832ae63e43404618d27d4c566f27d165` |
+
 ## v1.9.0 · 2026-12-20
 
 ### 游戏

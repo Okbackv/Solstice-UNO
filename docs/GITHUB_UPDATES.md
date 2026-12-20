@@ -1,86 +1,69 @@
-# 发布与 GitHub 更新检查约定
+# 更新检查与发布说明
 
-本目录（`Github开源/`）是 GitHub 仓库 **https://github.com/Okbackv/Solstice-UNO** 的根目录内容（默认分支 `main`）。本文记录首次发布、后续版本发布，以及之后游戏 / 房主程序接入 GitHub 更新检查时的约定。
+本目录（`Github开源/`）是 GitHub 仓库 **https://github.com/Okbackv/Solstice-UNO** 的根目录内容（默认分支 `main`）。本文记录当前已接入的更新检查、清单格式和后续发版步骤。
 
-> 当前构建（v1.9.0 / v1.5.0）的「更新公告」是内置在 HTML / exe 里的静态说明，**尚未内置自动检查更新**。下面是为下一阶段接入更新检查准备的文件和约定。
-
-## 0. 已确定的仓库信息
+## 1. 仓库与清单
 
 | 项 | 值 |
 | --- | --- |
-| 仓库 | `Okbackv/Solstice-UNO` |
+| 仓库 | `Okbackv/Solstice-UNO`（公开） |
 | 地址 | https://github.com/Okbackv/Solstice-UNO |
 | 默认分支 | `main` |
-| 仓库状态 | 公开仓库，默认分支 `main`；首个 Release `v1.9.0` 已发布，main 已推送 |
-| 作者 | 回梦小依 (BackDream) / GitHub 用户名 `Okbackv` |
+| 游戏版本 | `1.9.1`（`APP_VERSION`） |
+| 房主程序版本 | `1.5.1`（exe 版本） |
 | 许可证 | MIT，覆盖仓库全部内容（含 `BGM/` 源 MP3 与 `previews/` 截图） |
-| 当前发布标签 | `v1.9.0` |
 | 常驻问卷 | https://v.wjx.cn/vm/YYHQQ9v.aspx |
 
-`version.json` 已写入仓库地址与下面这些接口：
+[`version.json`](../version.json) 是机器可读清单，包含 `releaseTag`、`game` / `host` 的版本、仓库内文件名 `file`、Release 附件名 `releaseAsset`、字节数与 SHA-256，以及：
 
 - Releases API：`https://api.github.com/repos/Okbackv/Solstice-UNO/releases/latest`
-- 当前清单（raw）：`https://raw.githubusercontent.com/Okbackv/Solstice-UNO/main/version.json`（本机网络对 `raw.githubusercontent.com` 可能不可达，可改用 GitHub Contents API 读取）
+- 清单地址（raw）：`https://raw.githubusercontent.com/Okbackv/Solstice-UNO/main/version.json`（部分网络可能不可达，程序改用 Contents API）
+- 清单地址（GitHub Contents API）：`https://api.github.com/repos/Okbackv/Solstice-UNO/contents/version.json?ref=main`
 - Release 附件基础地址：`https://github.com/Okbackv/Solstice-UNO/releases/download/`
-- **附件名注意**：GitHub Release 会把上传文件名中的空格规范成点号；仓库里仍保留带空格的原始文件名。`version.json` 用 `file` 表示仓库路径，用 `releaseAsset` 表示 Release 附件实际名称。
+
+**附件名注意**：GitHub Release 会把上传文件名里的空格规范为点号，仓库内仍保留带空格的原始名称。`version.json` 中 `file` 是仓库路径，`releaseAsset` 是 Releases 里的实际附件名。
 
 | 组件 | 仓库内文件 `file` | Release 附件 `releaseAsset` | 大小 / SHA-256 |
 | --- | --- | --- | --- |
-| 游戏 v1.9.0 | `Solstice UNO v1.9.0.html` | `Solstice.UNO.v1.9.0.html` | 6,919,423 字节 / `13135d5e…27a1a7` |
-| 房主 v1.5.0 | `lan-host/SolsticeLanHost v1.5.0.exe` | `SolsticeLanHost.v1.5.0.exe` | 799,744 字节 / `23c9aa28…1df995` |
+| 游戏 v1.9.1 | `Solstice UNO v1.9.1.html` | `Solstice.UNO.v1.9.1.html` | 6,928,058 字节 / `866f30e6b25d44dff621bab36c1e872ee97366c6cbadc6b79ced7bc62567a01c` |
+| 房主 v1.5.1 | `lan-host/SolsticeLanHost v1.5.1.exe` | `SolsticeLanHost.v1.5.1.exe` | 807,424 字节 / `ede7e4abe4decabeea18868802079d5b832ae63e43404618d27d4c566f27d165` |
 
-v1.9.0 附件实际地址：
+## 2. 已实现的更新检查
 
-- 游戏：`https://github.com/Okbackv/Solstice-UNO/releases/download/v1.9.0/Solstice.UNO.v1.9.0.html`
-- 房主：`https://github.com/Okbackv/Solstice-UNO/releases/download/v1.9.0/SolsticeLanHost.v1.5.0.exe`
+### 游戏（`Solstice UNO v1.9.1.html`）
 
-## 1. 首次提交与发布
+- 入口：「更新公告」弹窗底部的「检查更新」栏（三语：检查更新 / Check for updates / アップデートを確認）。
+- 用户点击后：`fetch("https://api.github.com/repos/Okbackv/Solstice-UNO/releases/latest", { headers: { Accept: "application/vnd.github+json" }, cache: "no-store" })`，12 秒超时。
+- 读取 `tag_name`，去掉前缀 `v` 后与 `APP_VERSION` 按数字段逐段比较：
+  - 远程较新 → 状态「发现新版本 v…」并显示「前往下载」按钮，`target="_blank"` 打开 GitHub Release 页面（只接受 `https://github.com/Okbackv/Solstice-UNO/releases…`）。
+  - 远程相同或较旧 → 「已是最新版本（v…）」。
+  - 离线 / 超时 / 非 2xx / 返回格式异常 → 「暂时无法检查更新，请稍后再试。」，内置公告照常可看。
+- 只有点击时联网；不自动检查、不自动下载、不自动安装或执行任何文件；不加载外部脚本、样式、字体或图片。唯一常驻外链仍是公告底部的问卷 `<a href>`。
 
-1. 仓库根目录内容已推送到 `main`，标签 `v1.9.0` 与 Release `v1.9.0` 已创建，两个附件已上传（状态 `uploaded`）。
-2. 下次发版时，在 GitHub 新建 Release（标签如 `v1.10.0`），上传 `Solstice.UNO.v1.10.0.html` / `SolsticeLanHost.v1.6.0.exe` 这类用点号代替空格的名字（或上传带空格名称后读取 GitHub 返回的实际 `name`，在 `version.json` 的 `releaseAsset` 中记录）；Release 附件名不必与仓库文件名相同。
-3. Release 正文可直接取 `CHANGELOG.md` 中对应版本一节。
-4. 仓库里的 `version.json` 必须与 Release 附件和文件实际内容保持一致；当前值：
-   - 游戏仓库文件 `Solstice UNO v1.9.0.html` / Release `Solstice.UNO.v1.9.0.html`：6,919,423 字节，SHA-256 `13135d5e8d3edea9146a2477b5db1dea0cca668446029f8d8434829eca27a1a7`
-   - 房主仓库文件 `lan-host/SolsticeLanHost v1.5.0.exe` / Release `SolsticeLanHost.v1.5.0.exe`：799,744 字节，SHA-256 `23c9aa28a5a1a38a89f98b979542e083f6cdea47ce20e15a2380508cab1df995`
+### 房主程序（`SolsticeLanHost v1.5.1.exe`）
 
-## 2. 后续发版步骤
+- 入口：「更新公告」窗口右上角的「检查更新」链接。
+- 用户点击后：`HttpClient`（15 秒超时，UA `SolsticeLanHost/1.5.1`，`Accept: application/vnd.github+json`）请求 `https://api.github.com/repos/Okbackv/Solstice-UNO/contents/version.json?ref=main`；解码返回的 base64 `content`，解析 `host.version` 并与当前程序版本（常量 `CurrentHostVersion = "1.5.1"`）按数字段比较。
+- 远程较新 → 弹窗告知 `Solstice LAN Host vX.Y.Z`，询问是否打开该 `releaseTag` 的 GitHub Releases 页面（默认浏览器）；选择「否」不会做任何事。
+- 同一或较旧 → 「当前已是最新版本（Solstice LAN Host v1.5.1）。」；失败 → 「暂时无法检查更新，请稍后再试」及简短错误原因。
+- 不自动下载、不覆盖 exe、不执行下载的文件；公告正文与问卷入口仍内置，离线可读。
+- **镜像 / 测试覆盖**：可设环境变量 `SOLSTICE_UPDATE_MANIFEST_URL` 为自定义 HTTP(S) 地址；该地址可返回 GitHub Contents API 的 `{content: base64}` 结构，或直接返回 manifest JSON。设置后只影响房主程序的检查更新请求。未设置时默认请求上面的 GitHub API。
+- 构建机测试提示：本机 .NET Framework 的 OS TLS 调用 GitHub 出现 `SEC_E_NO_CREDENTIALS`，因此房主程序的功能测试使用本地 HTTP 清单验证了「已是最新」「发现新版本」「请求失败」三条路径；正常 Windows 环境未设置覆盖变量时走默认 GitHub API。
 
-1. 修改游戏：`APP_VERSION`、`<meta name="version">`、`NEWS_ITEMS` 顶部新增本版公告、`CHANGELOG.md`；同步改 `version.json` 的 `releaseTag` / `game.version` / 文件名 / 大小 / SHA-256。
-2. 修改房主程序（如需要）：`build.ps1` 的 `$version`、`Program.cs` 的 Assembly 版本 / 页眉页脚 / `NewsForm` 公告正文、`LanServer.cs` 的 `/api/config` 与 `/api/health` 的 `version`、`lan-host/README.md`，同步改 `version.json` 的 `host` 字段。
-3. 重新编译 exe，重命名 HTML（例如 `Solstice UNO v1.10.0.html`，版本号比较按数字段而非字符串）；把最终文件与预览放入仓库；提交并打新 tag（如 `v1.10.0`），在 Release 上传同名的两个附件。
-4. 房主程序的文件名兼容规则会忽略 `v<版本>` 后缀，因此导入新 HTML 不需要修改 exe；游戏端的版本一致性检查仍要求房主与客人使用同一份 HTML。
+## 3. 后续发版步骤
 
-## 3. 更新检查器的两种读取方式（待接入）
+1. 修改游戏：`APP_VERSION`、`<meta name="version">`、`NEWS_ITEMS` 顶部新增本版公告、`README.md` / `CHANGELOG.md`；同步改 `version.json` 的 `releaseTag` / `game` 字段（`version`、`file`、`releaseAsset`、`size`、`sha256`）。
+2. 修改房主程序（如需要）：`build.ps1` 的 `$version`；`Program.cs` 的 Assembly 版本 / 页眉页脚 / `NewsForm` 副标题 / `HostNewsText()` / `CurrentHostVersion` / `GameHtmlExampleFileName`；`LanServer.cs` 的 `/api/config` 与 `/api/health` 的 `version` 及默认 `_htmlName`；`lan-host/README.md`；同步改 `version.json` 的 `host`。
+3. 重新编译 exe，重命名游戏 HTML（版本号比较按数字段）；把最终文件与相关预览放入仓库；提交并推送到 `main`。
+4. 打新 tag（如 `v1.9.2`）并创建 Release，上传两个附件。上传时可以用 `Solstice.UNO.v1.9.2.html` / `SolsticeLanHost.v1.5.2.exe` 这类用点号代替空格的名字；上传后核对 API 返回的实际 `name`、`size`、`state: uploaded`，再写入 `version.json` 的 `releaseAsset`。
+5. Release 正文取 `CHANGELOG.md` 对应一节；发布后可从 API 下载附件并核对 SHA-256。
 
-### 方案 A：GitHub Releases API（推荐，无需额外分支文件）
+> 注意：游戏的「检查更新」读取 Release 的 `tag_name`（版本标签应与 `APP_VERSION` 一致，如 `v1.9.1`）；房主程序读取 `version.json` 的 `host.version`（不应与游戏版本混用）。若只更新游戏而房主程序版本没变，可把新的游戏 HTML 作为 Release 附件上传，房主程序仍会正确判断自己已是最新。
 
-```http
-GET https://api.github.com/repos/Okbackv/Solstice-UNO/releases/latest
-Accept: application/vnd.github+json
-```
+## 4. 开发验证记录
 
-- 用 `tag_name`（去掉前缀 `v`）与本地版本比较（语义化版本逐段比较）。
-- Release 的 `assets[]` 中按 `version.json` 的 `releaseAsset`（或 `browser_download_url`）找到对应附件，使用 `browser_download_url`；建议同时比对 `version.json` 给出的 SHA-256。
-- 未认证请求每小时每 IP 约 60 次上限，客户端应在用户主动点击或低频（如每天一次）时检查，不要把失败当成游戏错误。
-- 只提示用户并打开 Releases 页面或经用户确认后下载到临时位置；不要静默覆盖正在运行的游戏 / exe，也不要自动执行下载的文件。
-
-### 方案 B：直接读取仓库中的 `version.json`
-
-```text
-https://raw.githubusercontent.com/Okbackv/Solstice-UNO/main/version.json
-```
-
-- 适合省去 API 限流的只读检查；拿到 `releaseTag` / `game.version` 后，用 `releaseAsset` 拼出 Release 附件地址：
-  `https://github.com/Okbackv/Solstice-UNO/releases/download/v<version>/<releaseAsset>`
-- 也可以启用 GitHub Pages，把 `version.json` 作为更新清单地址。
-- 更新速度以 `main` 分支的提交时间为准；务必先更新 `version.json` 再发布 Release，或把两者放在同一批发布操作里。
-
-## 4. 游戏与 exe 未来接入位置
-
-- HTML：`const APP_VERSION = "1.9.0"` 与 `NEWS_ITEMS` 在同一份单文件中；可在「更新公告」弹窗里增加「检查更新」按钮（不改变离线可用性）。更新检查应当是可选的网络请求，失败时回退到内置公告。
-- 房主 exe：`Program.cs` 的 `NewsForm` / `HostNewsText()` 或主窗口菜单可加入「检查更新」；可用 `Process.Start(new ProcessStartInfo(url) { UseShellExecute = true })` 打开浏览器，不推荐后台无提示下载 exe。
-- 两份发布的版本号不同步：游戏是 `APP_VERSION`（当前 1.9.0），房主程序是 exe 版本（当前 1.5.0）；`version.json` 分别记录。
-- 仓库地址与默认分支已确定：`Okbackv/Solstice-UNO`、`main`；接入更新检查时无需再猜地址。
+- 游戏（Edge，预览副本）：真实请求 `api.github.com` 的 Releases latest 返回 `v1.9.0`；测试副本 `APP_VERSION=1.8.0` 显示「发现新版本 v1.9.0」与「前往下载」；当前版 `1.9.1` 显示「已是最新版本（v1.9.0）」；用拒绝的 `fetch` 模拟离线，显示「暂时无法检查更新，请稍后再试。」且公告正常可见。
+- 房主程序 v1.5.1：通过本地 HTTP 清单（`SOLSTICE_UPDATE_MANIFEST_URL`）验证 `host.version=1.5.1` → 「当前已是最新版本（Solstice LAN Host v1.5.1）。」；`host.version=1.5.2` / `releaseTag=v1.9.2` → 「发现新版本 Solstice LAN Host v1.5.2！」询问打开 Releases；本机默认 HTTPS 受 OS TLS 限制时的失败处理路径亦经实际点击验证。界面截图见 [`previews/lan-host-news.png`](../previews/lan-host-news.png)。
 
 ## 5. 许可证
 

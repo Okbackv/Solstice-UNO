@@ -16,12 +16,14 @@
   "game": {
     "version": "1.9.0",
     "file": "Solstice UNO v1.9.0.html",
+    "releaseAsset": "Solstice.UNO.v1.9.0.html",
     "size": 6919423,
     "sha256": "13135d5e8d3edea9146a2477b5db1dea0cca668446029f8d8434829eca27a1a7"
   },
   "host": {
     "version": "1.5.0",
     "file": "SolsticeLanHost v1.5.0.exe",
+    "releaseAsset": "SolsticeLanHost.v1.5.0.exe",
     "size": 799744,
     "sha256": "23c9aa28a5a1a38a89f98b979542e083f6cdea47ce20e15a2380508cab1df995"
   },

@@ -13,7 +13,7 @@
 
 - **单机 / AI 对战**：下载或克隆本仓库后，用现代浏览器（Edge / Chrome / Firefox / Safari）直接打开 `Solstice UNO v1.9.0.html` 即可；无需安装、无需联网，也可以把这一份 HTML 单独发给朋友离线玩。
 - **局域网多人（Windows）**：运行 `lan-host/SolsticeLanHost v1.5.0.exe` → 点「导入游戏文件…」选择 `Solstice UNO v1.9.0.html` → 启动服务（默认端口 8765）→ 打开房主页面；朋友们用浏览器打开窗口显示的局域网地址并加入房间。
-- **GitHub Release（推荐发布方式）**：在 [Releases](https://github.com/Okbackv/Solstice-UNO/releases) 中下载 `Solstice UNO v1.9.0.html` 与 `SolsticeLanHost v1.5.0.exe`。仓库内也放了同样内容的文件，方便直接获取与校验。
+- **GitHub Release（推荐发布方式）**：在 [Releases](https://github.com/Okbackv/Solstice-UNO/releases) 中下载 v1.9.0 附件。GitHub 会把附件名里的空格规范为点号，所以 Release 里实际文件名是 `Solstice.UNO.v1.9.0.html` 与 `SolsticeLanHost.v1.5.0.exe`（仓库内路径仍为带空格的 `Solstice UNO v1.9.0.html` / `lan-host/SolsticeLanHost v1.5.0.exe`，内容相同）。
 - 当前发布文件的完整校验值见 [`version.json`](version.json) 与 [`CHANGELOG.md`](CHANGELOG.md)。
 
 | 游戏文件 | 大小 | SHA-256 |
@@ -93,7 +93,7 @@
 
 - Releases API：`https://api.github.com/repos/Okbackv/Solstice-UNO/releases/latest`
 - 更新清单：`https://raw.githubusercontent.com/Okbackv/Solstice-UNO/main/version.json`
-- 附件下载：`https://github.com/Okbackv/Solstice-UNO/releases/download/v1.9.0/<URL 编码后的文件名>`
+- 附件下载（v1.9.0）：`https://github.com/Okbackv/Solstice-UNO/releases/download/v1.9.0/Solstice.UNO.v1.9.0.html` 与 `https://github.com/Okbackv/Solstice-UNO/releases/download/v1.9.0/SolsticeLanHost.v1.5.0.exe`；后续版本以 `version.json` 里的 `releaseAsset` 为准。
 
 HTML 与房主程序各有一个可选的检查更新入口。更新检查应离线可用、失败静默回退、只提示下载而不自动执行；详细约定见 [`docs/GITHUB_UPDATES.md`](docs/GITHUB_UPDATES.md)。
 

@@ -11,7 +11,7 @@
 | 仓库 | `Okbackv/Solstice-UNO` |
 | 地址 | https://github.com/Okbackv/Solstice-UNO |
 | 默认分支 | `main` |
-| 仓库状态 | 公开仓库，默认分支 `main`；首次发布版本 v1.9.0 |
+| 仓库状态 | 公开仓库，默认分支 `main`；首个 Release `v1.9.0` 已发布，main 已推送 |
 | 作者 | 回梦小依 (BackDream) / GitHub 用户名 `Okbackv` |
 | 许可证 | MIT，覆盖仓库全部内容（含 `BGM/` 源 MP3 与 `previews/` 截图） |
 | 当前发布标签 | `v1.9.0` |
@@ -20,20 +20,28 @@
 `version.json` 已写入仓库地址与下面这些接口：
 
 - Releases API：`https://api.github.com/repos/Okbackv/Solstice-UNO/releases/latest`
-- 当前清单（raw）：`https://raw.githubusercontent.com/Okbackv/Solstice-UNO/main/version.json`
+- 当前清单（raw）：`https://raw.githubusercontent.com/Okbackv/Solstice-UNO/main/version.json`（本机网络对 `raw.githubusercontent.com` 可能不可达，可改用 GitHub Contents API 读取）
 - Release 附件基础地址：`https://github.com/Okbackv/Solstice-UNO/releases/download/`
-- 附件实际地址形如：`https://github.com/Okbackv/Solstice-UNO/releases/download/v1.9.0/Solstice%20UNO%20v1.9.0.html`
+- **附件名注意**：GitHub Release 会把上传文件名中的空格规范成点号；仓库里仍保留带空格的原始文件名。`version.json` 用 `file` 表示仓库路径，用 `releaseAsset` 表示 Release 附件实际名称。
+
+| 组件 | 仓库内文件 `file` | Release 附件 `releaseAsset` | 大小 / SHA-256 |
+| --- | --- | --- | --- |
+| 游戏 v1.9.0 | `Solstice UNO v1.9.0.html` | `Solstice.UNO.v1.9.0.html` | 6,919,423 字节 / `13135d5e…27a1a7` |
+| 房主 v1.5.0 | `lan-host/SolsticeLanHost v1.5.0.exe` | `SolsticeLanHost.v1.5.0.exe` | 799,744 字节 / `23c9aa28…1df995` |
+
+v1.9.0 附件实际地址：
+
+- 游戏：`https://github.com/Okbackv/Solstice-UNO/releases/download/v1.9.0/Solstice.UNO.v1.9.0.html`
+- 房主：`https://github.com/Okbackv/Solstice-UNO/releases/download/v1.9.0/SolsticeLanHost.v1.5.0.exe`
 
 ## 1. 首次提交与发布
 
-1. 把本目录的全部文件作为仓库根目录提交并推送到 `main`（本地已按 `Okbackv` / `2798455611@qq.com` 配置作者信息）。
-2. 在 GitHub 新建 Release：标签 `v1.9.0`（也可以让发布流程自动创建），上传以下两个 Release 附件（名称必须完全一致，空格在 URL 中编码为 `%20`）：
-   - `Solstice UNO v1.9.0.html`
-   - `SolsticeLanHost v1.5.0.exe`
-3. Release 正文可直接取 `CHANGELOG.md` 中 v1.9.0 一节。
+1. 仓库根目录内容已推送到 `main`，标签 `v1.9.0` 与 Release `v1.9.0` 已创建，两个附件已上传（状态 `uploaded`）。
+2. 下次发版时，在 GitHub 新建 Release（标签如 `v1.10.0`），上传 `Solstice.UNO.v1.10.0.html` / `SolsticeLanHost.v1.6.0.exe` 这类用点号代替空格的名字（或上传带空格名称后读取 GitHub 返回的实际 `name`，在 `version.json` 的 `releaseAsset` 中记录）；Release 附件名不必与仓库文件名相同。
+3. Release 正文可直接取 `CHANGELOG.md` 中对应版本一节。
 4. 仓库里的 `version.json` 必须与 Release 附件和文件实际内容保持一致；当前值：
-   - `Solstice UNO v1.9.0.html`：6,919,423 字节，SHA-256 `13135d5e8d3edea9146a2477b5db1dea0cca668446029f8d8434829eca27a1a7`
-   - `SolsticeLanHost v1.5.0.exe`：799,744 字节，SHA-256 `23c9aa28a5a1a38a89f98b979542e083f6cdea47ce20e15a2380508cab1df995`
+   - 游戏仓库文件 `Solstice UNO v1.9.0.html` / Release `Solstice.UNO.v1.9.0.html`：6,919,423 字节，SHA-256 `13135d5e8d3edea9146a2477b5db1dea0cca668446029f8d8434829eca27a1a7`
+   - 房主仓库文件 `lan-host/SolsticeLanHost v1.5.0.exe` / Release `SolsticeLanHost.v1.5.0.exe`：799,744 字节，SHA-256 `23c9aa28a5a1a38a89f98b979542e083f6cdea47ce20e15a2380508cab1df995`
 
 ## 2. 后续发版步骤
 
@@ -52,7 +60,7 @@ Accept: application/vnd.github+json
 ```
 
 - 用 `tag_name`（去掉前缀 `v`）与本地版本比较（语义化版本逐段比较）。
-- Release 的 `assets[]` 中按文件名找到 `Solstice UNO v<最新>.html` / `SolsticeLanHost v<最新>.exe`，使用 `browser_download_url`；建议同时比对 `version.json` / Release 正文中给出的 SHA-256。
+- Release 的 `assets[]` 中按 `version.json` 的 `releaseAsset`（或 `browser_download_url`）找到对应附件，使用 `browser_download_url`；建议同时比对 `version.json` 给出的 SHA-256。
 - 未认证请求每小时每 IP 约 60 次上限，客户端应在用户主动点击或低频（如每天一次）时检查，不要把失败当成游戏错误。
 - 只提示用户并打开 Releases 页面或经用户确认后下载到临时位置；不要静默覆盖正在运行的游戏 / exe，也不要自动执行下载的文件。
 
@@ -62,8 +70,8 @@ Accept: application/vnd.github+json
 https://raw.githubusercontent.com/Okbackv/Solstice-UNO/main/version.json
 ```
 
-- 适合省去 API 限流的只读检查；拿到 `releaseTag` / `game.version` 后，可用固定格式拼出 Release 附件地址：
-  `https://github.com/Okbackv/Solstice-UNO/releases/download/v<version>/<url-encoded-file>`
+- 适合省去 API 限流的只读检查；拿到 `releaseTag` / `game.version` 后，用 `releaseAsset` 拼出 Release 附件地址：
+  `https://github.com/Okbackv/Solstice-UNO/releases/download/v<version>/<releaseAsset>`
 - 也可以启用 GitHub Pages，把 `version.json` 作为更新清单地址。
 - 更新速度以 `main` 分支的提交时间为准；务必先更新 `version.json` 再发布 Release，或把两者放在同一批发布操作里。
 

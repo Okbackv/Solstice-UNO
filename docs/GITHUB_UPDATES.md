@@ -59,7 +59,7 @@
 1. 修改游戏：`APP_VERSION`、`<meta name="version">`、`NEWS_ITEMS` 顶部新增本版公告、`README.md` / `CHANGELOG.md`；同步改 `version.json` 的 `releaseTag` / `game` 字段（`version`、`file`、`releaseAsset`、`size`、`sha256`）。
 2. 修改房主程序（如需要）：`build.ps1` 的 `$version`（同时确认它编译 `src/HostLoc.cs`）；`Program.cs` 的 Assembly 版本 / 页眉页脚 / `NewsForm` 副标题 / `HostNewsText()` / `CurrentHostVersion` / `GameHtmlExampleFileName`；`HostLoc.cs` 新增或调整界面 / 日志文案的三语字典；`LanServer.cs` 的 `/api/config` 与 `/api/health` 的 `version` 及默认 `_htmlName`；`lan-host/README.md`；同步改 `version.json` 的 `host`。
 3. 重新编译 exe，重命名游戏 HTML（版本号比较按数字段）；把最终文件与相关预览放入仓库；提交并推送到 `main`。
-4. 打新 tag（如 `v1.10.2`）并创建 Release，上传两个附件。上传时可以用 `Solstice.UNO.v1.10.2.html` / `SolsticeLanHost.v1.6.2.exe` 这类用点号代替空格的名字；上传后核对 API 返回的实际 `name`、`size`、`state: uploaded`，再写入 `version.json` 的 `releaseAsset`。
+4. 打新 tag（如 `v1.10.2`）并创建 Release，上传两个附件。上传时可以用 `Solstice.UNO.v1.10.2.html` / `SolsticeLanHost.v1.6.2.exe` 这类用点号代替空格的名字；上传后核对 API 返回的实际 `name`、`size`、`state: uploaded`，再写入 `version.json` 的 `releaseAsset`。建议随后请求 `https://purge.jsdelivr.net/gh/Okbackv/Solstice-UNO@main/version.json` 刷新 CDN 分支缓存，避免回退源在刚发布后短暂读到上一条 `version.json`（本次发布后已调用并确认返回 v1.10.1）。
 5. Release 正文取 `CHANGELOG.md` 对应一节；发布后可从 API 下载附件并核对 SHA-256。
 
 > 注意：游戏的「检查更新」读取 Release 的 `tag_name`（版本标签应与 `APP_VERSION` 一致，如 `v1.10.1`），回退时读取 `version.json` 的 `releaseTag`；房主程序读取 `version.json` 的 `host.version`（不应与游戏版本混用）。若只更新游戏而房主程序版本没变，可把新的游戏 HTML 作为 Release 附件上传，房主程序仍会正确判断自己已是最新。
@@ -72,6 +72,7 @@
 - v1.6.0 房主（历史）：实际启动并验证中文 / English / 日本語主窗口、公告窗口与语言切换；用 `SOLSTICE_UI_LANG_FILE=.work-v17\ui-language.txt` 以初始 `ja` 启动，确认运行日志与界面均为日文。语言偏好默认路径写入因当前沙箱拒绝写 `%APPDATA%`，未在该路径上实写验证。
 - **v1.10.1 更新回退 QA（Edge，4 / 4）**：当时 `api.github.com/rate_limit` 显示匿名核心额度 `remaining=0`；模拟 Releases API 403 时，游戏真实请求 jsDelivr 的 `version.json` 并得到 `latest` 状态（latest 为当时远端 1.10.0）；所有更新源失败仍为友好错误；模拟主 API 返回 9.9.9 时仍优先采用其 `html_url`。最终 v1.10.1 HTML（6,978,719 字节，SHA-256 `7b674629…1e55030`）i18n 各 464 键且对齐、`node --check` 通过；经最终 v1.6.1 host headless 加载：`/` 返回字节与源文件一致，`version=1.6.1`、`htmlName=Solstice UNO v1.10.1.html`、`htmlBytes=6978719`。
 - **v1.6.1 房主回退实测**：`SOLSTICE_UPDATE_MANIFEST_URL=http://127.0.0.1:8777/forbidden`（返回 403）+ `SOLSTICE_UPDATE_MANIFEST_FALLBACKS=http://127.0.0.1:8777/manifest.json`（临时 `host.version=1.6.2`）启动最终 v1.6.1 GUI，点击检查更新后弹出「发现新版本 Solstice LAN Host v1.6.2！」。未设置覆盖变量的真实默认请求因本构建机 .NET Framework 对 GitHub 与 jsDelivr 的 HTTPS 均失败（最后回退源超时显示「已取消一个任务」），公网 jsDelivr 回退未能在本沙箱实机验证；正常 Windows 环境走默认 API → jsDelivr → raw 的顺序。
+- **发布后真实复查（v1.10.1 游戏）**：发布后 API 匿名额度仍为 `remaining=0`；等待 jsDelivr 分支缓存更新后，v1.10.1 游戏真实点击/调用检查更新得到「已是最新版本（v1.10.1）」；再模拟 Releases API 403 时也由 jsDelivr 得到 v1.10.1（2 / 2）。说明 CDN 更新刚发布可能有短暂传播时间，发版后应调用 purge 接口。
 
 ## 5. 许可证
 

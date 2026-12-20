@@ -20,16 +20,16 @@ using System.Text.RegularExpressions;
 [assembly: AssemblyProduct("Solstice UNO · 至日优诺")]
 [assembly: AssemblyCopyright("Copyright © 回梦小依 (BackDream)")]
 [assembly: AssemblyTrademark("回梦小依 / BackDream")]
-[assembly: AssemblyVersion("1.5.1.0")]
-[assembly: AssemblyFileVersion("1.5.1.0")]
-[assembly: AssemblyInformationalVersion("1.5.1 · 回梦小依 (BackDream)")]
+[assembly: AssemblyVersion("1.6.0.0")]
+[assembly: AssemblyFileVersion("1.6.0.0")]
+[assembly: AssemblyInformationalVersion("1.6.0 · 回梦小依 (BackDream)")]
 
 namespace SolsticeLanHost
 {
     static class Program
     {
         public const string GameHtmlLegacyFileName = "Solstice UNO.html";
-        public const string GameHtmlExampleFileName = "Solstice UNO v1.9.1.html";
+        public const string GameHtmlExampleFileName = "Solstice UNO v1.10.0.html";
         // Accept the legacy unversioned name and any versioned name (v1.9.1, 1.9.1, v2.3.1-beta, ...).
         static readonly Regex GameHtmlNamePattern = new Regex(
             @"^Solstice UNO(?:[ _.-]*v?(?<version>\d+(?:\.\d+){1,3})(?:[-+][0-9A-Za-z.-]+)?)?\.html$",
@@ -101,6 +101,7 @@ namespace SolsticeLanHost
             bool autoStart = false;
             bool autoOpen = false;
             bool noOpen = false;
+            HostLoc.Init();
 
             for (int i = 0; i < args.Length; i++)
             {
@@ -135,7 +136,7 @@ namespace SolsticeLanHost
                     }
                     if (!IsGameHtmlFileName(Path.GetFileName(htmlPath)))
                     {
-                        if (!string.IsNullOrEmpty(logFile)) File.AppendAllText(logFile, "ERROR: 文件名必须是「Solstice UNO v<版本号>.html」或旧名「Solstice UNO.html」。\r\n");
+                        if (!string.IsNullOrEmpty(logFile)) File.AppendAllText(logFile, HostLoc.T("ERROR: 文件名必须是「Solstice UNO v<版本号>.html」或旧名「Solstice UNO.html」。") + "\r\n", new UTF8Encoding(false));
                         return 4;
                     }
                     byte[] bytes = File.ReadAllBytes(htmlPath);
@@ -161,7 +162,7 @@ namespace SolsticeLanHost
             Application.ThreadException += delegate (object sender, ThreadExceptionEventArgs e)
             {
                 try { File.AppendAllText(Path.Combine(Path.GetTempPath(), "SolsticeLanHost-error.log"), DateTime.Now.ToString("s") + " " + e.Exception + Environment.NewLine); } catch { }
-                MessageBox.Show("Solstice LAN Host 遇到错误：\r\n" + e.Exception.Message, "Solstice LAN Host", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                MessageBox.Show(HostLoc.F("Solstice LAN Host 遇到错误：\r\n{0}", e.Exception.Message), "Solstice LAN Host", MessageBoxButtons.OK, MessageBoxIcon.Error);
             };
             MainForm form = new MainForm(htmlPath, port, portGiven, room, autoStart, autoOpen, noOpen);
             Application.Run(form);
@@ -406,6 +407,9 @@ namespace SolsticeLanHost
             _settingsFile = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData), "SolsticeLanHost", "settings.txt");
             SetStyle(ControlStyles.OptimizedDoubleBuffer | ControlStyles.AllPaintingInWmPaint | ControlStyles.UserPaint | ControlStyles.ResizeRedraw | ControlStyles.SupportsTransparentBackColor, true);
             Icon = LoadAppIcon();
+            AllowDrop = true;
+            DragEnter += OnHtmlDragEnter;
+            DragDrop += OnHtmlDragDrop;
             BuildUi();
             LoadSettingsAndHtml();
             Shown += delegate
@@ -552,6 +556,7 @@ namespace SolsticeLanHost
             Controls.Add(title);
             Label sub = MakeLabel("局域网房主 · 导入 Solstice UNO 游戏 HTML、启动联机并分享地址", 9.5F, FontStyle.Regular, Color.FromArgb(91, 126, 155), 104, 52, 520, 24, ContentAlignment.MiddleLeft);
             Controls.Add(sub);
+            AddLanguageLinks();
             _chipProtocol = new Chip();
             _chipProtocol.AutoWidthChip = false;
             _chipProtocol.Location = new Point(652, 22);
@@ -561,7 +566,7 @@ namespace SolsticeLanHost
             _chipProtocol.SetLook(Color.FromArgb(232, 245, 255), Color.FromArgb(41, 111, 178), Color.FromArgb(192, 222, 247));
             _chipProtocol.Anchor = AnchorStyles.Top | AnchorStyles.Right;
             Controls.Add(_chipProtocol);
-            Label byline = MakeLabel("v1.5.1 · 回梦小依 (BackDream)", 8.5F, FontStyle.Regular, Color.FromArgb(111, 143, 170), 652, 55, 222, 20, ContentAlignment.MiddleRight);
+            Label byline = MakeLabel("v1.6.0 · 回梦小依 (BackDream)", 8.5F, FontStyle.Regular, Color.FromArgb(111, 143, 170), 652, 55, 222, 20, ContentAlignment.MiddleRight);
             byline.Anchor = AnchorStyles.Top | AnchorStyles.Right;
             Controls.Add(byline);
 
@@ -580,7 +585,7 @@ namespace SolsticeLanHost
             _btnBrowse.Location = new Point(686, 65);
             _btnBrowse.Size = new Size(142, 36);
             _btnBrowse.Anchor = AnchorStyles.Top | AnchorStyles.Right;
-            _btnBrowse.Click += delegate { using (OpenFileDialog dlg = new OpenFileDialog()) { dlg.Filter = "Solstice UNO 游戏文件 (Solstice UNO*.html)|Solstice UNO*.html|所有文件 (*.*)|*.*"; dlg.Title = "导入 Solstice UNO 游戏文件"; if (dlg.ShowDialog(this) == DialogResult.OK) LoadHtml(dlg.FileName, true); } };
+            _btnBrowse.Click += delegate { using (OpenFileDialog dlg = new OpenFileDialog()) { dlg.Filter = HostLoc.T("Solstice UNO 游戏文件 (Solstice UNO*.html)|Solstice UNO*.html|所有文件 (*.*)|*.*"); dlg.Title = HostLoc.T("导入 Solstice UNO 游戏文件"); if (dlg.ShowDialog(this) == DialogResult.OK) LoadHtml(dlg.FileName, true); } };
             card1.Controls.Add(_btnBrowse);
             _lblHtmlInfo = MakeLabel("尚未导入 · 文件名须为 Solstice UNO*.html（可带版本号；旧名 Solstice UNO.html 仍兼容）", 8.25F, FontStyle.Regular, Muted, 21, 106, 650, 18, ContentAlignment.MiddleLeft);
             _lblHtmlInfo.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
@@ -712,7 +717,7 @@ namespace SolsticeLanHost
             card4.Controls.Add(logBox);
 
             // footer
-            Label footL = MakeLabel("© 2026 回梦小依 (BackDream) · Solstice LAN Host 1.5.1", 8.5F, FontStyle.Regular, Color.FromArgb(117, 144, 168), 27, 764, 360, 22, ContentAlignment.MiddleLeft);
+            Label footL = MakeLabel("© 2026 回梦小依 (BackDream) · Solstice LAN Host 1.6.0", 8.5F, FontStyle.Regular, Color.FromArgb(117, 144, 168), 27, 764, 360, 22, ContentAlignment.MiddleLeft);
             footL.Anchor = AnchorStyles.Bottom | AnchorStyles.Left;
             Controls.Add(footL);
             LinkLabel newsLink = new LinkLabel();
@@ -733,10 +738,7 @@ namespace SolsticeLanHost
             footR.Anchor = AnchorStyles.Bottom | AnchorStyles.Right;
             Controls.Add(footR);
 
-            // drag & drop HTML onto the window or cards
-            AllowDrop = true;
-            DragEnter += OnHtmlDragEnter;
-            DragDrop += OnHtmlDragDrop;
+            // drag & drop HTML onto the cards
             RoundedPanel[] dropCards = new RoundedPanel[] { card1, card2, card3, card4 };
             for (int i = 0; i < dropCards.Length; i++)
             {
@@ -744,6 +746,66 @@ namespace SolsticeLanHost
                 dropCards[i].DragEnter += OnHtmlDragEnter;
                 dropCards[i].DragDrop += OnHtmlDragDrop;
             }
+            HostLoc.Apply(this);
+        }
+
+        void AddLanguageLinks()
+        {
+            string[] codes = new string[] { "zh", "en", "ja" };
+            string[] labels = new string[] { "中文", "EN", "日本語" };
+            int x = 446;
+            for (int i = 0; i < codes.Length; i++)
+            {
+                string code = codes[i];
+                LinkLabel link = new LinkLabel();
+                link.Text = labels[i];
+                link.AutoSize = true;
+                link.Font = new Font("Segoe UI", 8.5F, FontStyle.Bold);
+                link.Location = new Point(x, 25);
+                link.BackColor = Color.Transparent;
+                link.LinkColor = code == HostLoc.Current ? Color.FromArgb(27, 91, 154) : Color.FromArgb(108, 141, 171);
+                link.ActiveLinkColor = Color.FromArgb(23, 76, 130);
+                link.VisitedLinkColor = link.LinkColor;
+                link.LinkBehavior = LinkBehavior.HoverUnderline;
+                link.Anchor = AnchorStyles.Top | AnchorStyles.Left;
+                link.TabStop = true;
+                link.Click += delegate { SwitchLanguage(code); };
+                Controls.Add(link);
+                link.BringToFront();
+                x += i == 1 ? 38 : 46;
+            }
+        }
+
+        void SwitchLanguage(string lang)
+        {
+            if (lang == HostLoc.Current) return;
+            string oldLog = _txtLog != null ? _txtLog.Text : "";
+            if (_server != null) _server.OnLog = null;
+            HostLoc.Set(lang);
+            SuspendLayout();
+            Controls.Clear();
+            BuildUi();
+            ResumeLayout(true);
+            if (_htmlBytes != null)
+            {
+                _txtHtml.Text = _htmlPath;
+                _txtHtml.ForeColor = Ink;
+                _lblHtmlInfo.Text = HostLoc.F("已导入：{0} · {1} KB · 将原样提供给同一局域网内的浏览器", _htmlName, _htmlBytes.Length / 1024);
+                _lblHtmlInfo.ForeColor = AccentDark;
+            }
+            if (_server != null)
+            {
+                _server.OnLog = AppendLog;
+                _lblRoom.Text = _server.RoomCode;
+                _lblRoom.ForeColor = Color.FromArgb(30, 93, 147);
+                _txtShareUrl.Text = _server.PrimaryLanUrl;
+                _txtUrls.Text = string.Join("\r\n", _server.CopyableUrls);
+                _chipState.Text = HostLoc.T("● 运行中");
+                _chipState.SetLook(Color.FromArgb(230, 248, 242), Color.FromArgb(40, 140, 117), Color.FromArgb(190, 229, 219));
+            }
+            if (!string.IsNullOrEmpty(oldLog)) _txtLog.Text = oldLog;
+            UpdateButtons();
+            AppendLog(HostLoc.T("界面语言已切换。"));
         }
 
         void OnHtmlDragEnter(object sender, DragEventArgs e)
@@ -755,7 +817,7 @@ namespace SolsticeLanHost
         {
             if (_server != null)
             {
-                MessageBox.Show(this, "请先停止局域网服务，再导入另一个 Solstice UNO 游戏 HTML。", "服务运行中", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                MessageBox.Show(this, HostLoc.T("请先停止局域网服务，再导入另一个 Solstice UNO 游戏 HTML。"), HostLoc.T("服务运行中"), MessageBoxButtons.OK, MessageBoxIcon.Information);
                 return;
             }
             string[] files = e.Data != null ? e.Data.GetData(DataFormats.FileDrop) as string[] : null;
@@ -785,7 +847,7 @@ namespace SolsticeLanHost
             }
             else
             {
-                AppendLog("欢迎使用 Solstice LAN Host。先导入随游戏提供的 Solstice UNO 游戏 HTML（文件名可带版本号，如 " + Program.GameHtmlExampleFileName + "），再启动局域网服务。");
+                AppendLog(HostLoc.F("欢迎使用 Solstice LAN Host。先导入随游戏提供的 Solstice UNO 游戏 HTML（文件名可带版本号，如 {0}），再启动局域网服务。", Program.GameHtmlExampleFileName));
             }
         }
 
@@ -812,31 +874,31 @@ namespace SolsticeLanHost
         {
             try
             {
-                if (_server != null) throw new InvalidOperationException("请先停止局域网服务，再更换导入的游戏文件。");
+                if (_server != null) throw new InvalidOperationException(HostLoc.T("请先停止局域网服务，再更换导入的游戏文件。"));
                 string full = Path.GetFullPath(path);
-                if (!File.Exists(full)) throw new FileNotFoundException("找不到 Solstice UNO 游戏 HTML 文件。", full);
+                if (!File.Exists(full)) throw new FileNotFoundException(HostLoc.T("找不到 Solstice UNO 游戏 HTML 文件。"), full);
                 FileInfo fi = new FileInfo(full);
                 if (!Program.IsGameHtmlFileName(fi.Name))
-                    throw new InvalidOperationException("文件名必须为「Solstice UNO v<版本号>.html」或旧名「Solstice UNO.html」（版本号可不同）。请选择随游戏提供的 Solstice UNO 游戏 HTML。");
-                if (fi.Length > 12 * 1024 * 1024) throw new InvalidOperationException("Solstice UNO 游戏 HTML 超过 12 MB，无法导入。");
+                    throw new InvalidOperationException(HostLoc.T("文件名必须为「Solstice UNO v<版本号>.html」或旧名「Solstice UNO.html」（版本号可不同）。请选择随游戏提供的 Solstice UNO 游戏 HTML。"));
+                if (fi.Length > 12 * 1024 * 1024) throw new InvalidOperationException(HostLoc.T("Solstice UNO 游戏 HTML 超过 12 MB，无法导入。"));
                 byte[] bytes = File.ReadAllBytes(full);
                 string peek = Encoding.UTF8.GetString(bytes, 0, Math.Min(bytes.Length, 2048)).ToLowerInvariant();
                 if (peek.IndexOf("<html") < 0 && peek.IndexOf("<!doctype html") < 0)
-                    throw new InvalidOperationException("这不是可用的 Solstice UNO 游戏文件（找不到 HTML 文档标记）。");
+                    throw new InvalidOperationException(HostLoc.T("这不是可用的 Solstice UNO 游戏文件（找不到 HTML 文档标记）。"));
                 _htmlBytes = bytes;
                 _htmlPath = full;
                 _htmlName = fi.Name;
                 _txtHtml.Text = full;
                 _txtHtml.ForeColor = Ink;
-                _lblHtmlInfo.Text = "已导入：" + fi.Name + " · " + (bytes.Length / 1024) + " KB · 将原样提供给同一局域网内的浏览器";
+                _lblHtmlInfo.Text = HostLoc.F("已导入：{0} · {1} KB · 将原样提供给同一局域网内的浏览器", fi.Name, bytes.Length / 1024);
                 _lblHtmlInfo.ForeColor = AccentDark;
                 UpdateButtons();
-                AppendLog("已导入游戏文件：" + full + "（" + bytes.Length + " 字节）");
+                AppendLog(HostLoc.F("已导入游戏文件：{0}（{1} 字节）", full, bytes.Length));
             }
             catch (Exception ex)
             {
-                AppendLog("导入失败：" + ex.Message);
-                if (announce) MessageBox.Show(this, ex.Message, "无法导入游戏文件", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                AppendLog(HostLoc.F("导入失败：{0}", ex.Message));
+                if (announce) MessageBox.Show(this, ex.Message, HostLoc.T("无法导入游戏文件"), MessageBoxButtons.OK, MessageBoxIcon.Warning);
             }
         }
 
@@ -857,7 +919,7 @@ namespace SolsticeLanHost
             if (_server != null) return;
             if (_htmlBytes == null)
             {
-                MessageBox.Show(this, "请先导入游戏入口 Solstice UNO 游戏 HTML（如 " + Program.GameHtmlExampleFileName + "，旧名 Solstice UNO.html 也可）。", "还需要导入游戏文件", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                MessageBox.Show(this, HostLoc.F("请先导入游戏入口 Solstice UNO 游戏 HTML（如 {0}，旧名 Solstice UNO.html 也可）。", Program.GameHtmlExampleFileName), HostLoc.T("还需要导入游戏文件"), MessageBoxButtons.OK, MessageBoxIcon.Information);
                 return;
             }
             int port = (int)_numPort.Value;
@@ -875,9 +937,9 @@ namespace SolsticeLanHost
                 _lblRoom.ForeColor = Color.FromArgb(30, 93, 147);
                 _txtShareUrl.Text = server.PrimaryLanUrl;
                 _txtUrls.Text = string.Join("\r\n", server.CopyableUrls);
-                _chipState.Text = "● 运行中";
+                _chipState.Text = HostLoc.T("● 运行中");
                 _chipState.SetLook(Color.FromArgb(230, 248, 242), Color.FromArgb(40, 140, 117), Color.FromArgb(190, 229, 219));
-                _lblCopied.Text = "网页地址和 WS 地址都要告诉朋友";
+                _lblCopied.Text = HostLoc.T("网页地址和 WS 地址都要告诉朋友");
                 _lblCopied.ForeColor = Muted;
                 UpdateButtons();
                 if (_autoOpen && !_noOpen) OpenHostPage();
@@ -885,9 +947,9 @@ namespace SolsticeLanHost
             catch (Exception ex)
             {
                 _server = null;
-                string msg = "端口 " + port + " 启动失败。请换一个 1024–65535 的端口，或检查是否有其他程序占用。\r\n" + ex.Message;
-                AppendLog("启动失败：" + ex.Message);
-                MessageBox.Show(this, msg, "无法启动局域网服务", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                string msg = HostLoc.F("端口 {0} 启动失败。请换一个 1024–65535 的端口，或检查是否有其他程序占用。\r\n{1}", port, ex.Message);
+                AppendLog(HostLoc.F("启动失败：{0}", ex.Message));
+                MessageBox.Show(this, msg, HostLoc.T("无法启动局域网服务"), MessageBoxButtons.OK, MessageBoxIcon.Error);
                 UpdateButtons();
             }
         }
@@ -901,9 +963,9 @@ namespace SolsticeLanHost
             _lblRoom.ForeColor = Color.FromArgb(161, 185, 205);
             _txtShareUrl.Text = "";
             _txtUrls.Text = "";
-            _chipState.Text = "● 已停止";
+            _chipState.Text = HostLoc.T("● 已停止");
             _chipState.SetLook(Color.FromArgb(240, 246, 252), Color.FromArgb(117, 142, 166), Color.FromArgb(222, 234, 245));
-            _lblCopied.Text = "网页地址和 WS 地址都要告诉朋友";
+            _lblCopied.Text = HostLoc.T("网页地址和 WS 地址都要告诉朋友");
             _lblCopied.ForeColor = Muted;
             UpdateButtons();
         }
@@ -914,15 +976,15 @@ namespace SolsticeLanHost
             try
             {
                 Clipboard.SetText(url);
-                _lblCopied.Text = websocket ? "已复制 WS 地址 ✓" : "已复制网页地址 ✓";
+                _lblCopied.Text = HostLoc.T(websocket ? "已复制 WS 地址 ✓" : "已复制网页地址 ✓");
                 _lblCopied.ForeColor = AccentDark;
-                AppendLog((websocket ? "已复制 WebSocket 加入地址：" : "已复制网页地址：") + url);
+                AppendLog(HostLoc.F(websocket ? "已复制 WebSocket 加入地址：{0}" : "已复制网页地址：{0}", url));
             }
             catch (Exception ex)
             {
-                _lblCopied.Text = "复制失败，请从下方清单手动复制";
+                _lblCopied.Text = HostLoc.T("复制失败，请从下方清单手动复制");
                 _lblCopied.ForeColor = Color.FromArgb(190, 85, 91);
-                AppendLog("复制失败: " + ex.Message);
+                AppendLog(HostLoc.F("复制失败: {0}", ex.Message));
             }
         }
 
@@ -945,12 +1007,12 @@ namespace SolsticeLanHost
             try
             {
                 Process.Start(new ProcessStartInfo(url) { UseShellExecute = true });
-                AppendLog("已请求浏览器打开房主页面：" + url);
+                AppendLog(HostLoc.F("已请求浏览器打开房主页面：{0}", url));
             }
             catch (Exception ex)
             {
-                AppendLog("无法自动打开浏览器，请手动访问 " + url + "：" + ex.Message);
-                MessageBox.Show(this, "请手动在浏览器打开：\r\n" + url, "打开房主页面", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                AppendLog(HostLoc.F("无法自动打开浏览器，请手动访问 {0}：{1}", url, ex.Message));
+                MessageBox.Show(this, HostLoc.F("请手动在浏览器打开：\r\n{0}", url), HostLoc.T("打开房主页面"), MessageBoxButtons.OK, MessageBoxIcon.Information);
             }
         }
 
@@ -972,7 +1034,7 @@ namespace SolsticeLanHost
     {
         public NewsForm(Icon appIcon)
         {
-            Text = "更新公告 · Solstice LAN Host";
+            Text = HostLoc.T("更新公告 · Solstice LAN Host");
             ClientSize = new Size(620, 590);
             MinimumSize = new Size(560, 480);
             StartPosition = FormStartPosition.CenterParent;
@@ -987,8 +1049,8 @@ namespace SolsticeLanHost
             if (appIcon != null) Icon = appIcon;
 
             Label title = new Label();
-            title.Text = "更新公告";
-            title.Font = new Font("Microsoft YaHei UI", 21F, FontStyle.Bold);
+            title.Text = HostLoc.T("更新公告");
+            title.Font = new Font(HostLoc.Current == "zh" ? "Microsoft YaHei UI" : "Segoe UI", 21F, FontStyle.Bold);
             title.ForeColor = Color.FromArgb(23, 61, 97);
             title.AutoSize = false;
             title.Location = new Point(24, 18);
@@ -997,7 +1059,7 @@ namespace SolsticeLanHost
             Controls.Add(title);
 
             Label sub = new Label();
-            sub.Text = "Solstice LAN Host v1.5.1 · 2026-12-20";
+            sub.Text = "Solstice LAN Host v1.6.0 · 2026-12-20";
             sub.Font = new Font("Segoe UI", 9.5F, FontStyle.Regular);
             sub.ForeColor = Color.FromArgb(91, 126, 155);
             sub.AutoSize = false;
@@ -1007,7 +1069,7 @@ namespace SolsticeLanHost
             Controls.Add(sub);
 
             LinkLabel check = new LinkLabel();
-            check.Text = "检查更新";
+            check.Text = HostLoc.T("检查更新");
             check.Font = new Font("Segoe UI", 9.5F, FontStyle.Bold);
             check.AutoSize = true;
             check.Location = new Point(596 - check.PreferredWidth, 21);
@@ -1027,7 +1089,7 @@ namespace SolsticeLanHost
             box.BorderStyle = BorderStyle.FixedSingle;
             box.BackColor = Color.FromArgb(249, 252, 255);
             box.ForeColor = Color.FromArgb(45, 73, 98);
-            box.Font = new Font("Microsoft YaHei UI", 10F, FontStyle.Regular);
+            box.Font = new Font(HostLoc.Current == "zh" ? "Microsoft YaHei UI" : "Segoe UI", 10F, FontStyle.Regular);
             box.ScrollBars = RichTextBoxScrollBars.Vertical;
             box.Location = new Point(24, 94);
             box.Size = new Size(572, 420);
@@ -1037,7 +1099,7 @@ namespace SolsticeLanHost
             Controls.Add(box);
 
             LinkLabel survey = new LinkLabel();
-            survey.Text = "问卷调查：https://v.wjx.cn/vm/YYHQQ9v.aspx";
+            survey.Text = HostLoc.T("问卷调查：https://v.wjx.cn/vm/YYHQQ9v.aspx");
             survey.Font = new Font("Segoe UI", 9F, FontStyle.Bold);
             survey.AutoSize = false;
             survey.Location = new Point(24, 532);
@@ -1052,12 +1114,12 @@ namespace SolsticeLanHost
             survey.Click += delegate
             {
                 try { Process.Start(new ProcessStartInfo("https://v.wjx.cn/vm/YYHQQ9v.aspx") { UseShellExecute = true }); }
-                catch (Exception ex) { MessageBox.Show(this, "无法打开问卷链接：" + ex.Message, "问卷调查", MessageBoxButtons.OK, MessageBoxIcon.Information); }
+                catch (Exception ex) { MessageBox.Show(this, HostLoc.F("无法打开问卷链接：{0}", ex.Message), HostLoc.T("问卷调查"), MessageBoxButtons.OK, MessageBoxIcon.Information); }
             };
             Controls.Add(survey);
 
             PillButton close = new PillButton();
-            close.Text = "关闭";
+            close.Text = HostLoc.T("关闭");
             close.Tag = "close";
             close.Location = new Point(496, 532);
             close.Size = new Size(100, 36);
@@ -1070,9 +1132,10 @@ namespace SolsticeLanHost
             {
                 if (e.KeyCode == Keys.Escape) { e.Handled = true; Close(); }
             };
+            HostLoc.Apply(this);
         }
 
-        const string CurrentHostVersion = "1.5.1";
+        const string CurrentHostVersion = "1.6.0";
         const string UpdateManifestApi = "https://api.github.com/repos/Okbackv/Solstice-UNO/contents/version.json?ref=main";
         const string UpdateReleasesUrl = "https://github.com/Okbackv/Solstice-UNO/releases/latest";
 
@@ -1080,7 +1143,7 @@ namespace SolsticeLanHost
         {
             trigger.Enabled = false;
             string previous = trigger.Text;
-            trigger.Text = "检查中…";
+            trigger.Text = HostLoc.T("检查中…");
             try
             {
                 try { ServicePointManager.SecurityProtocol |= SecurityProtocolType.Tls12; } catch { /* keep system default */ }
@@ -1092,7 +1155,7 @@ namespace SolsticeLanHost
                 {
                     Uri parsedUri;
                     if (!Uri.TryCreate(overrideUrl.Trim(), UriKind.Absolute, out parsedUri) || (parsedUri.Scheme != Uri.UriSchemeHttps && parsedUri.Scheme != Uri.UriSchemeHttp))
-                        throw new Exception("SOLSTICE_UPDATE_MANIFEST_URL 不是有效的 HTTP(S) 地址。");
+                        throw new Exception(HostLoc.T("SOLSTICE_UPDATE_MANIFEST_URL 不是有效的 HTTP(S) 地址。"));
                     sourceUrl = parsedUri.AbsoluteUri;
                 }
                 using (HttpClient http = new HttpClient())
@@ -1102,7 +1165,7 @@ namespace SolsticeLanHost
                     http.DefaultRequestHeaders.Accept.ParseAdd("application/vnd.github+json");
                     using (HttpResponseMessage res = await http.GetAsync(sourceUrl))
                     {
-                        if (!res.IsSuccessStatusCode) throw new Exception("GitHub 返回 HTTP " + (int)res.StatusCode);
+                        if (!res.IsSuccessStatusCode) throw new Exception(HostLoc.F("GitHub 返回 HTTP {0}", (int)res.StatusCode));
                         string body = await res.Content.ReadAsStringAsync();
                         JavaScriptSerializer ser = new JavaScriptSerializer();
                         Dictionary<string, object> outer = ser.Deserialize<Dictionary<string, object>>(body);
@@ -1111,33 +1174,33 @@ namespace SolsticeLanHost
                         if (outer == null || !outer.TryGetValue("host", out directHost) || !(directHost is Dictionary<string, object>))
                         {
                             object contentObj;
-                            if (outer == null || !outer.TryGetValue("content", out contentObj) || contentObj == null) throw new Exception("返回的版本清单格式不正确。");
+                            if (outer == null || !outer.TryGetValue("content", out contentObj) || contentObj == null) throw new Exception(HostLoc.T("返回的版本清单格式不正确。"));
                             string b64 = Convert.ToString(contentObj).Replace("\n", "").Replace("\r", "").Replace(" ", "");
                             string manifestText = Encoding.UTF8.GetString(Convert.FromBase64String(b64));
                             manifest = ser.Deserialize<Dictionary<string, object>>(manifestText);
                         }
                         Dictionary<string, object> host = manifest == null ? null : manifest["host"] as Dictionary<string, object>;
-                        if (host == null || host["version"] == null) throw new Exception("版本清单缺少 host 信息。");
+                        if (host == null || host["version"] == null) throw new Exception(HostLoc.T("版本清单缺少 host 信息。"));
                         latestHost = Convert.ToString(host["version"]);
                         releaseTag = manifest["releaseTag"] == null ? "" : Convert.ToString(manifest["releaseTag"]);
                     }
                 }
                 if (CompareVersions(latestHost, CurrentHostVersion) <= 0)
                 {
-                    MessageBox.Show(this, "当前已是最新版本（Solstice LAN Host v" + CurrentHostVersion + "）。", "检查更新", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                    MessageBox.Show(this, HostLoc.F("当前已是最新版本（Solstice LAN Host v{0}）。", CurrentHostVersion), HostLoc.T("检查更新"), MessageBoxButtons.OK, MessageBoxIcon.Information);
                 }
                 else
                 {
                     string url = UpdateReleasesUrl;
                     if (!string.IsNullOrEmpty(releaseTag) && Regex.IsMatch(releaseTag, @"^[0-9A-Za-z._-]+$"))
                         url = "https://github.com/Okbackv/Solstice-UNO/releases/tag/" + releaseTag;
-                    DialogResult go = MessageBox.Show(this, "发现新版本 Solstice LAN Host v" + latestHost + "！\n\n是否打开 GitHub Releases 页面查看并下载？", "检查更新", MessageBoxButtons.YesNo, MessageBoxIcon.Information);
+                    DialogResult go = MessageBox.Show(this, HostLoc.F("发现新版本 Solstice LAN Host v{0}！\n\n是否打开 GitHub Releases 页面查看并下载？", latestHost), HostLoc.T("检查更新"), MessageBoxButtons.YesNo, MessageBoxIcon.Information);
                     if (go == DialogResult.Yes) Process.Start(new ProcessStartInfo(url) { UseShellExecute = true });
                 }
             }
             catch (Exception ex)
             {
-                MessageBox.Show(this, "暂时无法检查更新，请稍后再试。\n\n" + ex.Message, "检查更新", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                MessageBox.Show(this, HostLoc.F("暂时无法检查更新，请稍后再试。\n\n{0}", ex.Message), HostLoc.T("检查更新"), MessageBoxButtons.OK, MessageBoxIcon.Warning);
             }
             finally
             {
@@ -1175,23 +1238,58 @@ namespace SolsticeLanHost
 
         static string HostNewsText()
         {
+            if (HostLoc.Current == "en")
+            {
+                return string.Join(Environment.NewLine, new string[] {
+                    "This release (Solstice LAN Host v1.6.0)", "",
+                    "• English and Japanese interfaces added: switch at any time with 中文 / EN / 日本語 near the title. The choice is remembered; the main window, dialogs, activity log, status hints, What's new text and update checks are all trilingual.",
+                    "• Works with Solstice UNO v1.10.0: Hotseat (2–4 players sharing one device with turn-by-turn privacy covers) and full gamepad support (menus, cards, draw, UNO, rulebook and settings).",
+                    "• Keeps the What's new window (Check for updates reads the public version.json on GitHub) and the survey link at the bottom. Version fields are now 1.6.0.", "",
+                    "Earlier releases", "",
+                    "v1.5.1",
+                    "• Added Check for updates using GitHub's public version.json; supports SOLSTICE_UPDATE_MANIFEST_URL for mirrors and tests. Companion game v1.9.1 added its own update check.", "",
+                    "v1.5.0",
+                    "• Added the What's new window and survey link; forwarded resumeToken so briefly disconnected guests can return to their seats. Companion game v1.9.0 added two-line BGM / AUTHOR credits, reconnect grace with paused timers, and the return-to-waiting-room flow.", "",
+                    "v1.4.1",
+                    "• Versioned game filenames are accepted, including the legacy Solstice UNO.html; GUI startup picks the highest valid version beside the remembered file.", "",
+                    "Note: this announcement text is built into the exe. Check for updates only contacts GitHub when you click it, and never downloads, installs or runs any file automatically."
+                });
+            }
+            if (HostLoc.Current == "ja")
+            {
+                return string.Join(Environment.NewLine, new string[] {
+                    "今回の更新（Solstice LAN Host v1.6.0）", "",
+                    "• English / 日本語 インターフェースを追加：タイトル付近の「中文 · EN · 日本語」でいつでも切り替えられ、選択は記憶されます。メイン画面、ダイアログ、実行ログ、状態表示、更新情報、アップデート確認が 3 言語対応になりました。",
+                    "• ゲーム v1.10.0 に対応：ホットシート（2–4 人が 1 台を共有し、手番ごとに受け渡し画面で手札を隠す）とゲームパッド完全対応（メニュー、カード、ドロー、UNO、ルールブック、設定）。",
+                    "• 「更新情報」ウィンドウ（右上のアップデート確認は GitHub の公開 version.json を使用）と下部のアンケートリンクを維持。バージョンは 1.6.0 です。", "",
+                    "過去の更新", "",
+                    "v1.5.1",
+                    "• GitHub の公開 version.json を使う「アップデートを確認」を追加。SOLSTICE_UPDATE_MANIFEST_URL でミラーやテストに対応。ゲーム v1.9.1 にも更新確認を追加。", "",
+                    "v1.5.0",
+                    "• 「更新情報」ウィンドウとアンケートリンクを追加。resumeToken を中継し、一時切断したゲストが元の席へ戻れるようにしました。ゲーム v1.9.0 では BGM / AUTHOR の 2 行クレジット、再接続猶予とタイマー停止、待機ルームへ戻る機能を追加。", "",
+                    "v1.4.1",
+                    "• バージョン付きゲームファイル名に対応（旧名 Solstice UNO.html も可）。GUI 起動時は記憶したフォルダーで最も新しい有効なバージョンを自動選択します。", "",
+                    "注：この更新情報は exe に内蔵されています。「アップデートを確認」はクリック時のみ GitHub に接続し、ファイルの自動ダウンロード・インストール・実行は行いません。"
+                });
+            }
             return string.Join(Environment.NewLine, new string[] {
-                "本版更新（Solstice LAN Host v1.5.1）",
+                "本版更新（Solstice LAN Host v1.6.0）",
                 "",
-                "• 新增「检查更新」：在更新公告窗口右上角点「检查更新」，读取 GitHub 上公开的 version.json，把本程序的版本与最新房主版本逐段比较；发现新版可打开 GitHub Releases 页面查看并下载，当前已是最新也会明确提示。",
-                "• 检查更新只在你点击时联网访问 api.github.com，不自动下载、安装或执行任何文件；公告正文与下方问卷链接保持内置，离线时照常可看。",
-                "• 配套游戏 v1.9.1 同步新增「检查更新」按钮；本程序的页眉、页脚、/api/config、/api/health 与文件版本同步为 1.5.1。",
+                "• 新增 English / 日本語 界面：标题旁可用「中文 · EN · 日本語」随时切换并记住选择；主窗口、对话框、运行日志、状态提示、更新公告与检查更新全部支持三语。",
+                "• 配套游戏升级到 v1.10.0：热座同屏（2–4 人共用一台设备，逐回合传递设备并由隐私遮罩隐藏手牌）与完整手柄支持（菜单导航、选牌出牌、摸牌、UNO、规则书、设置）。",
+                "• 保留「更新公告」窗口（右上角可检查 GitHub 更新）与底部常驻问卷链接；版本字段同步为 1.6.0。",
                 "",
                 "往期更新",
                 "",
+                "v1.5.1",
+                "• 新增「检查更新」：读取 GitHub 公开的 version.json 比较房主版本，可前往 Releases；支持 SOLSTICE_UPDATE_MANIFEST_URL 指向镜像 / 测试清单。配套游戏 v1.9.1 同步新增检查更新。",
+                "",
                 "v1.5.0",
-                "• 新增「更新公告」窗口与底部常驻问卷调查链接；透传 resumeToken，支持客人短暂掉线后重连回原座位。",
+                "• 新增「更新公告」窗口与底部常驻问卷链接；透传 resumeToken，支持客人短暂掉线后重连回原座位。",
                 "• 配套游戏 v1.9.0：BGM / AUTHOR 双行彩色署名、更新公告与问卷链接、5 / 10 / 15 / 20 秒掉线重连等待及局内计时暂停、多人结算后返回等待房间。",
                 "",
                 "v1.4.1",
-                "• 游戏 HTML 改名为带版本号的名字（当前为 Solstice UNO v1.9.1.html），exe 改为忽略文件名里的版本号；旧名 Solstice UNO.html 和其他合法版本号名字仍可导入。",
-                "• GUI 启动时会自动挑选上次记住目录里版本号最高的合法游戏文件；显式 --html、拖入或浏览选择的文件按所选路径校验。",
-                "• 仍会拒绝 index.html 等不相关名字，12 MB 与 HTML 内容校验保持不变。",
+                "• 游戏 HTML 文件名可带版本号（旧名 Solstice UNO.html 仍可导入）；GUI 启动时自动挑选上次记住目录里版本号最高的合法游戏文件。",
                 "",
                 "说明：本公告正文随 exe 内置。点击「检查更新」时会联网读取 GitHub 上的公开版本信息，不自动下载、安装或执行任何文件。版本一致性由游戏 HTML 负责，房主 exe 只转发版本与消息。"
             });

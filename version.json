@@ -11,21 +11,21 @@
     "manifestUrl": "https://raw.githubusercontent.com/Okbackv/Solstice-UNO/main/version.json",
     "releaseDownloadBase": "https://github.com/Okbackv/Solstice-UNO/releases/download/"
   },
-  "releaseTag": "v1.9.1",
+  "releaseTag": "v1.10.0",
   "releasedAt": "2026-12-20",
   "game": {
-    "version": "1.9.1",
-    "file": "Solstice UNO v1.9.1.html",
-    "releaseAsset": "Solstice.UNO.v1.9.1.html",
-    "size": 6928058,
-    "sha256": "866f30e6b25d44dff621bab36c1e872ee97366c6cbadc6b79ced7bc62567a01c"
+    "version": "1.10.0",
+    "file": "Solstice UNO v1.10.0.html",
+    "releaseAsset": "Solstice.UNO.v1.10.0.html",
+    "size": 6974879,
+    "sha256": "ddb7094822c69a6261e56f4c88b6f57ef9f5da1b30166a3338bf655abf7f7ab6"
   },
   "host": {
-    "version": "1.5.1",
-    "file": "SolsticeLanHost v1.5.1.exe",
-    "releaseAsset": "SolsticeLanHost.v1.5.1.exe",
-    "size": 807424,
-    "sha256": "ede7e4abe4decabeea18868802079d5b832ae63e43404618d27d4c566f27d165"
+    "version": "1.6.0",
+    "file": "SolsticeLanHost v1.6.0.exe",
+    "releaseAsset": "SolsticeLanHost.v1.6.0.exe",
+    "size": 829440,
+    "sha256": "eccf5644626656396c37c3eb4a61cf0c70b94d13122e6b6316cd219beabfaf02"
   },
   "survey": "https://v.wjx.cn/vm/YYHQQ9v.aspx",
   "updateChecker": {

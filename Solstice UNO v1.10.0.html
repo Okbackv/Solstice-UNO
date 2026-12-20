@@ -9,7 +9,7 @@
 <meta name="publisher" content="回梦小依 (BackDream)">
 <meta name="copyright" content="Copyright © 回梦小依 (BackDream)">
 <meta name="application-name" content="Solstice UNO · 至日优诺">
-<meta name="version" content="1.9.1">
+<meta name="version" content="1.10.0">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%2360adf2'/%3E%3Crect x='17' y='11' width='30' height='42' rx='6' transform='rotate(-8 32 32)' fill='%23ffffff'/%3E%3Ccircle cx='32' cy='32' r='9' fill='%234b98e2'/%3E%3Cg stroke='%23ffffff' stroke-width='3' stroke-linecap='round'%3E%3Cpath d='M32 16v5M32 43v5M16 32h5M43 32h5'/%3E%3C/g%3E%3C/svg%3E">
 <title>Solstice UNO</title>
 <style>
@@ -1907,10 +1907,51 @@ html.no-animation .pill--timer.is-urgent{animation:none}
 .reconnect-overlay.is-paused .reconnect-card{background:linear-gradient(160deg,#fffdf7 0%,#fff3df 100%)}
 .reconnect-overlay.is-paused .reconnect-count{background:#fff0d6;border-color:rgba(215,160,82,.25);color:#93601d}
 @keyframes reconnectPulse{0%,100%{transform:translateY(0);opacity:.45}50%{transform:translateY(-5px);opacity:1}}
+.prefs-grid.is-four{grid-template-columns:repeat(4,minmax(0,1fr))}
+.gamepad-badge{display:inline-flex;align-items:center;gap:5px;height:30px;padding:0 9px;border-radius:999px;border:1px solid rgba(88,153,221,.28);background:rgba(255,255,255,.72);color:#2b6da8;font-size:10.5px;font-weight:700;white-space:nowrap}
+.gamepad-badge[hidden]{display:none}
+.gamepad-badge .icon{width:17px;height:17px}
+.hotseat-overlay{position:fixed;inset:0;z-index:150;display:flex;align-items:center;justify-content:center;padding:24px;background:radial-gradient(circle at 20% 0%,rgba(62,137,121,.45),transparent 48%),radial-gradient(circle at 85% 100%,rgba(197,158,84,.25),transparent 45%),linear-gradient(145deg,#071d18 0%,#0a2a24 55%,#071b18 100%);color:var(--cream,#f7efdf)}
+.hotseat-overlay[hidden]{display:none}
+.hotseat-card{width:min(560px,100%);padding:38px 34px 30px;border-radius:30px;border:1px solid rgba(247,239,223,.18);background:rgba(8,29,24,.72);box-shadow:0 30px 80px rgba(0,0,0,.35);text-align:center;display:flex;flex-direction:column;align-items:center;gap:9px;backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
+.hotseat-eyebrow{font-size:10px;letter-spacing:.22em;color:var(--gold,#e2bd76);font-weight:700}
+.hotseat-num{width:82px;height:82px;border-radius:50%;display:grid;place-items:center;margin:6px 0 2px;font:700 38px/1 var(--display,Georgia,serif);color:#0b2a23;background:linear-gradient(145deg,#f9edcd,#e2bd76);box-shadow:0 8px 24px rgba(0,0,0,.28)}
+.hotseat-step{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:#b8c9b6}
+.hotseat-card h2{margin:0;font-family:var(--display,Georgia,serif);font-weight:600;font-size:clamp(26px,4vw,38px);line-height:1.2;color:#fff7e7}
+.hotseat-card p{margin:2px 0 0;font-size:13px;line-height:1.75;color:#c6d7d0;max-width:440px}
+.hotseat-reveal-btn{margin-top:10px;min-width:min(100%,300px)}
+.hotseat-hint{font-size:11.5px!important;color:#9db3ab!important;margin-top:6px!important}
+.control-hint-bar{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:5px 12px;width:fit-content;max-width:100%;margin:9px auto 0;padding:6px 12px;border-radius:999px;border:1px solid rgba(86,140,194,.26);background:rgba(255,255,255,.82);color:#3b6288;font-size:11px;font-weight:650;line-height:1.4;box-shadow:0 6px 18px rgba(66,117,165,.09)}
+.control-hint-bar[hidden]{display:none}
+.hint-item{display:inline-flex;align-items:center;gap:4px;white-space:nowrap}
+.hint-keys{display:inline-flex;align-items:center;gap:2px}
+.hint-sep{color:rgba(73,115,155,.35);font-weight:400}
+.keycap{display:inline-flex;align-items:center;justify-content:center;min-width:21px;height:21px;padding:0 5px;border-radius:5px;border:1px solid rgba(58,112,166,.38);background:linear-gradient(#ffffff,#e8f1fb);color:#225781;font:800 10px/1 Consolas,"Segoe UI",monospace;letter-spacing:0;box-shadow:0 1px 0 rgba(50,95,140,.28);white-space:nowrap;text-transform:none}
+.btn-keycap{display:inline-flex;align-items:center;margin-left:5px;line-height:1}
+.btn-keycap[hidden]{display:none}
+.draw-pile .btn-keycap{position:absolute;top:-8px;right:-8px;z-index:6;margin:0}
+.draw-pile .btn-keycap .keycap{background:#fff;box-shadow:0 3px 8px rgba(41,95,145,.25)}
+.keep-btn{position:relative}
+#btnUno .btn-keycap{margin-left:4px}
+.hotseat-reveal-btn .btn-keycap{margin-left:6px}
+.hotseat-hint .keycap{background:#fff7e5;border-color:rgba(255,228,169,.45);color:#4e3717;box-shadow:none}
+.lobby-control-hint{margin-top:-6px;background:rgba(255,255,255,.7);font-size:10.5px;padding:5px 11px}
+.modal-control-hint{margin-top:12px;border-radius:14px;font-size:11px;background:rgba(244,250,255,.9)}
+.game-control-hint{margin-top:9px}
+.color-opt .btn-keycap{margin-left:4px}
+@media (max-width:760px){.control-hint-bar{gap:4px 9px;padding:5px 9px;font-size:10px;border-radius:14px}.keycap{min-width:19px;height:19px;font-size:9px;padding:0 4px}.hint-sep{display:none}}
 @media (max-width:760px){
   .reconnect-card{padding:22px 20px 20px}
   .news-card .modal-head h2{font-size:28px}
   .news-bullets li{font-size:12px}
+  .hotseat-overlay{padding:16px}
+  .hotseat-card{padding:28px 20px 22px;border-radius:24px}
+  .hotseat-card p{font-size:12px}
+}
+@media (max-width:900px){
+  .prefs-grid.is-four{grid-template-columns:1fr}
+  .gamepad-badge{padding:0 7px}
+  .gamepad-badge .gamepad-badge-text{display:none}
 }
 
 </style>
@@ -1938,6 +1979,7 @@ html.no-animation .pill--timer.is-urgent{animation:none}
   <symbol id="i-send" viewBox="0 0 24 24"><path d="M4 11.5L20 4l-6 16-3.5-6.5z"/><path d="M10.5 13.5L20 4"/></symbol>
   <symbol id="i-news" viewBox="0 0 24 24"><path d="M3.5 9.5h3.2L18 5v14L6.7 14.5H3.5z"/><path d="M7 14.5l1.2 4.8h2.8l-1.3-4.2"/><path d="M20.5 9.2a3.2 3.2 0 010 5.6"/></symbol>
   <symbol id="i-survey" viewBox="0 0 24 24"><rect x="5" y="4.5" width="14" height="16.5" rx="2.5"/><path d="M9 4.5V3h6v1.5M8.5 10h7M8.5 14h7M8.5 18h4.5"/></symbol>
+  <symbol id="i-gamepad" viewBox="0 0 24 24"><path d="M7.2 7.5h9.6a4 4 0 013.9 3.1l.8 4.2a2.4 2.4 0 01-4.4 1.7l-1-1.5H7.9l-1 1.5a2.4 2.4 0 01-4.4-1.7l.8-4.2a4 4 0 013.9-3.1z"/><path d="M7.5 11v3M6 12.5h3"/><circle cx="15.7" cy="11.5" r=".8" fill="currentColor" stroke="none"/><circle cx="17.9" cy="13.3" r=".8" fill="currentColor" stroke="none"/></symbol>
   <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h8M16 7h4M4 17h4M12 17h8M4 12h16"/><circle cx="14" cy="7" r="2"/><circle cx="10" cy="17" r="2"/></symbol>
   <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
   <symbol id="i-notes" viewBox="0 0 24 24"><path d="M9 6h11M9 12h11M9 18h7"/><circle cx="4" cy="6" r="1.1" fill="currentColor" stroke="none"/><circle cx="4" cy="12" r="1.1" fill="currentColor" stroke="none"/><circle cx="4" cy="18" r="1.1" fill="currentColor" stroke="none"/></symbol>
@@ -1985,6 +2027,7 @@ html.no-animation .pill--timer.is-urgent{animation:none}
     </button>
     <div class="top-status" id="topStatus" hidden><span class="status-dot"></span><span id="topStatusText"></span></div>
     <div class="top-actions">
+      <span class="gamepad-badge" id="gamepadBadge" hidden></span>
       <button type="button" class="icon-btn" id="btnSettings" data-action="open-settings"></button>
       <button type="button" class="icon-btn" id="btnNews" data-action="open-news"></button>
       <button type="button" class="icon-btn game-only" id="btnNotes" data-action="open-notes" hidden></button>
@@ -2041,6 +2084,7 @@ html.no-animation .pill--timer.is-urgent{animation:none}
           <div class="prefs-grid" id="lobbyPrefs"></div>
         </section>
 
+        <div class="control-hint-bar lobby-control-hint" id="lobbyHint" hidden></div>
         <p class="lobby-foot"><span class="foot-dot"></span><span data-i18n="lobby.footer"></span><span class="lobby-version" data-app-version></span><span class="lobby-credit">© 回梦小依 (BackDream)</span></p>
       </div>
     </section>
@@ -2118,6 +2162,18 @@ html.no-animation .pill--timer.is-urgent{animation:none}
   </div>
 </div>
 
+<div id="hotseatOverlay" class="hotseat-overlay" hidden>
+  <div class="hotseat-card" role="dialog" aria-modal="true" aria-labelledby="hotseatTitle" tabindex="-1">
+    <span class="hotseat-eyebrow" id="hotseatEyebrow">HOTSEAT</span>
+    <div class="hotseat-num" id="hotseatNum" aria-hidden="true">1</div>
+    <span class="hotseat-step" id="hotseatStep"></span>
+    <h2 id="hotseatTitle"></h2>
+    <p id="hotseatDesc"></p>
+    <button type="button" class="btn btn-primary btn-lg hotseat-reveal-btn" id="btnHotseatReveal" data-action="hotseat-reveal"><span id="hotseatRevealText"></span><svg class="icon" aria-hidden="true"><use href="#i-arrow-right"></use></svg></button>
+    <p class="hotseat-hint" id="hotseatHint"></p>
+  </div>
+</div>
+
 <div id="fxLayer" class="fx-layer" aria-hidden="true"></div>
 <div id="bgmNowPlaying" class="bgm-now" role="note" hidden></div>
 <div id="toastRegion" class="toast-region" aria-live="assertive" aria-atomic="true"></div>
@@ -2126,7 +2182,7 @@ html.no-animation .pill--timer.is-urgent{animation:none}
 <script>
 (function () {
   'use strict';
-const APP_VERSION = "1.9.1";
+const APP_VERSION = "1.10.0";
 /* ==========================================================================
    SOLSTICE UNO — copy deck (简体中文 / English / 日本語)
    ========================================================================== */
@@ -2194,7 +2250,17 @@ const I18N = {
       "modeQuickHint": "一局定胜负",
       "modeMatch": "俱乐部赛",
       "modeMatchHint": "先到 500 分",
-      "previewWhisper": "SOFT LIGHT · SHARP MOVES"
+      "previewWhisper": "SOFT LIGHT · SHARP MOVES",
+      "prefTable": "对战模式",
+      "tableSolo": "单人 / AI",
+      "tableSoloHint": "挑战电脑",
+      "tableHotseat": "热座同屏",
+      "tableHotseatHint": "多人轮流用同一台设备",
+      "prefHotseatPlayers": "热座人数",
+      "hotseatHint": "热座同屏：{n} 位玩家轮流用同一台设备，轮到时才显示当前玩家的手牌。",
+      "hs2": "2 人",
+      "hs3": "3 人",
+      "hs4": "4 人"
     },
     "art": {
       "chipA": "108 张牌",
@@ -2712,7 +2778,16 @@ const I18N = {
       "reset": "恢复默认",
       "done": "完成",
       "music": "音乐音量",
-      "musicDesc": "主菜单与牌局的背景音乐，随界面切换并循环播放。整体输出已适当调低；0% 为静音，100% 为上限。"
+      "musicDesc": "主菜单与牌局的背景音乐，随界面切换并循环播放。整体输出已适当调低；0% 为静音，100% 为上限。",
+      "hotseat": "对战模式",
+      "hotseatDesc": "单人挑战 AI，或热座同屏让多位玩家轮流使用同一设备。",
+      "hotseatPlayers": "热座人数",
+      "hotseatPlayersDesc": "热座同屏的本地玩家数量（2–4 人）。",
+      "hotseatNote": "热座模式不使用 AI 风格或 AI 人数；每位玩家轮到时才显示自己的手牌。",
+      "inputHints": "按键提示",
+      "inputHintsDesc": "选择画面提示显示键盘快捷键还是手柄按键；鼠标与触控始终可用。",
+      "inputHintsKeyboard": "键盘",
+      "inputHintsGamepad": "手柄"
     },
     "ping": {
       "aria": "延迟 {ms} 毫秒"
@@ -2753,6 +2828,37 @@ const I18N = {
       "updateAvailable": "发现新版本 v{version}",
       "updateError": "暂时无法检查更新，请稍后再试。",
       "updateDownload": "前往下载"
+    },
+    "hotseat": {
+      "eyebrow": "HOTSEAT · 热座同屏",
+      "step": "第 {current} / {total} 位玩家",
+      "passTitle": "请把设备交给 {name}",
+      "passDesc": "其他玩家请暂时不要看屏幕。确认拿到设备后，再查看属于 {name} 的手牌。",
+      "reveal": "我是 {name}，查看手牌",
+      "hint": "键盘：Enter 确认 · 手柄：A 确认",
+      "seatTitle": "热座玩家",
+      "playerName": "玩家 {n}",
+      "turnOf": "{name} 的回合",
+      "revealKey": "查看手牌"
+    },
+    "gamepad": {
+      "badge": "手柄已连接",
+      "connected": "手柄已连接：方向键选择 · A 确认 · B 返回",
+      "disconnected": "手柄已断开",
+      "help": "手柄：方向键 / 左摇杆选择 · A 确认 · B 返回 · Start 菜单"
+    },
+    "hint": {
+      "move": "移动焦点",
+      "confirm": "确认",
+      "back": "返回",
+      "select": "选牌",
+      "play": "出牌",
+      "draw": "摸牌",
+      "keep": "保留所摸牌",
+      "uno": "喊 UNO",
+      "pages": "翻页",
+      "color": "选色",
+      "menu": "菜单"
     }
   },
   "en": {
@@ -2818,7 +2924,17 @@ const I18N = {
       "modeQuickHint": "One hand takes the night",
       "modeMatch": "Club match",
       "modeMatchHint": "First to 500 points",
-      "previewWhisper": "SOFT LIGHT · SHARP MOVES"
+      "previewWhisper": "SOFT LIGHT · SHARP MOVES",
+      "prefTable": "Play mode",
+      "tableSolo": "Solo / AI",
+      "tableSoloHint": "Challenge the computer",
+      "tableHotseat": "Hotseat",
+      "tableHotseatHint": "Share one device, take turns",
+      "prefHotseatPlayers": "Hotseat players",
+      "hotseatHint": "Hotseat: {n} players take turns on this device; only the active player's hand is shown.",
+      "hs2": "2 players",
+      "hs3": "3 players",
+      "hs4": "4 players"
     },
     "art": {
       "chipA": "108 cards",
@@ -3336,7 +3452,16 @@ const I18N = {
       "reset": "Reset to defaults",
       "done": "Done",
       "music": "Music Volume",
-      "musicDesc": "Looping background music for the main menu and card table. Overall output is kept lower; 0% is silent, 100% is the maximum."
+      "musicDesc": "Looping background music for the main menu and card table. Overall output is kept lower; 0% is silent, 100% is the maximum.",
+      "hotseat": "Play mode",
+      "hotseatDesc": "Play solo against AI, or pass one device between local players in Hotseat.",
+      "hotseatPlayers": "Hotseat players",
+      "hotseatPlayersDesc": "Number of local players sharing this device (2–4).",
+      "hotseatNote": "Hotseat does not use AI style or AI opponents; each player sees only their own hand on their turn.",
+      "inputHints": "Button hints",
+      "inputHintsDesc": "Choose whether on-screen hints show keyboard shortcuts or gamepad buttons. Mouse and touch stay available at all times.",
+      "inputHintsKeyboard": "Keyboard",
+      "inputHintsGamepad": "Gamepad"
     },
     "ping": {
       "aria": "Latency {ms} milliseconds"
@@ -3377,6 +3502,37 @@ const I18N = {
       "updateAvailable": "New version available: v{version}",
       "updateError": "Couldn't check for updates right now. Please try again later.",
       "updateDownload": "Get the update"
+    },
+    "hotseat": {
+      "eyebrow": "HOTSEAT",
+      "step": "Player {current} of {total}",
+      "passTitle": "Pass the device to {name}",
+      "passDesc": "Other players, please look away. Confirm you have the device before revealing {name}'s hand.",
+      "reveal": "I'm {name} — reveal my hand",
+      "hint": "Keyboard: Enter to confirm · Gamepad: A to confirm",
+      "seatTitle": "Hotseat player",
+      "playerName": "Player {n}",
+      "turnOf": "{name}'s turn",
+      "revealKey": "Reveal my hand"
+    },
+    "gamepad": {
+      "badge": "Gamepad connected",
+      "connected": "Gamepad connected — D-pad choose · A confirm · B back",
+      "disconnected": "Gamepad disconnected",
+      "help": "Gamepad: D-pad / left stick to choose · A confirm · B back · Start menu"
+    },
+    "hint": {
+      "move": "Move focus",
+      "confirm": "Confirm",
+      "back": "Back",
+      "select": "Pick a card",
+      "play": "Play",
+      "draw": "Draw",
+      "keep": "Keep drawn",
+      "uno": "Call UNO",
+      "pages": "Change page",
+      "color": "Pick a color",
+      "menu": "Menu"
     }
   },
   "ja": {
@@ -3442,7 +3598,17 @@ const I18N = {
       "modeQuickHint": "1 ラウンドで決着",
       "modeMatch": "クラブマッチ",
       "modeMatchHint": "先に 500 点",
-      "previewWhisper": "SOFT LIGHT · SHARP MOVES"
+      "previewWhisper": "SOFT LIGHT · SHARP MOVES",
+      "prefTable": "プレイモード",
+      "tableSolo": "ソロ / AI",
+      "tableSoloHint": "CPU と対戦",
+      "tableHotseat": "ホットシート",
+      "tableHotseatHint": "1 台の端末を交代で使用",
+      "prefHotseatPlayers": "ホットシート人数",
+      "hotseatHint": "ホットシート：{n} 人が 1 台の端末を交代で使い、手番のプレイヤーの手札だけを表示します。",
+      "hs2": "2 人",
+      "hs3": "3 人",
+      "hs4": "4 人"
     },
     "art": {
       "chipA": "108 枚",
@@ -3960,7 +4126,16 @@ const I18N = {
       "reset": "デフォルトに戻す",
       "done": "完了",
       "music": "BGM 音量",
-      "musicDesc": "メインメニューと対戦画面のBGMです。画面に合わせて切り替わり、ループ再生されます。全体の出力は控えめ。0% で消音、100% が最大です。"
+      "musicDesc": "メインメニューと対戦画面のBGMです。画面に合わせて切り替わり、ループ再生されます。全体の出力は控えめ。0% で消音、100% が最大です。",
+      "hotseat": "プレイモード",
+      "hotseatDesc": "ソロで AI と対戦するか、ホットシートで複数人が 1 台の端末を交代で使います。",
+      "hotseatPlayers": "ホットシート人数",
+      "hotseatPlayersDesc": "同じ端末を共有するローカルプレイヤー数（2–4 人）。",
+      "hotseatNote": "ホットシートでは AI スタイルや AI 人数は使いません。各プレイヤーは自分の手番にだけ手札を確認できます。",
+      "inputHints": "操作ヒント",
+      "inputHintsDesc": "画面のヒントにキーボードのショートカットとゲームパッドのボタンのどちらを表示するか選択します。マウスとタッチは常に使えます。",
+      "inputHintsKeyboard": "キーボード",
+      "inputHintsGamepad": "ゲームパッド"
     },
     "ping": {
       "aria": "遅延 {ms} ミリ秒"
@@ -4001,6 +4176,37 @@ const I18N = {
       "updateAvailable": "新しい版があります：v{version}",
       "updateError": "現在アップデートを確認できません。しばらくしてから再度お試しください。",
       "updateDownload": "ダウンロードへ"
+    },
+    "hotseat": {
+      "eyebrow": "HOTSEAT · ホットシート",
+      "step": "プレイヤー {current} / {total}",
+      "passTitle": "{name} さんに端末を渡してください",
+      "passDesc": "ほかのプレイヤーは画面を見ないでください。端末を受け取ったら、{name} さんの手札を確認しましょう。",
+      "reveal": "{name} です — 手札を表示",
+      "hint": "キーボード：Enter で決定 · ゲームパッド：A で決定",
+      "seatTitle": "ホットシート",
+      "playerName": "プレイヤー {n}",
+      "turnOf": "{name} の番",
+      "revealKey": "手札を表示"
+    },
+    "gamepad": {
+      "badge": "ゲームパッド接続中",
+      "connected": "ゲームパッド接続：方向キーで選択 · A 決定 · B 戻る",
+      "disconnected": "ゲームパッドが切断されました",
+      "help": "ゲームパッド：方向キー / 左スティックで選択 · A 決定 · B 戻る · Start メニュー"
+    },
+    "hint": {
+      "move": "移動",
+      "confirm": "決定",
+      "back": "戻る",
+      "select": "カード選択",
+      "play": "プレイ",
+      "draw": "ドロー",
+      "keep": "引いたカードを保持",
+      "uno": "UNO を宣言",
+      "pages": "ページ切替",
+      "color": "色を選ぶ",
+      "menu": "メニュー"
     }
   }
 };
@@ -4049,6 +4255,8 @@ const ui = {
   selectedCardId: null,
   lastCardTap: null,
   drag: null,
+  hotseatRevealed: false,
+  hotseatSeat: null,
   debug: false
 };
 
@@ -4082,7 +4290,7 @@ function detectLang() {
   return "zh";
 }
 function defaultPrefs() {
-  return { soundVolume: 70, musicVolume: 55, animations: true, highlight: true, sortHand: "color", difficulty: "normal", opponents: 3, mode: "quick" };
+  return { soundVolume: 70, musicVolume: 55, animations: true, highlight: true, sortHand: "color", difficulty: "normal", opponents: 3, mode: "quick", hotseat: false, hotseatPlayers: 2, inputHints: "keyboard" };
 }
 function normalizeVolumeValue(raw) {
   const n = Number(raw);
@@ -4104,7 +4312,10 @@ function loadSettings() {
     sortHand: ["color", "value", "off"].indexOf(raw.sortHand) >= 0 ? raw.sortHand : def.sortHand,
     difficulty: ["easy", "normal", "sharp"].indexOf(raw.difficulty) >= 0 ? raw.difficulty : def.difficulty,
     opponents: [1, 2, 3].indexOf(raw.opponents) >= 0 ? raw.opponents : def.opponents,
-    mode: ["quick", "match"].indexOf(raw.mode) >= 0 ? raw.mode : def.mode
+    mode: ["quick", "match"].indexOf(raw.mode) >= 0 ? raw.mode : def.mode,
+    hotseat: typeof raw.hotseat === "boolean" ? raw.hotseat : def.hotseat,
+    hotseatPlayers: [2, 3, 4].indexOf(raw.hotseatPlayers) >= 0 ? raw.hotseatPlayers : def.hotseatPlayers,
+    inputHints: ["keyboard", "gamepad"].indexOf(raw.inputHints) >= 0 ? raw.inputHints : def.inputHints
   };
 }
 function saveSettings() { writeStore(STORE_KEYS.settings, settings); }
@@ -4113,8 +4324,10 @@ function applySettings() {
   document.documentElement.classList.toggle("no-animation", off);
   document.documentElement.dataset.motion = off ? "off" : "on";
   document.documentElement.dataset.highlight = settings.highlight === false ? "off" : "on";
+  document.documentElement.dataset.inputHints = settings.inputHints === "gamepad" ? "gamepad" : "keyboard";
   try { Sound.applyVolume(); } catch (err) { /* audio optional */ }
   try { Music.applyVolume(); } catch (err) { /* audio optional */ }
+  if (typeof renderControlHints === "function") renderControlHints();
 }
 function motionReduced() {
   if (settings.animations === false) return true;
@@ -4131,7 +4344,7 @@ function loadStats() {
 }
 function saveStats() { writeStore(STORE_KEYS.stats, stats); }
 function saveState() {
-  if (!state || state.phase === "matchEnd" || state.network) return;
+  if (!state || state.phase === "matchEnd" || state.network || state.hotseat) return;
   writeStore(STORE_KEYS.save, state);
 }
 function clearSavedState() { removeStore(STORE_KEYS.save); }
@@ -4166,7 +4379,10 @@ function playerName(player) {
   return t(player.isHuman ? "players.you" : "players." + player.key);
 }
 function playerTitle(player) {
-  if (player.isHuman) return t(player.key === "human" ? "players.youTitle" : "players.guestTitle");
+  if (player.isHuman) {
+    if (String(player.key || "").indexOf("hotseat") === 0) return t("hotseat.seatTitle");
+    return t(player.key === "human" ? "players.youTitle" : "players.guestTitle");
+  }
   return t("players." + player.key + "Title");
 }
 function nameAt(s, index) { return playerName(s.players[index]); }
@@ -4702,7 +4918,7 @@ function finalizeRound(winner) {
     s.phase = "matchEnd";
     if (s.mode === "match") addLog(s, "champion", { p: winner });
     if (!s.statsRecorded) {
-      if (!s.network) {
+      if (!s.network && !s.hotseat) {
         stats.games += 1;
         if (winner === 0) {
           stats.wins += 1;
@@ -4715,7 +4931,7 @@ function finalizeRound(winner) {
       }
       s.statsRecorded = true;
     }
-    if (!s.network) clearSavedState();
+    if (!s.network && !s.hotseat) clearSavedState();
   }
   announceRoundOutcome(s, winner);
 }
@@ -4794,6 +5010,7 @@ function nextRound() {
   const s = state;
   if (!s || s.phase !== "roundEnd") return false;
   clearGameTimers();
+  if (s.hotseat) { ui.hotseatRevealed = false; ui.hotseatSeat = null; ui.selectedCardId = null; }
   s.round += 1;
   const starter = nextIndex(s, s.roundWinner, 1, 1);
   setupRound(s, starter);
@@ -4953,6 +5170,181 @@ const COLOR_WINDOW_MS = 12000;
 
 function mySeat() {
   return state && Number.isInteger(state.localSeat) ? state.localSeat : 0;
+}
+function isHotseat() { return !!(state && state.hotseat); }
+function hotseatActorSeat() {
+  const s = state;
+  if (!s) return 0;
+  if (s.phase === "colorChoice" && s.pendingWild) return s.pendingWild.player;
+  if (s.phase === "unoPending" && s.pendingUno) return s.pendingUno.player;
+  if (s.phase === "roundEnd" && s.roundWinner != null) return s.roundWinner;
+  if (s.phase === "matchEnd" && s.matchWinner != null) return s.matchWinner;
+  return s.currentPlayer;
+}
+function hotseatLocked() {
+  if (!isHotseat() || !state || ui.screen !== "game") return false;
+  if (state.phase === "roundEnd" || state.phase === "matchEnd") return false;
+  return !(ui.hotseatRevealed && ui.hotseatSeat === hotseatActorSeat());
+}
+function updateHotseatForAction() {
+  if (!isHotseat() || !state) return;
+  const actor = hotseatActorSeat();
+  if (ui.hotseatRevealed && ui.hotseatSeat !== actor) {
+    ui.hotseatRevealed = false;
+    ui.selectedCardId = null;
+    ui.lastCardTap = null;
+    if (typeof clearHandDragVisual === "function") clearHandDragVisual();
+  }
+  ui.hotseatSeat = actor;
+  state.localSeat = actor;
+}
+function revealHotseatHand() {
+  if (!hotseatLocked()) return;
+  const actor = hotseatActorSeat();
+  ui.hotseatRevealed = true;
+  ui.hotseatSeat = actor;
+  ui.selectedCardId = null;
+  ui.lastCardTap = null;
+  if (state) state.localSeat = actor;
+  try { playSfx("click"); } catch (err) { /* audio optional */ }
+  afterAction();
+}
+function renderHotseatOverlay() {
+  if (typeof document === "undefined") return;
+  const overlay = document.getElementById("hotseatOverlay");
+  if (!overlay) return;
+  const locked = hotseatLocked() && !!state;
+  overlay.hidden = !locked;
+  if (locked) {
+    const seat = hotseatActorSeat();
+    const pl = state.players[seat] || state.players[0];
+    const nm = playerName(pl);
+    const title = document.getElementById("hotseatTitle");
+    const desc = document.getElementById("hotseatDesc");
+    const step = document.getElementById("hotseatStep");
+    const hint = document.getElementById("hotseatHint");
+    const revealText = document.getElementById("hotseatRevealText");
+    const num = document.getElementById("hotseatNum");
+    const eyebrow = document.getElementById("hotseatEyebrow");
+    const btn = document.getElementById("btnHotseatReveal");
+    if (title) title.textContent = t("hotseat.passTitle", { name: nm });
+    if (desc) desc.textContent = t("hotseat.passDesc", { name: nm });
+    if (step) step.textContent = t("hotseat.step", { current: seat + 1, total: state.players.length });
+    const padHints = settings.inputHints === "gamepad";
+    if (hint) hint.innerHTML = keycapHTML(padHints ? "A" : "Enter") + " " + escHTML(t("hotseat.revealKey"));
+    if (revealText) revealText.textContent = t("hotseat.reveal", { name: nm });
+    if (num) num.textContent = String(seat + 1);
+    if (eyebrow) eyebrow.textContent = t("hotseat.eyebrow");
+    if (btn) setButtonKeycap(btn, padHints ? "A" : "Enter");
+    if (btn && !overlay.contains(document.activeElement)) {
+      try { btn.focus({ preventScroll: true }); } catch (err) { /* ignore */ }
+    }
+  } else if (overlay.contains(document.activeElement)) {
+    const fallback = ui.screen === "game" ? (document.querySelector("#hand .card.is-playable") || document.getElementById("drawPile") || document.getElementById("btnMenu")) : document.getElementById("btnStart");
+    if (fallback) { try { fallback.focus({ preventScroll: true }); } catch (err) { /* ignore */ } }
+  }
+  try { syncModalLayers(); } catch (err) { /* modal layer sync is optional before els is ready */ }
+}
+function keycapHTML(label) {
+  return '<kbd class="keycap">' + escHTML(String(label)) + "</kbd>";
+}
+function hintItemHTML(keys, label) {
+  const list = Array.isArray(keys) ? keys : [keys];
+  return '<span class="hint-item"><span class="hint-keys">' + list.map(keycapHTML).join("") + '</span><span>' + escHTML(label) + "</span></span>";
+}
+function hintBarHTML(items) {
+  return items.map(function (it) { return hintItemHTML(it[0], it[1]); }).join('<span class="hint-sep" aria-hidden="true">·</span>');
+}
+function setButtonKeycap(btn, label) {
+  if (!btn) return null;
+  let kc = null;
+  for (let i = 0; i < btn.children.length; i++) {
+    if (btn.children[i].classList && btn.children[i].classList.contains("btn-keycap")) { kc = btn.children[i]; break; }
+  }
+  if (!kc) {
+    kc = document.createElement("span");
+    kc.className = "btn-keycap";
+    btn.appendChild(kc);
+  }
+  if (label == null) { kc.hidden = true; kc.innerHTML = ""; }
+  else { kc.hidden = false; kc.innerHTML = keycapHTML(label); }
+  return kc;
+}
+function renderControlHints() {
+  if (typeof document === "undefined" || typeof settings === "undefined" || !settings) return;
+  const isPad = settings.inputHints === "gamepad";
+  const lobbyHint = document.getElementById("lobbyHint");
+  if (lobbyHint) {
+    const show = ui.screen === "lobby" && !topModal();
+    lobbyHint.hidden = !show;
+    if (show) {
+      lobbyHint.innerHTML = isPad
+        ? hintBarHTML([[["D-Pad / L"], t("hint.move")], [["A"], t("hint.confirm")], [["B"], t("hint.back")], [["Start"], t("hint.menu")]])
+        : hintBarHTML([[["Tab / ↑↓←→"], t("hint.move")], [["Enter"], t("hint.confirm")], [["Esc"], t("hint.back")]]);
+    }
+  }
+  let gameItems = null;
+  if (ui.screen === "game" && state && !hotseatLocked() && !ui.introActive) {
+    const st = state, mine = st.players[mySeat()];
+    if (mine && mine.isHuman && st.currentPlayer === mySeat()) {
+      if (st.phase === "playing") {
+        gameItems = isPad
+          ? [[["D-Pad", "LB·RB"], t("hint.select")], [["A"], t("hint.play")], [["B"], t("hint.draw")], [["Y"], t("hint.uno")]]
+          : [[["←", "→"], t("hint.select")], [["Enter"], t("hint.play")], [["D"], t("hint.draw")], [["U"], t("hint.uno")]];
+      } else if (st.phase === "drawnChoice") {
+        gameItems = isPad
+          ? [[["D-Pad"], t("hint.select")], [["A"], t("hint.play")], [["X"], t("hint.keep")], [["B"], t("hint.draw")]]
+          : [[["←", "→"], t("hint.select")], [["Enter"], t("hint.play")], [["K"], t("hint.keep")], [["D"], t("hint.draw")]];
+      }
+    }
+    if (st.phase === "unoPending" && st.pendingUno && st.pendingUno.player === mySeat()) {
+      gameItems = isPad ? [[["Y", "A"], t("hint.uno")]] : [[["U"], t("hint.uno")]];
+    }
+  }
+  const bar = document.getElementById("gameHintBar");
+  if (bar) { bar.hidden = !gameItems; bar.innerHTML = gameItems ? hintBarHTML(gameItems) : ""; }
+  const drawBtn = document.getElementById("drawPile");
+  if (drawBtn) {
+    const kc = setButtonKeycap(drawBtn, isPad ? "B" : "D");
+    if (kc) kc.hidden = drawBtn.classList.contains("is-disabled");
+  }
+  const unoBtn = document.getElementById("btnUno");
+  if (unoBtn) setButtonKeycap(unoBtn, isPad ? "Y" : "U");
+  const keepBtn = document.querySelector('#humanMeta [data-action="keep-drawn"]');
+  if (keepBtn) setButtonKeycap(keepBtn, isPad ? "X" : "K");
+  const hsBtn = document.getElementById("btnHotseatReveal");
+  if (hsBtn && hotseatLocked()) setButtonKeycap(hsBtn, isPad ? "A" : "Enter");
+  const top = typeof topModal === "function" ? topModal() : null;
+  if (!top) return;
+  const layer = layerFor(top.id);
+  const card = layer ? layer.querySelector(".modal-card") : null;
+  if (!card) return;
+  let mh = null;
+  for (let i = 0; i < card.children.length; i++) {
+    if (card.children[i].classList && card.children[i].classList.contains("modal-control-hint")) { mh = card.children[i]; break; }
+  }
+  if (!mh) {
+    mh = document.createElement("div");
+    mh.className = "control-hint-bar modal-control-hint";
+    card.appendChild(mh);
+  }
+  let items = null;
+  if (top.id === "modal-rules") {
+    items = isPad ? [[["LB", "RB"], t("hint.pages")], [["A"], t("hint.confirm")], [["B"], t("hint.back")]] : [[["←", "→"], t("hint.pages")], [["Esc"], t("hint.back")]];
+  } else if (top.id === "modal-color") {
+    items = isPad ? [[["D-Pad"], t("hint.move")], [["A"], t("hint.color")]] : [[["1", "2", "3", "4"], t("hint.color")]];
+  } else if (top.id === "modal-result") {
+    items = isPad ? [[["D-Pad"], t("hint.move")], [["A"], t("hint.confirm")]] : [[["Tab"], t("hint.move")], [["Enter"], t("hint.confirm")]];
+  } else {
+    items = isPad ? [[["D-Pad / L"], t("hint.move")], [["A"], t("hint.confirm")], [["B"], t("hint.back")]] : [[["Tab / ↑↓"], t("hint.move")], [["Enter"], t("hint.confirm")], [["Esc"], t("hint.back")]];
+  }
+  mh.hidden = !items;
+  mh.innerHTML = items ? hintBarHTML(items) : "";
+  if (top.id === "modal-color") {
+    const opts = Array.from(layer.querySelectorAll(".color-opt"));
+    const nums = ["1", "2", "3", "4", "5", "6"];
+    opts.forEach(function (btn, i) { setButtonKeycap(btn, isPad ? null : (nums[i] || null)); });
+  }
 }
 function isNetClient() {
   return !!(state && state.network && state.network.role === "client");
@@ -5586,6 +5978,7 @@ function startRoundIntro(key) {
 }
 function maybeStartRoundIntro() {
   if (!state || ui.screen !== "game") return false;
+  if (state.hotseat) return false;
   if (ui.introActive) return true;
   const key = state.id + ":" + state.round;
   if (state.turnCount === 0 && (state.phase === "playing" || state.phase === "colorChoice") && ui.introPlayedKey !== key) {
@@ -5602,6 +5995,7 @@ function markRoundIntroSkipped() {
 }
 function afterAction() {
   if (fastMode) return;
+  if (typeof updateHotseatForAction === "function") updateHotseatForAction();
   if (state && !state.network && state.phase !== "matchEnd") saveState();
   const prevMeta = ui.lastRendered || null;
   const action = state ? state.lastAction : null;
@@ -5686,6 +6080,7 @@ function renderTopbar() {
   });
   updateChatBadge();
   updateNewsBadge();
+  if (typeof Gamepad !== "undefined" && Gamepad.syncBadge) Gamepad.syncBadge();
   if (els.brandBtn) els.brandBtn.setAttribute("aria-label", t("meta.title"));
   if (!inGame) {
     els.topStatus.hidden = true;
@@ -5744,21 +6139,34 @@ function renderStatsInto(container, compact) {
 }
 function renderPrefs() {
   const groups = [
-    { key: "difficulty", label: t("lobby.prefDifficulty"), options: [
+    { key: "hotseat", label: t("lobby.prefTable"), options: [
+      { v: false, label: t("lobby.tableSolo"), small: t("lobby.tableSoloHint") },
+      { v: true, label: t("lobby.tableHotseat"), small: t("lobby.tableHotseatHint") }
+    ] }
+  ];
+  if (settings.hotseat) {
+    groups.push({ key: "hotseatPlayers", label: t("lobby.prefHotseatPlayers"), options: [
+      { v: 2, label: t("lobby.hs2") },
+      { v: 3, label: t("lobby.hs3") },
+      { v: 4, label: t("lobby.hs4") }
+    ] });
+  } else {
+    groups.push({ key: "difficulty", label: t("lobby.prefDifficulty"), options: [
       { v: "easy", label: t("lobby.diffEasy") },
       { v: "normal", label: t("lobby.diffNormal") },
       { v: "sharp", label: t("lobby.diffSharp") }
-    ] },
-    { key: "opponents", label: t("lobby.prefOpponents"), options: [
+    ] });
+    groups.push({ key: "opponents", label: t("lobby.prefOpponents"), options: [
       { v: 1, label: t("lobby.opp1"), small: t("lobby.opp1Hint") },
       { v: 2, label: t("lobby.opp2"), small: t("lobby.oppManyHint", { n: 2 }) },
       { v: 3, label: t("lobby.opp3"), small: t("lobby.oppManyHint", { n: 3 }) }
-    ] },
-    { key: "mode", label: t("lobby.prefMode"), options: [
-      { v: "quick", label: t("lobby.modeQuick"), small: t("lobby.modeQuickHint") },
-      { v: "match", label: t("lobby.modeMatch"), small: t("lobby.modeMatchHint") }
-    ] }
-  ];
+    ] });
+  }
+  groups.push({ key: "mode", label: t("lobby.prefMode"), options: [
+    { v: "quick", label: t("lobby.modeQuick"), small: t("lobby.modeQuickHint") },
+    { v: "match", label: t("lobby.modeMatch"), small: t("lobby.modeMatchHint") }
+  ] });
+  els.lobbyPrefs.classList.toggle("is-four", groups.length === 4);
   els.lobbyPrefs.innerHTML = groups.map(function (g) {
     const options = g.options.map(function (o) {
       const active = String(settings[g.key]) === String(o.v);
@@ -5768,7 +6176,7 @@ function renderPrefs() {
   }).join("");
   const diffKey = "lobby.diff" + settings.difficulty.charAt(0).toUpperCase() + settings.difficulty.slice(1) + "Hint";
   const modeHint = settings.mode === "match" ? t("lobby.modeMatchHint") : t("lobby.modeQuickHint");
-  els.prefNote.textContent = t(diffKey) + "  ·  " + modeHint;
+  els.prefNote.textContent = (settings.hotseat ? t("lobby.hotseatHint", { n: settings.hotseatPlayers }) : t(diffKey)) + "  ·  " + modeHint;
 }
 function renderLobby() {
   renderStatsInto(els.lobbyStats, false);
@@ -5821,7 +6229,7 @@ function promptInfo() {
     const text = isWild(top) ? t("prompt.yourTurnWildTop", vars) : t("prompt.yourTurnWith", Object.assign(vars, { target: targetLabel(top) }));
     return { text: text, cls: "is-your-turn" };
   }
-  return { text: t("prompt.aiThinking", { name: nameAt(s, s.currentPlayer) }), cls: "" };
+  return { text: t(s.hotseat ? "hotseat.turnOf" : "prompt.aiThinking", { name: nameAt(s, s.currentPlayer) }), cls: "" };
 }
 function renderSeat(p) {
   const s = state;
@@ -5850,7 +6258,7 @@ function renderCenter() {
   const top = topCard(s);
   const pendingColor = s.phase === "colorChoice" || !s.currentColor;
   const auraColor = pendingColor ? "none" : s.currentColor;
-  const canDraw = s.phase === "playing" && s.currentPlayer === mySeat() && s.players[mySeat()].isHuman;
+  const canDraw = !hotseatLocked() && s.phase === "playing" && s.currentPlayer === mySeat() && s.players[mySeat()].isHuman;
   const drawLabel = t("pile.drawCount", { n: s.deck.length });
   const prompt = promptInfo();
   const fresh = ui.lastDiscardId !== null && ui.lastDiscardId !== top.id;
@@ -5879,7 +6287,8 @@ function renderCenter() {
       "</div>" +
     "</div>" +
     '<div class="turn-pills">' + colorPill + '<span class="pill" aria-label="' + escHTML(t("pile.dirAria", { dir: dirLabel })) + '">' + icon(s.direction === -1 ? "rotate-ccw" : "rotate-cw") + escHTML(dirLabel) + "</span>" + turnTimerPillHTML() + "</div>" +
-    '<p class="prompt ' + prompt.cls + '" id="gamePrompt">' + escHTML(prompt.text) + "</p>";
+    '<p class="prompt ' + prompt.cls + '" id="gamePrompt">' + escHTML(prompt.text) + "</p>" +
+    '<div class="control-hint-bar game-control-hint" id="gameHintBar" hidden></div>';
 
   if (ui.liveText !== prompt.text) {
     ui.liveText = prompt.text;
@@ -5910,6 +6319,14 @@ function sortedHandForDisplay(cards) {
 function renderHuman() {
   clearHandDragVisual();
   const s = state;
+  if (hotseatLocked()) {
+    ui.selectedCardId = null;
+    els.humanMeta.innerHTML = "";
+    els.hand.innerHTML = "";
+    els.unoWrap.innerHTML = "";
+    layoutHand();
+    return;
+  }
   const me = mySeat();
   const pl = s.players[me];
   const live = s.phase !== "roundEnd" && s.phase !== "matchEnd";
@@ -5918,7 +6335,7 @@ function renderHuman() {
   if (!handInteractive || !ui.selectedCardId || !pl.hand.some(function (c) { return c.id === ui.selectedCardId; })) ui.selectedCardId = null;
   const keepBtn = s.phase === "drawnChoice" && s.currentPlayer === me && pl.isHuman
     ? '<button type="button" class="btn btn-ghost keep-btn" data-action="keep-drawn">' + escHTML(t("hand.keep")) + "</button>" : "";
-  const turnTag = active && live ? '<span class="hand-turn-tag">' + escHTML(t("hand.yourTurn")) + "</span>" : "";
+  const turnTag = active && live ? '<span class="hand-turn-tag">' + escHTML(isHotseat() ? t("hotseat.turnOf", { name: playerName(pl) }) : t("hand.yourTurn")) + "</span>" : "";
   const dragTip = active && live && !ui.introActive ? '<span class="hand-drag-tip">' + escHTML(t("hand.dragTip")) + "</span>" : "";
   const unoChip = live && pl.hand.length === 1 && pl.saidUno ? '<span class="uno-chip">UNO!</span>' : "";
   els.humanMeta.innerHTML =
@@ -6024,7 +6441,7 @@ function renderGame() {
   els.arena.setAttribute("aria-label", t("match.title"));
   if (els.screenGame) els.screenGame.setAttribute("aria-label", t("match.title"));
   const live = s.phase !== "roundEnd" && s.phase !== "matchEnd";
-  const localActive = live && s.players[mySeat()] && s.players[mySeat()].isHuman && activePlayerForUI() === mySeat() &&
+  const localActive = !hotseatLocked() && live && s.players[mySeat()] && s.players[mySeat()].isHuman && activePlayerForUI() === mySeat() &&
     (s.phase === "playing" || s.phase === "drawnChoice");
   els.arena.classList.toggle("is-your-turn", !!localActive);
   els.arena.classList.toggle("is-thinking", !!live && !localActive && !s.players[s.currentPlayer].isHuman && s.phase === "playing");
@@ -6511,9 +6928,10 @@ function topModal() { return ui.modalStack.length ? ui.modalStack[ui.modalStack.
 function hasModal(id) { return ui.modalStack.some(function (m) { return m.id === id; }); }
 function syncModalLayers() {
   const open = ui.modalStack.length > 0;
+  const hotLocked = (typeof hotseatLocked === "function" && hotseatLocked());
   if (els.app) {
-    els.app.inert = open;
-    if (open) els.app.setAttribute("aria-hidden", "true"); else els.app.removeAttribute("aria-hidden");
+    els.app.inert = open || hotLocked;
+    if (open || hotLocked) els.app.setAttribute("aria-hidden", "true"); else els.app.removeAttribute("aria-hidden");
   }
   document.body.classList.toggle("modal-open", open);
   MODAL_IDS.forEach(function (id) {
@@ -6566,6 +6984,7 @@ function openModal(id, opts) {
   renderModalContents();
   syncModalLayers();
   focusModal(layer, opts.focusSelector);
+  if (typeof renderControlHints === "function") renderControlHints();
   if (!opts.silent) playSfx("click");
 }
 function closeModalById(id, opts) {
@@ -6590,6 +7009,7 @@ function closeModalById(id, opts) {
     }
   }
   if (opts.schedule !== false) scheduleAIIfNeeded();
+  if (typeof renderControlHints === "function") renderControlHints();
 }
 function closeTopModal(opts) {
   const top = topModal();
@@ -6607,6 +7027,7 @@ function refreshTopModal(selector) {
   renderModalContents();
   const top = topModal();
   if (top) focusModal(layerFor(top.id), selector);
+  if (typeof renderControlHints === "function") renderControlHints();
 }
 function syncModalsWithState() {
   if (!state) {
@@ -6614,6 +7035,10 @@ function syncModalsWithState() {
     return;
   }
   if (ui.introActive) return;
+  if (typeof hotseatLocked === "function" && hotseatLocked()) {
+    ["modal-color", "modal-result"].forEach(function (id) { closeModalById(id, { force: true, restore: false, schedule: false }); });
+    return;
+  }
   const wantColor = state.phase === "colorChoice" && state.pendingWild && state.pendingWild.player === mySeat();
   if (wantColor) {
     if (!hasModal("modal-color")) openModal("modal-color", { dismissible: false, silent: true });
@@ -6856,6 +7281,36 @@ const UPDATE_RELEASES_URL = "https://github.com/Okbackv/Solstice-UNO/releases/la
 const UPDATE_TIMEOUT_MS = 12000;
 let newsUpdateState = { status: "idle", latest: "", url: "" };
 const NEWS_ITEMS = [
+  {
+    version: "1.10.0", date: "2026-12-20",
+    title: { zh: "热座同屏 · 全手柄支持", en: "Hotseat on one screen · Full gamepad support", ja: "ホットシート・ゲームパッド完全対応" },
+    items: {
+      zh: [
+        "新增「热座同屏」：2–4 位玩家轮流使用同一台设备，无需局域网。开局前把设备交给当前玩家，确认后才显示属于他的手牌，换人后旧手牌立刻从界面与辅助技术树中隐藏。",
+        "同一回合内摸到可出的牌或打出变色牌时仍由本人继续操作；回合交给下一位玩家时自动盖上传机遮罩，带玩家序号、姓名与「我是玩家 X，查看手牌」按钮。",
+        "热座对局不计入单机战绩、不写入单机存档；联机、快速双击出牌、拖动、键盘和原有单人模式全部保留。",
+        "新增完整手柄支持（标准映射：Xbox / DualSense / Switch Pro 等）：方向键或左摇杆浏览菜单与设置，A 确认、B 返回，Start 打开菜单 / 设置，View 打开规则书，LB/RB 翻规则页；游戏中方向键选牌、A 选中 / 打出、B 或 LT 摸牌、Y 或 RT 喊 UNO、X 保留所摸牌，LB/RB 切换手牌；设置滑块可用左右键调节。",
+        "按键提示更清楚：大厅、牌桌、变色 / 结算等弹窗与传机遮罩会显示对应按键徽标；在设置 → 操作方式中可切换「键盘 / 手柄」提示（键盘新增 K 保留所摸牌）。鼠标与触控始终启用，切换提示不会禁用手柄或键盘操作。",
+        "手柄只在连接时显示提示与顶栏徽标，不改变原有鼠标、触屏和键盘操作。房主程序现已同步提供简体中文 / English /日本語 界面。"
+      ],
+      en: [
+        "New Hotseat mode: 2–4 players share one device with no LAN needed. Before each turn, pass the device and confirm before that player's hand is revealed; when the turn moves on, the previous hand is removed from both the screen and the accessibility tree.",
+        "Drawing a playable card or playing a wild keeps the same player in control. Passing to the next player raises a privacy cover with player number, name and an “I'm ... — reveal my hand” button.",
+        "Hotseat games do not affect solo stats or the solo save. LAN, double-click to play, drag, keyboard and the original solo modes are all retained.",
+        "Full gamepad support (standard mapping: Xbox / DualSense / Switch Pro and similar): D-pad or left stick navigates menus and settings, A confirms, B goes back, Start opens the menu/settings, View opens the rulebook, LB/RB turn rulebook pages. In-game: D-pad picks a card, A selects/plays, B or LT draws, Y or RT calls UNO, X keeps the drawn card, LB/RB cycle the hand; settings sliders adjust with left/right.",
+        "Clearer key hints: the lobby, table, color/result dialogs and hotseat pass screen show matching keycaps. In Settings → Controls, switch between Keyboard and Gamepad hints (keyboard gains K to keep the drawn card). Mouse and touch stay available at all times; switching the hint display never disables gamepad or keyboard play.",
+        "A toast and top-bar badge show controller connection; mouse, touch and keyboard keep working as before. Solstice LAN Host is now available in Simplified Chinese, English and Japanese too."
+      ],
+      ja: [
+        "新モード「ホットシート」：2–4 人が LAN なしで 1 台の端末を交代で使えます。手番ごとに端末を渡し、確認後にそのプレイヤーの手札を表示します。次の手番に移ると、前の手札は画面とアクセシビリティツリーから即座に消えます。",
+        "引いたカードがプレイ可能な場合やワイルドを出した場合は同じプレイヤーが続けて操作します。次の人に移る時は番号・名前・「…です — 手札を表示」ボタン付きの受け渡し画面が出ます。",
+        "ホットシートの対戦はソロの戦績やセーブに影響しません。LAN、ダブルクリック、ドラッグ、キーボード、従来のソロモードはすべて残ります。",
+        "標準マッピングのゲームパッドに完全対応（Xbox / DualSense / Switch Pro など）：方向キーまたは左スティックでメニューと設定を移動、A で決定、B で戻る、Start でメニュー / 設定、View でルールブック、LB/RB でルールページ送り。対戦中は方向キーでカード選択、A で選択 / プレイ、B または LT でドロー、Y または RT で UNO、X で引いたカードをキープ、LB/RB で手札を切り替え。設定のスライダーは左右キーで調整できます。",
+        "操作ヒントを強化：ロビー、テーブル、色 / 結果ダイアログ、ホットシートの受け渡し画面に対応するキーキャップを表示します。設定 → 操作方式で「キーボード / ゲームパッド」のヒントを切り替え可能（キーボードでは K で引いたカードを保持）。マウスとタッチは常に使え、ヒントの切り替えでゲームパッドやキーボード操作が無効になることはありません。",
+        "コントローラー接続時は通知とトップバーのバッジを表示し、マウス・タッチ・キーボードも従来どおり使えます。Solstice LAN Host も簡体字中国語・English・日本語の3言語に対応しました。"
+      ]
+    }
+  },
   {
     version: "1.9.1", date: "2026-12-20",
     title: { zh: "检查更新", en: "Check for updates", ja: "アップデートを確認" },
@@ -7123,20 +7578,21 @@ function renderResultCard() {
   const isRound = s.phase === "roundEnd";
   const w = isRound ? s.roundWinner : s.matchWinner;
   if (w == null) return;
-  const human = w === mySeat();
+  const personal = !s.hotseat && w === mySeat();
+  const human = s.hotseat ? true : personal;
   let eyebrow, title, lead;
   if (isRound) {
     eyebrow = t("result.roundEyebrow");
-    title = human ? t("result.roundTitleHuman", { round: s.round }) : t("result.roundTitleAI", { name: nameAt(s, w), round: s.round });
-    lead = human ? t("result.roundLeadHuman", { pts: s.roundPoints }) : t("result.roundLeadAI", { name: nameAt(s, w), pts: s.roundPoints });
+    title = personal ? t("result.roundTitleHuman", { round: s.round }) : t("result.roundTitleAI", { name: nameAt(s, w), round: s.round });
+    lead = personal ? t("result.roundLeadHuman", { pts: s.roundPoints }) : t("result.roundLeadAI", { name: nameAt(s, w), pts: s.roundPoints });
   } else if (s.mode === "quick") {
     eyebrow = t("result.quickEyebrow");
-    title = human ? t("result.quickTitleHuman") : t("result.quickTitleAI", { name: nameAt(s, w) });
-    lead = human ? t("result.quickLeadHuman") : t("result.quickLeadAI", { name: nameAt(s, w) });
+    title = personal ? t("result.quickTitleHuman") : t("result.quickTitleAI", { name: nameAt(s, w) });
+    lead = personal ? t("result.quickLeadHuman") : t("result.quickLeadAI", { name: nameAt(s, w) });
   } else {
     eyebrow = t("result.matchEyebrow");
-    title = human ? t("result.championTitleHuman") : t("result.championTitleAI", { name: nameAt(s, w) });
-    lead = human ? t("result.matchLeadHuman") : t("result.matchLeadAI", { name: nameAt(s, w) });
+    title = personal ? t("result.championTitleHuman") : t("result.championTitleAI", { name: nameAt(s, w) });
+    lead = personal ? t("result.matchLeadHuman") : t("result.matchLeadAI", { name: nameAt(s, w) });
   }
   const rows = s.players.map(function (pl, i) {
     const isW = i === w;
@@ -7185,6 +7641,8 @@ function renderAll() {
   ensureModalFocus();
   if (typeof Music !== "undefined" && Music.sync) Music.sync();
   if (typeof renderReconnectUI === "function") renderReconnectUI();
+  if (typeof renderHotseatOverlay === "function") renderHotseatOverlay();
+  if (typeof renderControlHints === "function") renderControlHints();
 }
 
 /* --------------------------------------------------------------------------
@@ -7272,14 +7730,17 @@ function renderSettingsCard() {
       '<div class="settings-list">' +
         row("settings.highlight", "settings.highlightDesc", settingsSwitchHTML("highlight", "settings.highlight")) +
         row("settings.sortHand", "settings.sortHandDesc", settingsChoiceHTML("sortHand", "settings.sortHand", [{ value: "color", labelKey: "settings.sortColor" }, { value: "value", labelKey: "settings.sortValue" }, { value: "off", labelKey: "settings.sortOff" }], false)) +
+        row("settings.inputHints", "settings.inputHintsDesc", settingsChoiceHTML("inputHints", "settings.inputHints", [{ value: "keyboard", labelKey: "settings.inputHintsKeyboard" }, { value: "gamepad", labelKey: "settings.inputHintsGamepad" }], false)) +
       "</div></section>" +
     '<section class="settings-section" aria-labelledby="settingsTable"><h3 class="settings-section-title" id="settingsTable">' + escHTML(t("settings.table")) + "</h3>" +
       '<div class="settings-list">' +
-        row("settings.difficulty", "settings.difficultyDesc", settingsChoiceHTML("difficulty", "settings.difficulty", [{ value: "easy", labelKey: "lobby.diffEasy" }, { value: "normal", labelKey: "lobby.diffNormal" }, { value: "sharp", labelKey: "lobby.diffSharp" }], locked), tableCls) +
-        row("settings.opponents", "settings.opponentsDesc", settingsChoiceHTML("opponents", "settings.opponents", [{ value: 1, labelKey: "lobby.opp1" }, { value: 2, labelKey: "lobby.opp2" }, { value: 3, labelKey: "lobby.opp3" }], locked), tableCls) +
+        row("settings.hotseat", "settings.hotseatDesc", settingsChoiceHTML("hotseat", "settings.hotseat", [{ value: false, labelKey: "lobby.tableSolo" }, { value: true, labelKey: "lobby.tableHotseat" }], locked), locked ? tableCls : "") +
+        row("settings.hotseatPlayers", "settings.hotseatPlayersDesc", settingsChoiceHTML("hotseatPlayers", "settings.hotseatPlayers", [{ value: 2, labelKey: "lobby.hs2" }, { value: 3, labelKey: "lobby.hs3" }, { value: 4, labelKey: "lobby.hs4" }], locked || !settings.hotseat), tableCls) +
+        row("settings.difficulty", "settings.difficultyDesc", settingsChoiceHTML("difficulty", "settings.difficulty", [{ value: "easy", labelKey: "lobby.diffEasy" }, { value: "normal", labelKey: "lobby.diffNormal" }, { value: "sharp", labelKey: "lobby.diffSharp" }], locked || settings.hotseat), tableCls) +
+        row("settings.opponents", "settings.opponentsDesc", settingsChoiceHTML("opponents", "settings.opponents", [{ value: 1, labelKey: "lobby.opp1" }, { value: 2, labelKey: "lobby.opp2" }, { value: 3, labelKey: "lobby.opp3" }], locked || settings.hotseat), tableCls) +
         row("settings.mode", "settings.modeDesc", settingsChoiceHTML("mode", "settings.mode", [{ value: "quick", labelKey: "lobby.modeQuick" }, { value: "match", labelKey: "lobby.modeMatch" }], locked), tableCls) +
       "</div>" +
-      '<div class="settings-note' + (locked ? " is-warn" : "") + '">' + icon(locked ? "bulb" : "spark") + "<span>" + escHTML(t(locked ? "settings.locked" : "settings.nextGame")) + "</span></div></section>" +
+      '<div class="settings-note' + (locked ? " is-warn" : "") + '">' + icon(locked || settings.hotseat ? "bulb" : "spark") + "<span>" + escHTML(t(locked ? "settings.locked" : settings.hotseat ? "settings.hotseatNote" : "settings.nextGame")) + "</span></div></section>" +
     '<div class="settings-actions"><button type="button" class="btn btn-ghost btn-sm" data-action="settings-reset">' + icon("undo") + "<span>" + escHTML(t("settings.reset")) + "</span></button>" +
       '<div class="settings-actions-right"><button type="button" class="btn btn-primary btn-lg" data-action="close-settings" data-autofocus><span>' + escHTML(t("settings.done")) + "</span></button></div></div>";
 }
@@ -7317,10 +7778,12 @@ function updateSetting(key, rawValue, focusSelector) {
     value = normalizeVolumeValue(num);
   } else {
     if (key === "opponents") value = Number(value);
-    const allowed = { difficulty: ["easy", "normal", "sharp"], opponents: [1, 2, 3], mode: ["quick", "match"], animations: [true, false], highlight: [true, false], sortHand: ["color", "value", "off"] }[key];
+    if (key === "hotseatPlayers") value = Number(value);
+    if (key === "hotseat") value = value === true || value === "true" || value === "1" || value === 1;
+    const allowed = { difficulty: ["easy", "normal", "sharp"], opponents: [1, 2, 3], mode: ["quick", "match"], hotseat: [true, false], hotseatPlayers: [2, 3, 4], animations: [true, false], highlight: [true, false], sortHand: ["color", "value", "off"], inputHints: ["keyboard", "gamepad"] }[key];
     if (!allowed || allowed.indexOf(value) < 0) return;
   }
-  if (["difficulty", "opponents", "mode"].indexOf(key) >= 0 && hasModal("modal-settings") && settingsTableLocked()) return;
+  if (["difficulty", "opponents", "mode", "hotseat", "hotseatPlayers"].indexOf(key) >= 0 && hasModal("modal-settings") && settingsTableLocked()) return;
   if (settings[key] === value) {
     if (isVolume) syncVolumeControls();
     return;
@@ -7344,17 +7807,22 @@ function updateSetting(key, rawValue, focusSelector) {
     });
   }
   playSfx("click");
+  if (typeof renderControlHints === "function") renderControlHints();
 }
 function beginNewGame(opts) {
   opts = opts || {};
   const chosen = {
     difficulty: ["easy", "normal", "sharp"].indexOf(opts.difficulty) >= 0 ? opts.difficulty : settings.difficulty,
     opponents: [1, 2, 3].indexOf(opts.opponents) >= 0 ? opts.opponents : settings.opponents,
-    mode: ["quick", "match"].indexOf(opts.mode) >= 0 ? opts.mode : settings.mode
+    mode: ["quick", "match"].indexOf(opts.mode) >= 0 ? opts.mode : settings.mode,
+    hotseat: typeof opts.hotseat === "boolean" ? opts.hotseat : settings.hotseat,
+    hotseatPlayers: [2, 3, 4].indexOf(Number(opts.hotseatPlayers)) >= 0 ? Number(opts.hotseatPlayers) : settings.hotseatPlayers
   };
   settings.difficulty = chosen.difficulty;
   settings.opponents = chosen.opponents;
   settings.mode = chosen.mode;
+  settings.hotseat = chosen.hotseat;
+  settings.hotseatPlayers = chosen.hotseatPlayers;
   saveSettings();
   Chat.reset();
   clearGameTimers();
@@ -7365,6 +7833,8 @@ function beginNewGame(opts) {
   closeAllModals({ restore: false });
   ui.screen = "game";
   ui.localSeat = 0;
+  ui.hotseatRevealed = false;
+  ui.hotseatSeat = null;
   ui.lastDiscardId = null;
   ui.lastRendered = null;
   ui.lastBannerSig = null;
@@ -7376,7 +7846,18 @@ function beginNewGame(opts) {
   ui.liveText = "";
   ui.newConfirm = false;
   ui.resetConfirm = false;
-  state = createGame(chosen);
+  if (chosen.hotseat) {
+    const names = [];
+    for (let i = 0; i < chosen.hotseatPlayers; i++) names.push(t("hotseat.playerName", { n: i + 1 }));
+    const playersConfig = names.map(function (nm, i) {
+      return { key: "hotseat" + (i + 1), isHuman: true, name: nm, avatar: "human" };
+    });
+    state = createGame({ playersConfig: playersConfig, difficulty: chosen.difficulty, mode: chosen.mode });
+    state.hotseat = true;
+    state.localSeat = 0;
+  } else {
+    state = createGame(chosen);
+  }
   Sound.init();
   afterAction();
 }
@@ -7396,6 +7877,8 @@ function resumeSavedGame() {
   closeAllModals({ restore: false });
   ui.screen = "game";
   ui.localSeat = 0;
+  ui.hotseatRevealed = false;
+  ui.hotseatSeat = null;
   ui.newConfirm = false;
   ui.resetConfirm = false;
   ui.lastDiscardId = null;
@@ -7431,6 +7914,8 @@ function goLobby() {
   closeAllModals({ restore: false });
   ui.screen = "lobby";
   state = null;
+  ui.hotseatRevealed = false;
+  ui.hotseatSeat = null;
   ui.lastDiscardId = null;
   ui.lastRendered = null;
   ui.lastBannerSig = null;
@@ -7455,6 +7940,7 @@ function shakeCard(btn) {
 function humanDrawRequest() {
   if (!state || ui.screen !== "game") return;
   if (ui.introActive) return;
+  if (hotseatLocked()) return;
   if (lanReconnectBlocked()) return;
   const s = state;
   const me = mySeat();
@@ -7475,6 +7961,7 @@ function humanDrawRequest() {
 function keepDrawnByUser() {
   const me = mySeat();
   if (ui.introActive) return;
+  if (hotseatLocked()) return;
   if (!state || state.phase !== "drawnChoice" || state.currentPlayer !== me || !state.players[me].isHuman) return;
   playSfx("keep");
   if (isNetClient()) {
@@ -7488,6 +7975,7 @@ function keepDrawnByUser() {
 function callUnoByUser() {
   const me = mySeat();
   if (ui.introActive) return;
+  if (hotseatLocked()) return;
   if (!state || state.phase !== "unoPending" || !state.pendingUno || state.pendingUno.player !== me) return;
   if (isNetClient()) { Lan.sendAction("callUno", {}); return; }
   callUno(me);
@@ -7495,6 +7983,7 @@ function callUnoByUser() {
 function chooseColorByUser(color) {
   const me = mySeat();
   if (ui.introActive) return;
+  if (hotseatLocked()) return;
   if (!state || state.phase !== "colorChoice" || COLORS.indexOf(color) < 0 || !state.pendingWild || state.pendingWild.player !== me) return;
   if (isNetClient()) {
     Lan.sendAction("chooseColor", { color: color });
@@ -7524,7 +8013,7 @@ function refreshHandSelection() {
   });
 }
 function setHandSelection(id, btn) {
-  if (!state || ui.screen !== "game" || ui.introActive) return;
+  if (!state || ui.screen !== "game" || ui.introActive || hotseatLocked()) return;
   const pl = state.players[mySeat()];
   if (!pl || !pl.isHuman || !pl.hand.some(function (c) { return c.id === id; })) return;
   const now = (typeof performance !== "undefined" && performance.now) ? performance.now() : Date.now();
@@ -7550,6 +8039,7 @@ function clearHandDragVisual() {
 function tryPlayHandCard(btn, id) {
   if (!state || ui.screen !== "game") return;
   if (ui.introActive) return;
+  if (hotseatLocked()) return;
   const s = state;
   const me = mySeat();
   const pl = s.players[me];
@@ -7674,6 +8164,7 @@ function onHandPointerCancel(e) {
 }
 function handleAction(action, el) {
   if (lanReconnectBlocked()) return;
+  if (hotseatLocked() && action !== "hotseat-reveal") return;
   switch (action) {
     case "brand":
       if (ui.screen === "game") goLobby();
@@ -7732,6 +8223,9 @@ function handleAction(action, el) {
     case "check-update":
       checkSolsticeUpdates();
       break;
+    case "hotseat-reveal":
+      revealHotseatHand();
+      break;
     case "close-chat":
       closeModalById("modal-chat");
       break;
@@ -7772,7 +8266,7 @@ function handleAction(action, el) {
         playSfx("click");
         refreshTopModal('[data-action="menu-new"]');
       } else {
-        beginNewGame({ difficulty: settings.difficulty, opponents: settings.opponents, mode: settings.mode });
+        beginNewGame({ difficulty: settings.difficulty, opponents: settings.opponents, mode: settings.mode, hotseat: state && state.hotseat ? true : settings.hotseat, hotseatPlayers: state && state.hotseat ? state.players.length : settings.hotseatPlayers });
       }
       break;
     case "menu-reset-stats":
@@ -7807,6 +8301,9 @@ function handleAction(action, el) {
         closeModalById("modal-result", { force: true, restore: false, schedule: false });
         clearGameTimers();
         clearActionFx();
+        ui.hotseatRevealed = false;
+        ui.hotseatSeat = null;
+        ui.selectedCardId = null;
         ui.lastDiscardId = null;
         nextRound();
       }
@@ -7814,7 +8311,7 @@ function handleAction(action, el) {
     case "result-again":
       if (state && !isNetClient()) {
         if (state.network) Lan.startGameFromRoster();
-        else beginNewGame({ difficulty: state.difficulty, opponents: state.opponents, mode: state.mode });
+        else beginNewGame({ difficulty: state.difficulty, opponents: state.opponents, mode: state.mode, hotseat: !!state.hotseat, hotseatPlayers: state.hotseat ? state.players.length : settings.hotseatPlayers });
       }
       break;
     case "result-lobby":
@@ -7936,10 +8433,12 @@ function onDocumentKeydown(e) {
   }
   if (ui.screen !== "game" || !state) return;
   if (ui.introActive) return;
+  if (hotseatLocked()) return;
   if (e.ctrlKey || e.metaKey || e.altKey) return;
   const key = e.key;
   if ((key === "u" || key === "U") && state.phase === "unoPending") { e.preventDefault(); callUnoByUser(); return; }
   if (key === "d" || key === "D") { e.preventDefault(); humanDrawRequest(); return; }
+  if ((key === "k" || key === "K") && state.phase === "drawnChoice" && state.currentPlayer === mySeat()) { e.preventDefault(); keepDrawnByUser(); return; }
   if (key === "?") { e.preventDefault(); openRules(); return; }
   if ((state.phase === "playing" || state.phase === "drawnChoice") && state.currentPlayer === mySeat() && state.players[mySeat()].isHuman) {
     const cards = Array.from(els.hand.querySelectorAll(".card"));
@@ -8018,6 +8517,11 @@ function setupDebug() {
     APP_VERSION: APP_VERSION,
     getNewsUpdateState: function () { return Object.assign({}, newsUpdateState); },
     checkSolsticeUpdates: checkSolsticeUpdates,
+    Gamepad: Gamepad,
+    hotseatLocked: hotseatLocked,
+    hotseatActorSeat: hotseatActorSeat,
+    revealHotseatHand: revealHotseatHand,
+    updateHotseatForAction: updateHotseatForAction,
     Sound: Sound,
     Music: Music,
     Chat: Chat,
@@ -9762,6 +10266,298 @@ const Lan = {
 /* --------------------------------------------------------------------------
    Boot
    -------------------------------------------------------------------------- */
+/* --------------------------------------------------------------------------
+   Gamepad: standard-mapping controllers for gameplay, hotseat and all menus
+   -------------------------------------------------------------------------- */
+const Gamepad = (function () {
+  const S = { started: false, connected: false, id: "", index: null, prevButtons: {}, dir: "", nextRepeat: 0, lastPad: null };
+  const DEADZONE = 0.55;
+  function now() { return (typeof performance !== "undefined" && performance.now) ? performance.now() : Date.now(); }
+  function isDown(pad, i) {
+    const b = pad && pad.buttons ? pad.buttons[i] : null;
+    if (!b) return false;
+    if (typeof b === "object") return !!b.pressed || Number(b.value) > 0.5;
+    return !!b;
+  }
+  function pickPad() {
+    let list = null;
+    try { list = navigator && typeof navigator.getGamepads === "function" ? navigator.getGamepads() : null; } catch (err) { list = null; }
+    if (!list) return null;
+    let fallback = null;
+    for (let i = 0; i < list.length; i++) {
+      const pad = list[i];
+      if (!pad || pad.connected === false || !pad.buttons || !pad.axes) continue;
+      if (pad.mapping === "standard" || pad.buttons.length >= 16) return pad;
+      if (!fallback) fallback = pad;
+    }
+    return fallback;
+  }
+  function readDir(pad) {
+    let dx = 0, dy = 0;
+    if (isDown(pad, 14)) dx = -1; else if (isDown(pad, 15)) dx = 1;
+    if (isDown(pad, 12)) dy = -1; else if (isDown(pad, 13)) dy = 1;
+    if (!dx && !dy && pad.axes && pad.axes.length >= 2) {
+      const ax = Number(pad.axes[0]) || 0, ay = Number(pad.axes[1]) || 0;
+      if (Math.abs(ax) > DEADZONE || Math.abs(ay) > DEADZONE) {
+        if (Math.abs(ax) >= Math.abs(ay)) dx = ax > 0 ? 1 : -1;
+        else dy = ay > 0 ? 1 : -1;
+      }
+    }
+    if (dx && dy) return dy < 0 ? "up" : "down";
+    if (dx) return dx < 0 ? "left" : "right";
+    if (dy) return dy < 0 ? "up" : "down";
+    return "";
+  }
+  function syncBadge() {
+    const badge = typeof document !== "undefined" ? document.getElementById("gamepadBadge") : null;
+    if (!badge) return;
+    badge.hidden = !S.connected;
+    if (S.connected) {
+      const label = t("gamepad.badge");
+      badge.innerHTML = icon("gamepad") + '<span class="gamepad-badge-text">' + escHTML(label) + "</span>";
+      badge.setAttribute("aria-label", label + " · " + t("gamepad.help"));
+      badge.title = t("gamepad.help");
+    }
+  }
+  function candidateList(scope) {
+    if (!scope) return [];
+    const raw = Array.from(scope.querySelectorAll('button, [href], input, select, textarea, [tabindex]'));
+    return raw.filter(function (el) {
+      if (el.disabled) return false;
+      if (el.getAttribute("tabindex") === "-1") return false;
+      if (el.hidden || el.closest("[hidden]") || el.closest("[inert]")) return false;
+      if (el.getAttribute("aria-hidden") === "true") return false;
+      if (el.tagName === "INPUT" && el.type === "hidden") return false;
+      const cs = window.getComputedStyle(el);
+      if (cs.display === "none" || cs.visibility === "hidden" || Number(cs.opacity) === 0) return false;
+      const r = el.getBoundingClientRect();
+      return r.width > 1 && r.height > 1;
+    });
+  }
+  function focusCandidate(el) {
+    if (!el) return;
+    try { el.focus({ preventScroll: true }); } catch (err) { try { el.focus(); } catch (err2) { /* ignore */ } }
+    try { el.scrollIntoView({ block: "nearest", inline: "nearest" }); } catch (err3) { /* ignore */ }
+  }
+  function adjustRange(input, dir) {
+    const key = input.getAttribute("data-setting");
+    if (!key) return;
+    const cur = Number(input.value);
+    const min = Number(input.min || 0), max = Number(input.max || 100);
+    const next = Math.max(min, Math.min(max, cur + (dir === "right" ? 5 : -5)));
+    if (next === cur) return;
+    updateSetting(key, next, 'input[data-setting="' + key + '"]');
+    if (key === "soundVolume" && typeof previewSoundVolume === "function") previewSoundVolume();
+  }
+  function moveFocus(dir, scope) {
+    const items = candidateList(scope);
+    if (!items.length) return false;
+    const active = document.activeElement;
+    if (active && active.tagName === "INPUT" && active.type === "range" && items.indexOf(active) >= 0 && (dir === "left" || dir === "right")) {
+      adjustRange(active, dir);
+      return true;
+    }
+    if (active && (active.tagName === "INPUT" || active.tagName === "TEXTAREA") && active.type !== "range" && (dir === "left" || dir === "right")) return false;
+    if (!active || items.indexOf(active) < 0) {
+      focusCandidate(dir === "left" || dir === "up" ? items[items.length - 1] : items[0]);
+      return true;
+    }
+    const cr = active.getBoundingClientRect();
+    const cx = cr.left + cr.width / 2, cy = cr.top + cr.height / 2;
+    let best = null, bestScore = Infinity;
+    for (const el of items) {
+      if (el === active) continue;
+      const r = el.getBoundingClientRect();
+      const x = r.left + r.width / 2, y = r.top + r.height / 2;
+      const dx = x - cx, dy = y - cy;
+      let primary = 0, secondary = 0;
+      if (dir === "left") { primary = -dx; secondary = Math.abs(dy); }
+      else if (dir === "right") { primary = dx; secondary = Math.abs(dy); }
+      else if (dir === "up") { primary = -dy; secondary = Math.abs(dx); }
+      else { primary = dy; secondary = Math.abs(dx); }
+      if (primary < 6) continue;
+      const score = primary + secondary * (dir === "left" || dir === "right" ? 2.2 : 1.5);
+      if (score < bestScore) { bestScore = score; best = el; }
+    }
+    if (!best) {
+      const idx = items.indexOf(active);
+      best = items[(idx + (dir === "right" || dir === "down" ? 1 : -1) + items.length) % items.length];
+    }
+    focusCandidate(best);
+    return true;
+  }
+  function scrollModal(dir) {
+    const top = typeof topModal === "function" ? topModal() : null;
+    if (!top) return false;
+    const layer = layerFor(top.id);
+    const card = layer ? layer.querySelector(".modal-card") : null;
+    if (!card) return false;
+    const delta = Math.round(Math.max(120, card.clientHeight * 0.55)) * dir;
+    if (typeof card.scrollBy === "function") card.scrollBy({ top: delta, behavior: "auto" }); else card.scrollTop += delta;
+    return true;
+  }
+  function activateFocused() {
+    if (hotseatLocked()) { revealHotseatHand(); return; }
+    const top = typeof topModal === "function" ? topModal() : null;
+    const scope = top ? layerFor(top.id) : document.getElementById("app");
+    const items = candidateList(scope);
+    if (!items.length) return;
+    let el = document.activeElement;
+    if (!el || items.indexOf(el) < 0) { focusCandidate(items[0]); return; }
+    if (el.tagName === "INPUT" || el.tagName === "TEXTAREA" || el.tagName === "SELECT") {
+      if (el.type === "range") return;
+      try { el.focus(); } catch (err) { /* ignore */ }
+      return;
+    }
+    el.click();
+  }
+  function setSelectedCard(btn) {
+    if (!btn) return;
+    ui.selectedCardId = btn.dataset.cardId || null;
+    ui.lastCardTap = null;
+    refreshHandSelection();
+    try { btn.focus({ preventScroll: true }); } catch (err) { /* ignore */ }
+  }
+  function cycleHand(delta) {
+    if (!state || ui.screen !== "game" || hotseatLocked() || ui.introActive || topModal()) return;
+    const s = state, me = mySeat();
+    if (!s.players[me] || !s.players[me].isHuman) return;
+    if (s.phase !== "playing" && s.phase !== "drawnChoice") return;
+    const cards = Array.from(els.hand.querySelectorAll(".card[data-card-id]"));
+    if (!cards.length) return;
+    let idx = cards.findIndex(function (c) { return c.dataset.cardId === ui.selectedCardId; });
+    if (idx < 0) {
+      const playable = cards.filter(function (c) { return c.classList.contains("is-playable"); });
+      if (playable.length) { setSelectedCard(delta > 0 ? playable[0] : playable[playable.length - 1]); return; }
+      idx = delta > 0 ? -1 : 0;
+    }
+    idx = (idx + delta + cards.length) % cards.length;
+    setSelectedCard(cards[idx]);
+  }
+  function activateHandButton() {
+    if (!state || ui.screen !== "game" || hotseatLocked() || ui.introActive || topModal()) return;
+    const s = state, me = mySeat();
+    const pl = s.players[me];
+    if (!pl || !pl.isHuman) return;
+    if (s.phase === "unoPending") { callUnoByUser(); return; }
+    if (s.phase !== "playing" && s.phase !== "drawnChoice") return;
+    if (s.currentPlayer !== me) return;
+    const cards = Array.from(els.hand.querySelectorAll(".card[data-card-id]"));
+    if (!cards.length) return;
+    let btn = cards.find(function (c) { return c.dataset.cardId === ui.selectedCardId; });
+    if (!btn) { setSelectedCard(cards.find(function (c) { return c.classList.contains("is-playable"); }) || cards[0]); return; }
+    tryPlayHandCard(btn, btn.dataset.cardId);
+  }
+  function openRulesFromPad() { if (typeof openRules === "function" && !topModal()) openRules(); }
+  function openMenuFromPad() {
+    if (ui.screen === "game" && state && !topModal()) {
+      ui.newConfirm = false; ui.resetConfirm = false;
+      openModal("modal-menu", { dismissible: true });
+    } else if (ui.screen === "lobby" && !topModal()) openSettingsModal();
+  }
+  function handleDir(dir) {
+    if (typeof lanReconnectBlocked === "function" && lanReconnectBlocked()) return;
+    if (hotseatLocked()) { focusCandidate(document.getElementById("btnHotseatReveal")); return; }
+    const top = typeof topModal === "function" ? topModal() : null;
+    if (top) { moveFocus(dir, layerFor(top.id)); return; }
+    if (ui.screen === "game" && state) {
+      if (dir === "left" || dir === "up") cycleHand(-1); else cycleHand(1);
+      return;
+    }
+    moveFocus(dir, document.getElementById("app"));
+  }
+  function handleButton(i) {
+    if (typeof lanReconnectBlocked === "function" && lanReconnectBlocked()) return;
+    if (hotseatLocked()) {
+      if (i === 0 || i === 3 || i === 9) revealHotseatHand();
+      return;
+    }
+    const top = typeof topModal === "function" ? topModal() : null;
+    if (top) {
+      if (i === 1 || i === 8 || (i === 9 && top.dismissible)) { if (top.dismissible) closeTopModal(); return; }
+      if (top.id === "modal-rules" && i === 4) { ruleGo(-1); return; }
+      if (top.id === "modal-rules" && i === 5) { ruleGo(1); return; }
+      if (i === 6) { scrollModal(-1); return; }
+      if (i === 7) { scrollModal(1); return; }
+      if (i === 0 || i === 2) { activateFocused(); return; }
+      return;
+    }
+    if (ui.screen === "game" && state) {
+      if (i === 9) { openMenuFromPad(); return; }
+      if (i === 8) { openRulesFromPad(); return; }
+      if (state.phase === "unoPending") { if (i === 0 || i === 2 || i === 3 || i === 7) callUnoByUser(); return; }
+      if (i === 2 && state.phase === "drawnChoice" && state.currentPlayer === mySeat()) { keepDrawnByUser(); return; }
+      if (i === 0 || i === 2) { activateHandButton(); return; }
+      if (i === 1 || i === 6) { humanDrawRequest(); return; }
+      if (i === 4) { cycleHand(-1); return; }
+      if (i === 5) { cycleHand(1); return; }
+      return;
+    }
+    if (i === 9) { openMenuFromPad(); return; }
+    if (i === 8) { openRulesFromPad(); return; }
+    if (i === 0 || i === 2) { activateFocused(); return; }
+    if (i === 6 || i === 7) { window.scrollBy(0, (i === 6 ? -1 : 1) * Math.round(window.innerHeight * 0.6)); return; }
+  }
+  function setConnection(pad) {
+    if (pad) {
+      if (S.connected && S.index === pad.index && S.id === (pad.id || "")) return;
+      const was = S.connected;
+      S.connected = true; S.index = pad.index; S.id = pad.id || "Gamepad";
+      S.prevButtons = {}; S.dir = ""; S.nextRepeat = 0;
+      for (let i = 0; i < 16; i++) S.prevButtons[i] = isDown(pad, i);
+      S.dir = readDir(pad); S.nextRepeat = now() + 420;
+      syncBadge();
+      if (!fastMode) showToast("gamepad.connected", {}, "good", 2400);
+      return;
+    }
+    if (S.connected) {
+      S.connected = false; S.index = null; S.id = ""; S.prevButtons = {}; S.dir = ""; S.nextRepeat = 0;
+      syncBadge();
+      if (!fastMode) showToast("gamepad.disconnected", {}, "warn", 2200);
+    }
+  }
+  function poll() {
+    const pad = pickPad();
+    setConnection(pad);
+    if (!pad || !S.connected) return;
+    const tNow = now();
+    for (let i = 0; i < 16; i++) {
+      if (i >= 12 && i <= 15) continue;
+      const down = isDown(pad, i);
+      const was = !!S.prevButtons[i];
+      S.prevButtons[i] = down;
+      if (down && !was) { try { handleButton(i); } catch (err) { try { console.warn("Gamepad button error:", err); } catch (e) { /* ignore */ } } }
+    }
+    const dir = readDir(pad);
+    if (dir !== S.dir) {
+      S.dir = dir;
+      if (dir) {
+        try { handleDir(dir); } catch (err) { try { console.warn("Gamepad direction error:", err); } catch (e) { /* ignore */ } }
+        S.nextRepeat = tNow + 420;
+      }
+    } else if (dir && tNow >= S.nextRepeat) {
+      try { handleDir(dir); } catch (err) { /* ignore */ }
+      S.nextRepeat = tNow + 135;
+    }
+  }
+  function start() {
+    if (S.started) return;
+    S.started = true;
+    if (typeof window !== "undefined") {
+      window.addEventListener("gamepadconnected", function () { setTimeout(poll, 0); });
+      window.addEventListener("gamepaddisconnected", function () { setTimeout(poll, 0); });
+    }
+    poll();
+    function frame() {
+      try { poll(); } catch (err) { /* ignore */ }
+      if (typeof window !== "undefined" && typeof window.requestAnimationFrame === "function") window.requestAnimationFrame(frame);
+    }
+    if (typeof window !== "undefined" && typeof window.requestAnimationFrame === "function") window.requestAnimationFrame(frame);
+    else if (typeof setInterval === "function") setInterval(function () { try { poll(); } catch (err) { /* ignore */ } }, 16);
+  }
+  return { init: start, poll: poll, syncBadge: syncBadge, isConnected: function () { return S.connected; }, getState: function () { return { connected: S.connected, id: S.id, index: S.index, dir: S.dir }; }, debugButton: handleButton, debugDir: handleDir };
+})();
+
 function init() {
   const $ = function (id) { return document.getElementById(id); };
   els = {
@@ -9814,6 +10610,7 @@ function init() {
   bindEvents();
   renderAll();
   Lan.init();
+  if (typeof Gamepad !== "undefined" && Gamepad.init) Gamepad.init();
   setInterval(function () { if (typeof renderReconnectUI === "function") renderReconnectUI(); }, 250);
   if (ui.debug) {
     setupDebug();

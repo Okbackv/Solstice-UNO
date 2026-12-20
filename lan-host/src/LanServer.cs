@@ -89,7 +89,7 @@ namespace SolsticeLanHost
             if (html == null || html.Length == 0) throw new ArgumentException("The imported HTML file is empty.");
             if (port < 1024 || port > 65535) throw new ArgumentException("Port must be between 1024 and 65535.");
             _html = html;
-            _htmlName = htmlName ?? "Solstice UNO v1.9.1.html";
+            _htmlName = htmlName ?? "Solstice UNO v1.10.0.html";
             _port = port;
             _roomCode = NormalizeRoom(roomCode);
             RoomCode = _roomCode;
@@ -241,13 +241,13 @@ namespace SolsticeLanHost
             _acceptThread.IsBackground = true;
             _acceptThread.Name = "SolsticeLan Accept";
             _acceptThread.Start();
-            Log("服务已启动 · 端口 " + _port + " · 房间号 " + _roomCode);
-            Log("传输协议：HTTP（页面）+ WebSocket（房间消息）· TCP");
+            Log(HostLoc.F("服务已启动 · 端口 {0} · 房间号 {1}", _port, _roomCode));
+            Log(HostLoc.T("传输协议：HTTP（页面）+ WebSocket（房间消息）· TCP"));
             string[] urls = LocalUrls;
-            for (int i = 0; i < urls.Length; i++) Log("访问地址: " + urls[i]);
+            for (int i = 0; i < urls.Length; i++) Log(HostLoc.F("访问地址: {0}", urls[i]));
             string[] wsUrls = LocalWsUrls;
-            for (int i = 0; i < wsUrls.Length; i++) Log("加入对局 WS 地址: " + wsUrls[i]);
-            Log("请在“窗口防火墙”提示中允许“专用网络”，否则同一 Wi-Fi 下的朋友可能无法连接。");
+            for (int i = 0; i < wsUrls.Length; i++) Log(HostLoc.F("加入对局 WS 地址: {0}", wsUrls[i]));
+            Log(HostLoc.T("请在“窗口防火墙”提示中允许“专用网络”，否则同一 Wi-Fi 下的朋友可能无法连接。"));
         }
 
         public void Stop()
@@ -268,7 +268,7 @@ namespace SolsticeLanHost
                 try { SendFrame(c, 0x8, new byte[0]); } catch { }
                 c.Close();
             }
-            Log("服务已停止。");
+            Log(HostLoc.T("服务已停止。"));
         }
 
         void AcceptLoop()
@@ -379,7 +379,7 @@ namespace SolsticeLanHost
             }
             catch (Exception ex)
             {
-                Log("HTTP 连接异常: " + ex.Message);
+                Log(HostLoc.F("HTTP 连接异常: {0}", ex.Message));
                 try { if (stream != null) stream.Close(); } catch { }
                 SafeClose(tcp);
             }
@@ -416,7 +416,7 @@ namespace SolsticeLanHost
             Dictionary<string, object> d = new Dictionary<string, object>();
             d["ok"] = true;
             d["app"] = "solstice-lan";
-            d["version"] = "1.5.1";
+            d["version"] = "1.6.0";
             d["transport"] = "HTTP + WebSocket over TCP";
             d["room"] = _roomCode;
             d["wsPath"] = "/ws";
@@ -436,7 +436,7 @@ namespace SolsticeLanHost
             {
                 d["ok"] = _running;
                 d["app"] = "solstice-lan";
-                d["version"] = "1.5.1";
+                d["version"] = "1.6.0";
                 d["transport"] = "HTTP + WebSocket over TCP";
                 d["room"] = _roomCode;
                 d["hostConnected"] = _host != null;
@@ -468,7 +468,7 @@ namespace SolsticeLanHost
             try { tcp.ReceiveTimeout = 0; } catch { }
             WsClient client = new WsClient(tcp, stream);
             lock (_sync) { _all.Add(client); }
-            Log("浏览器已连接 WebSocket · " + client.Remote);
+                Log(HostLoc.F("浏览器已连接 WebSocket · {0}", client.Remote));
             try
             {
                 WsLoop(client);
@@ -476,12 +476,12 @@ namespace SolsticeLanHost
             catch (IOException) { /* browser closed the tab */ }
             catch (SocketException) { }
             catch (ObjectDisposedException) { }
-            catch (Exception ex) { Log("WebSocket 异常: " + ex.Message); }
+                catch (Exception ex) { Log(HostLoc.F("WebSocket 异常: {0}", ex.Message)); }
             finally
             {
                 RemoveClient(client);
                 client.Close();
-                Log("浏览器已断开 · " + client.Remote);
+                Log(HostLoc.F("浏览器已断开 · {0}", client.Remote));
             }
         }
 
@@ -722,7 +722,7 @@ namespace SolsticeLanHost
                 return;
             }
             SendJson(client, new Dictionary<string, object> { { "type", "created" }, { "room", _roomCode }, { "peerId", client.PeerId } });
-            Log("房主创建房间 " + _roomCode + " · " + name);
+            Log(HostLoc.F("房主创建房间 {0} · {1}", _roomCode, name));
         }
 
         void HandleJoin(WsClient client, Dictionary<string, object> msg)
@@ -770,7 +770,7 @@ namespace SolsticeLanHost
             peer["version"] = client.AppVersion ?? "";
             if (resumeToken.Length > 0) peer["resumeToken"] = resumeToken;
             SendJson(host, peer);
-            Log(name + " 加入房间（" + _guests.Count + "/" + MaxGuests + " 位朋友）");
+            Log(HostLoc.F("{0} 加入房间（{1}/{2} 位朋友）", name, _guests.Count, MaxGuests));
         }
 
         void HandleRelay(WsClient client, Dictionary<string, object> msg)
@@ -840,7 +840,7 @@ namespace SolsticeLanHost
                     closed["reason"] = "host-left";
                     SendJson(g, closed);
                 }
-                Log("房主已离开，房间关闭；已通知 " + closeGuests.Count + " 位玩家。");
+            Log(HostLoc.F("房主已离开，房间关闭；已通知 {0} 位玩家。", closeGuests.Count));
             }
         }
     }

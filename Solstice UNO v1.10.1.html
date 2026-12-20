@@ -9,7 +9,7 @@
 <meta name="publisher" content="回梦小依 (BackDream)">
 <meta name="copyright" content="Copyright © 回梦小依 (BackDream)">
 <meta name="application-name" content="Solstice UNO · 至日优诺">
-<meta name="version" content="1.10.0">
+<meta name="version" content="1.10.1">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%2360adf2'/%3E%3Crect x='17' y='11' width='30' height='42' rx='6' transform='rotate(-8 32 32)' fill='%23ffffff'/%3E%3Ccircle cx='32' cy='32' r='9' fill='%234b98e2'/%3E%3Cg stroke='%23ffffff' stroke-width='3' stroke-linecap='round'%3E%3Cpath d='M32 16v5M32 43v5M16 32h5M43 32h5'/%3E%3C/g%3E%3C/svg%3E">
 <title>Solstice UNO</title>
 <style>
@@ -2182,7 +2182,7 @@ html.no-animation .pill--timer.is-urgent{animation:none}
 <script>
 (function () {
   'use strict';
-const APP_VERSION = "1.10.0";
+const APP_VERSION = "1.10.1";
 /* ==========================================================================
    SOLSTICE UNO — copy deck (简体中文 / English / 日本語)
    ========================================================================== */
@@ -7277,10 +7277,35 @@ const NEWS_SEEN_STORAGE_KEY = "solstice-uno.news-seen";
 const SURVEY_URL = "https://v.wjx.cn/vm/YYHQQ9v.aspx";
 const UPDATE_REPO = "Okbackv/Solstice-UNO";
 const UPDATE_LATEST_RELEASE_API = "https://api.github.com/repos/Okbackv/Solstice-UNO/releases/latest";
+const UPDATE_MANIFEST_MIRRORS = [
+  "https://cdn.jsdelivr.net/gh/Okbackv/Solstice-UNO@main/version.json",
+  "https://raw.githubusercontent.com/Okbackv/Solstice-UNO/main/version.json"
+];
 const UPDATE_RELEASES_URL = "https://github.com/Okbackv/Solstice-UNO/releases/latest";
 const UPDATE_TIMEOUT_MS = 12000;
 let newsUpdateState = { status: "idle", latest: "", url: "" };
 const NEWS_ITEMS = [
+  {
+    version: "1.10.1", date: "2026-12-20",
+    title: { zh: "更新检查更稳了", en: "More reliable update checks", ja: "アップデート確認を改善" },
+    items: {
+      zh: [
+        "修复 GitHub 匿名 API 额度用尽（HTTP 403）时「检查更新」只会显示失败的问题：游戏仍先访问 Releases API；如果 API 受限、超时或返回异常，会自动改读 jsDelivr / raw.githubusercontent.com 上的官方 version.json 中的 releaseTag。",
+        "只有点击「检查更新」时才会访问这些地址；不自动轮询、不下载或执行任何文件。三条路径都失败时仍显示友好提示，内置公告与离线游玩不受影响。",
+        "房主程序 v1.6.1 同步加入相同的清单镜像回退；版本号升至 1.10.1 / 1.6.1。"
+      ],
+      en: [
+        "Fixed update checking showing an error when the anonymous GitHub API quota is exhausted (HTTP 403): the game still tries the Releases API first, then falls back to the official version.json on jsDelivr / raw.githubusercontent.com and reads its releaseTag when the API is rate-limited, times out or returns an error.",
+        "These addresses are only contacted after you click Check for updates. Nothing is polled, downloaded or executed automatically; when every path fails the friendly error remains, and offline play plus built-in notes are unaffected.",
+        "Solstice LAN Host v1.6.1 adds the same manifest-mirror fallback; versions are now 1.10.1 / 1.6.1."
+      ],
+      ja: [
+        "GitHub の匿名 API の利用枠が尽きた場合（HTTP 403）に「アップデートを確認」が失敗表示だけになる問題を修正しました。ゲームは Releases API を先に確認し、API の制限・タイムアウト・エラー時は jsDelivr / raw.githubusercontent.com 上の公式 version.json の releaseTag へ自動的にフォールバックします。",
+        "これらのアドレスへ接続するのは「アップデートを確認」をクリックしたときだけです。自動ポーリング・ダウンロード・実行は行いません。すべての経路が失敗した場合は従来どおり分かりやすいエラーを表示し、内蔵の更新情報とオフラインプレイはそのまま使えます。",
+        "Solstice LAN Host v1.6.1 にも同じマニフェストのミラー フォールバックを追加しました。バージョンは 1.10.1 / 1.6.1 です。"
+      ]
+    }
+  },
   {
     version: "1.10.0", date: "2026-12-20",
     title: { zh: "热座同屏 · 全手柄支持", en: "Hotseat on one screen · Full gamepad support", ja: "ホットシート・ゲームパッド完全対応" },
@@ -7438,24 +7463,52 @@ function refreshNewsUpdateBar() {
   const next = holder.firstElementChild;
   if (next) bar.replaceWith(next);
 }
+async function fetchUpdateJson(url, headers, timeoutMs) {
+  const ctrl = new AbortController();
+  const timer = setTimeout(function () { ctrl.abort(); }, timeoutMs);
+  try {
+    const res = await fetch(url, { headers: headers, cache: "no-store", signal: ctrl.signal });
+    if (!res.ok) throw new Error("Update source HTTP " + res.status);
+    return await res.json();
+  } finally {
+    clearTimeout(timer);
+  }
+}
 async function checkSolsticeUpdates() {
   if (newsUpdateState && newsUpdateState.status === "checking") return;
   newsUpdateState = { status: "checking", latest: "", url: "" };
   refreshNewsUpdateBar();
   try {
-    const ctrl = new AbortController();
-    const timer = setTimeout(function () { ctrl.abort(); }, UPDATE_TIMEOUT_MS);
-    let res;
+    let tag = "";
+    let releaseUrl = UPDATE_RELEASES_URL;
+    let lastError = null;
     try {
-      res = await fetch(UPDATE_LATEST_RELEASE_API, { headers: { "Accept": "application/vnd.github+json" }, cache: "no-store", signal: ctrl.signal });
-    } finally {
-      clearTimeout(timer);
+      const data = await fetchUpdateJson(UPDATE_LATEST_RELEASE_API, { "Accept": "application/vnd.github+json" }, UPDATE_TIMEOUT_MS);
+      const candidate = String((data && data.tag_name) || "").replace(/^v/i, "").trim();
+      if (!/^\d+(?:\.\d+)*(?:[-+][0-9A-Za-z.-]+)?$/.test(candidate)) throw new Error("Invalid release tag");
+      tag = candidate;
+      releaseUrl = (data && typeof data.html_url === "string" && /^https:\/\/github\.com\/Okbackv\/Solstice-UNO\/releases(?:\/|$)/.test(data.html_url)) ? data.html_url : UPDATE_RELEASES_URL;
+    } catch (apiErr) {
+      lastError = apiErr;
     }
-    if (!res.ok) throw new Error("GitHub HTTP " + res.status);
-    const data = await res.json();
-    const tag = String((data && data.tag_name) || "").replace(/^v/i, "").trim();
-    if (!/^\d+(?:\.\d+)*(?:[-+][0-9A-Za-z.-]+)?$/.test(tag)) throw new Error("Invalid release tag");
-    const releaseUrl = (data && typeof data.html_url === "string" && /^https:\/\/github\.com\/Okbackv\/Solstice-UNO\/releases(?:\/|$)/.test(data.html_url)) ? data.html_url : UPDATE_RELEASES_URL;
+    if (!tag) {
+      for (let i = 0; i < UPDATE_MANIFEST_MIRRORS.length; i++) {
+        const base = UPDATE_MANIFEST_MIRRORS[i];
+        try {
+          const url = base + (base.indexOf("?") >= 0 ? "&" : "?") + "t=" + Date.now();
+          const data = await fetchUpdateJson(url, { "Accept": "application/json" }, Math.min(UPDATE_TIMEOUT_MS, 9000));
+          const candidate = String((data && (data.releaseTag || (data.game && data.game.version))) || "").trim().replace(/^v/i, "").trim();
+          if (!/^\d+(?:\.\d+)*(?:[-+][0-9A-Za-z.-]+)?$/.test(candidate)) throw new Error("Invalid manifest tag");
+          tag = candidate;
+          releaseUrl = UPDATE_RELEASES_URL;
+          lastError = null;
+          break;
+        } catch (mirrorErr) {
+          lastError = mirrorErr;
+        }
+      }
+    }
+    if (!tag) throw lastError || new Error("Update check failed");
     if (compareAppVersions(tag, APP_VERSION) > 0) newsUpdateState = { status: "available", latest: tag, url: releaseUrl };
     else newsUpdateState = { status: "latest", latest: tag, url: releaseUrl };
   } catch (err) {

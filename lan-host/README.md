@@ -1,14 +1,23 @@
 # Solstice LAN Host · 局域网房主程序
 
-这是 Solstice UNO 的房主端桌面工具（Windows 单文件 exe，**v1.6.0 · 回梦小依 (BackDream)**），提供 **简体中文 / English / 日本語** 界面。它负责：
+这是 Solstice UNO 的房主端桌面工具（Windows 单文件 exe，**v1.6.1 · 回梦小依 (BackDream)**），提供 **简体中文 / English / 日本語** 界面。它负责：
 
-1. 导入随游戏提供的 **`Solstice UNO v1.10.0.html`**（也接受旧名 `Solstice UNO.html` 及其他版本号的 `Solstice UNO v….html`），把同一份单文件游戏原样提供给局域网内的浏览器；
+1. 导入随游戏提供的 **`Solstice UNO v1.10.1.html`**（也接受旧名 `Solstice UNO.html` 及其他版本号的 `Solstice UNO v….html`），把同一份单文件游戏原样提供给局域网内的浏览器；
 2. 提供 HTTP 页面与 WebSocket 中继（`/ws`），让房主浏览器、朋友浏览器之间传递大厅、对局、聊天、踢人、重连令牌与版本信息；
 3. 在窗口里显示运行状态、分享地址、房间号和日志；窗口左下角的「更新公告」链接可随时打开内置更新公告。
 
 对局规则仍由房主浏览器里同一套游戏引擎计算，房主浏览器是权威端；中继只转发 JSON，不连接互联网。**内部传输为 HTTP（页面）+ WebSocket（房间消息）· TCP**。窗口以白 / 浅蓝卡片式界面展示这些信息；程序使用自绘的多尺寸图标（`assets/solstice-icon.ico`，由 `tools/IconGen.cs` 以 System.Drawing 绘制后编译嵌入）。
 
-## v1.6.0 更新：English / 日本語 界面
+## v1.6.1 修复：更新检查回退
+
+- **原因**：v1.6.0 及以前只访问 GitHub 匿名 Contents API；匿名额度 60 次/小时/IP 用尽后返回 HTTP 403，界面就显示「暂时无法检查更新」。不是发布地址或 `version.json` 失效。
+- **回退顺序**：仍先请求 GitHub Contents API；如果它返回 403 / 429 / 其他非 2xx、TLS / 网络错误、超时或 JSON 解析失败，自动依次读取 jsDelivr CDN（`https://cdn.jsdelivr.net/gh/Okbackv/Solstice-UNO@main/version.json?t=<ticks>`）与 raw.githubusercontent.com（`https://raw.githubusercontent.com/Okbackv/Solstice-UNO/main/version.json?t=<ticks>`）上的直接 manifest JSON。每个源最多 12 秒；全部失败才显示友好错误。
+- **覆盖变量**：`SOLSTICE_UPDATE_MANIFEST_URL` 仍作为首选清单覆盖（设置后默认不访问公网回退，保持确定性）；新增可选 `SOLSTICE_UPDATE_MANIFEST_FALLBACKS`（用 `;` 或空白分隔的 HTTP(S) 地址列表）指定首选失败后的回退序列，便于本地镜像与自动化测试。
+- **版本同步**：`SolsticeLanHost v1.6.1.exe`（**833,536 字节**，SHA-256 `a468b85a4997a0cd96723c9ba9b32789c19e50501eb8279d0bc75ca74b2b0ba4`，FileVersion `1.6.1.0`，ProductVersion `1.6.1 · 回梦小依 (BackDream)`）；页眉 / 页脚 / 公告副标题 / Assembly / `/api/config` / `/api/health` 均为 **1.6.1**；默认示例文件名更新为 `Solstice UNO v1.10.1.html`。三语内置公告顶部新增 v1.6.1 说明，v1.6.0 往期记录保留。
+- **配套游戏 v1.10.1**：只改「检查更新」逻辑与版本号，热座、手柄、按键提示、联机协议均未改；Releases API 受阻时读取同一个 jsDelivr / raw 清单的 `releaseTag`。部署时请使用新的 `Solstice UNO v1.10.1.html` 与 host v1.6.1。
+- **验证**：使用 `SOLSTICE_UPDATE_MANIFEST_URL=http://127.0.0.1:8777/forbidden`（403）与 `SOLSTICE_UPDATE_MANIFEST_FALLBACKS=http://127.0.0.1:8777/manifest.json`（`host.version=1.6.2`）启动最终 GUI 并点击检查更新，实际弹出「发现新版本 Solstice LAN Host v1.6.2！」。本机 .NET Framework 的 HTTPS 在当前沙箱对 GitHub 与 jsDelivr 均连接失败，故公网回退未能在本机实测；正常 Windows 环境会自动使用 CDN 回退。
+
+## v1.6.0 更新记录：English / 日本語 界面
 
 - **即时切换三语**：主窗口标题旁新增 `中文 · EN · 日本語` 链接；点击后重建界面并保存语言。运行服务时切换会保留正在运行的中继、房间号、HTTP / WS 地址与已有日志，并在日志末尾追加一条「界面语言已切换。」。首次启动若没有偏好文件，则按系统 UI 语言选择：中文系统 → 中文，日文系统 → 日文，其他 → English。
 - **三语覆盖范围**：主窗口标题、副标题、步骤标题与说明、占位文字、按钮、状态 / 房间 / 复制提示、页脚、文件选择器标题与筛选器、导入 / 端口 / 浏览器等消息框、运行日志（含 `LanServer` 启动、连接、加入、离开等日志）、更新公告窗口的标题 / 标签 / 按钮、检查更新结果以及内置公告正文与往期记录。
@@ -36,11 +45,11 @@
 
 ## v1.4.1 更新记录：文件名带版本号，导入时忽略版本号
 
-- 游戏 HTML 当时改名为 `Solstice UNO v1.8.0.html`（现已被 v1.10.0 文件名取代），当前名称为 **`Solstice UNO v1.10.0.html`**；房主程序当时升到 v1.4.1（795,648 字节、`cc8c2203…7783f47f`），现已被 v1.6.0 取代。
-- **文件名兼容规则**：不要求精确等于 `Solstice UNO.html`，只要文件名是「`Solstice UNO` + 可选版本号 + `.html`」即可，大小写不敏感，版本号前可用空格 / `-` / `_` / `.` 分隔，`v` 可省略。当前名 `Solstice UNO v1.10.0.html`、旧名 `Solstice UNO.html`，以及 `Solstice UNO 1.8.0.html`、`Solstice UNO-v2.3.1-beta.html`、`Solstice UNO_1.8.0.1.html`、`solstice uno V2.0.html` 等都能导入。只是放宽自己文件名的版本号，仍会拒绝 `index.html`、`Solstice Uno Helper v1.8.0.html`、`Solstice UNO v1.8.0 (1).html`、`Solstice UNO notes.html`、`.htm` / `.exe` / 备份后缀等不相关名字。
+- 游戏 HTML 当时改名为 `Solstice UNO v1.8.0.html`（现已被 v1.10.0 文件名取代），当前名称为 **`Solstice UNO v1.10.1.html`**；房主程序当时升到 v1.4.1（795,648 字节、`cc8c2203…7783f47f`），现已被 v1.6.0 取代。
+- **文件名兼容规则**：不要求精确等于 `Solstice UNO.html`，只要文件名是「`Solstice UNO` + 可选版本号 + `.html`」即可，大小写不敏感，版本号前可用空格 / `-` / `_` / `.` 分隔，`v` 可省略。当前名 `Solstice UNO v1.10.1.html`、旧名 `Solstice UNO.html`，以及 `Solstice UNO 1.8.0.html`、`Solstice UNO-v2.3.1-beta.html`、`Solstice UNO_1.8.0.1.html`、`solstice uno V2.0.html` 等都能导入。只是放宽自己文件名的版本号，仍会拒绝 `index.html`、`Solstice Uno Helper v1.8.0.html`、`Solstice UNO v1.8.0 (1).html`、`Solstice UNO notes.html`、`.htm` / `.exe` / 备份后缀等不相关名字。
 - 文件名通过后仍执行原有内容校验：不超过 12 MB、前 2 KB 必须含 `<html` 或 `<!doctype html`，整份字节原样提供给浏览器。GUI 的导入对话框筛选为 `Solstice UNO*.html`，拖拽、`--html`、`--headless` 与命令行位置参数全部走同一规则；headless 遇到不合规名字仍以退出码 `4` 结束并写日志。游戏 HTML 的 `/`、`/index.html` 路由不变。
 - **自动选择同目录最新版**：设置文件仍是 `%APPDATA%\SolsticeLanHost\settings.txt`，升级 exe 不丢设置。GUI 启动且未显式传 `--html` 时，会查看上次记住文件所在目录，若旧名 / 旧版本路径已失效，则从同目录合法的 `Solstice UNO*.html` 中自动挑选版本号最高者（旧名 `Solstice UNO.html` 视为无版本号；同版本优先记住的那个、其次较新的修改时间），并在日志写明实际导入路径。通过 `--html`、拖入或浏览选中的文件直接按所选路径校验，不自动改选。
-- 内部兼容性：命名空间 `SolsticeLanHost`、设置目录、临时错误日志名、内嵌图标资源名与 HTTP 路由均保持原样；`/api/config` 与 `/api/health` 的 `htmlName` 返回实际导入的带版本文件名（例如 `Solstice UNO v1.10.0.html`），只供显示与诊断，不影响游戏。旧的 `SolsticeLanHost.exe` 与无版本 HTML 副本已从工程和分发目录移除。
+- 内部兼容性：命名空间 `SolsticeLanHost`、设置目录、临时错误日志名、内嵌图标资源名与 HTTP 路由均保持原样；`/api/config` 与 `/api/health` 的 `htmlName` 返回实际导入的带版本文件名（例如 `Solstice UNO v1.10.1.html`），只供显示与诊断，不影响游戏。旧的 `SolsticeLanHost.exe` 与无版本 HTML 副本已从工程和分发目录移除。
 
 ## 配套游戏 v1.10.0：热座同屏、完整手柄与三语房主
 
@@ -49,19 +58,19 @@
 - **三语房主**：本版 v1.6.0 新增中文 / English / 日本語，标题旁即时切换；公告、日志、按钮、对话框与公告正文均三语。
 - **检查更新与公告**：游戏更新公告底部有「检查更新」栏，点击访问 GitHub Releases API 的 latest，与 `tag_name` 比较；房主程序公告窗口右上角检查 `version.json` 的 `host.version`。只在你点击时联网，不自动下载 / 安装 / 执行文件；游戏与房主的公告、问卷均内置可离线查看。
 - **往期保留功能**：联机掉线重连等待（5 / 10 / 15 / 20 秒，等待期局内计时暂停、超时 AI 接管）、结算后回等待房间、BGM / AUTHOR 彩色双行署名、等待房间 / 牌桌聊天、房主踢人与 `resumeToken` 透传。
-- 版本一致性检查：房主与客人必须使用同一份 v1.10.0 HTML，旧于 v1.10.0 的客户端会被拒绝。若更新后仍看到旧版界面，请重新导入 `Solstice UNO v1.10.0.html` 并重启服务，让朋友们从房主地址刷新页面。
+- 版本一致性检查：房主与客人必须使用同一份 v1.10.0 HTML，旧于 v1.10.0 的客户端会被拒绝。若更新后仍看到旧版界面，请重新导入 `Solstice UNO v1.10.1.html` 并重启服务，让朋友们从房主地址刷新页面。
 
 ## v1.4 更新记录：加入对局的 WS 地址也可复制
 
 - 「分享给朋友」卡片新增独立的 **复制 WS 地址** 按钮：复制 `ws://<当前局域网 IP>:<端口>/ws`（无可用局域网 IP 时回退 `ws://127.0.0.1:<端口>/ws`）；原「复制地址」更名为「复制网页地址」。两个按钮复制成功后分别在右上角显示提示，日志也会记录。
 - 下方可复制清单同时列出 HTTP 与 WS 地址，按同一主机成对排列（当前局域网 IP 在前，随后 `127.0.0.1`）。支持选中后 `Ctrl+C`，或双击任意一行复制。
-- 本次（v1.4）仅改房主程序界面与地址清单，不改联机协议或游戏 HTML；当时 exe 版本为 `1.4.0.0`、`/api/config` 与 `/api/health` 的 `version` 为 `1.4.0`。当前版本为 **1.6.0**。
+- 本次（v1.4）仅改房主程序界面与地址清单，不改联机协议或游戏 HTML；当时 exe 版本为 `1.4.0.0`、`/api/config` 与 `/api/health` 的 `version` 为 `1.4.0`。当前版本为 **1.6.1**。
 
 ## 使用方法（推荐流程）
 
 1. 房主和朋友们连接在**同一个 Wi-Fi / 局域网**，并关闭路由器的“AP 隔离 / 客户端隔离”（如果有）。
-2. 在房主电脑双击 **`SolsticeLanHost v1.6.0.exe`**。
-3. 点「导入游戏文件…」（或把文件拖进窗口）。选择随游戏提供的 `Solstice UNO v1.10.0.html`；旧名 `Solstice UNO.html` 与其他合法版本号名字也可导入。不相关文件名会在日志提示 `文件名必须为「Solstice UNO v<版本号>.html」或旧名「Solstice UNO.html」（版本号可不同）…`。第一张卡片显示路径、文件名与大小。
+2. 在房主电脑双击 **`SolsticeLanHost v1.6.1.exe`**。
+3. 点「导入游戏文件…」（或把文件拖进窗口）。选择随游戏提供的 `Solstice UNO v1.10.1.html`；旧名 `Solstice UNO.html` 与其他合法版本号名字也可导入。不相关文件名会在日志提示 `文件名必须为「Solstice UNO v<版本号>.html」或旧名「Solstice UNO.html」（版本号可不同）…`。第一张卡片显示路径、文件名与大小。
 4. 端口保持默认 `8765`（被占用时换成 18765 等），在「启动局域网服务」卡片点主按钮。若 Windows 防火墙询问，请勾选「专用网络」并允许访问；状态徽标变为「● 运行中」。
 5. 点「打开房主页面」，在房主浏览器的游戏大厅进入「局域网联机」→ 填昵称 →「创建房间（我是房主）」。
 6. 在「分享给朋友」卡片点「复制网页地址」，让朋友用浏览器打开主地址（`http://<房主IP>:8765/` 这类）；他们进入大厅 →「局域网联机」→ 填昵称 →「加入房间」。如果要在「加入房间 → 连接地址」手动填写，点「复制 WS 地址」得到 `ws://<房主IP>:8765/ws`。下方可复制清单按主机成对列出 HTTP 与 WS 地址（包括 `127.0.0.1`），选中后 `Ctrl+C` 或双击某行即可复制。
@@ -72,7 +81,7 @@
 
 ## 版本一致性校验
 
-- 当前游戏版本为 **1.10.0**（HTML 内 `APP_VERSION = "1.10.0"`，并在界面顶栏、大厅页脚与菜单显示）。房主程序当前为 **1.6.0**（主要新增三语界面；v1.5.1 的更新公告与 `resumeToken` 透传、v1.10.0 的热座 / 手柄均由浏览器端实现、复用原中继）；它只转发游戏声明的版本字段，并按最新的 HTML 显示延迟、音量设置与内嵌背景音乐；浏览器会复用中继内置的 `ping / pong` 应答测量延迟，旧于 1.10.0 的客户端会被拒绝。**房主 exe 的 1.6.0 不参与游戏版本比较**，比较的是游戏 HTML 的 `APP_VERSION`。
+- 当前游戏版本为 **1.10.1**（HTML 内 `APP_VERSION = "1.10.1"`，并在界面顶栏、大厅页脚与菜单显示）。房主程序当前为 **1.6.1**（主要新增三语界面与更新检查回退；v1.5.1 的更新公告与 `resumeToken` 透传、v1.10.0 的热座 / 手柄均由浏览器端实现、复用原中继）；它只转发游戏声明的版本字段，并按最新的 HTML 显示延迟、音量设置与内嵌背景音乐；浏览器会复用中继内置的 `ping / pong` 应答测量延迟，旧于 1.10.1 的客户端会被拒绝。**房主 exe 的 1.6.1 不参与游戏版本比较**，比较的是游戏 HTML 的 `APP_VERSION`。
 - 房主浏览器创建房间、客人浏览器加入房间时都会发送 `version`。中继把房主版本放进给客人的 `joined.hostVersion`，把客人版本放进给房主的 `peer-joined.version`。
 - 房主浏览器与客人浏览器分别比较对方版本与自己的 `APP_VERSION`，**必须完全一致才能加入**。不一致时房主回传 `lan-reject`（`reason: "versionMismatch"`），客人关闭连接并停在联机面板，显示：
   - 中文：`错误！与房主的版本号不一致！`
@@ -104,8 +113,8 @@ ws://房主的IP:8765/ws
 ## 命令行（可选）
 
 ```text
-SolsticeLanHost v1.6.0.exe
-    --html <Solstice UNO v1.10.0.html（或旧名 Solstice UNO.html）的路径>
+SolsticeLanHost v1.6.1.exe
+    --html <Solstice UNO v1.10.1.html（或旧名 Solstice UNO.html）的路径>
     --port <1024-65535，默认 8765>
     --room <3-8 位字母数字，可省略自动生成>
     --start          启动后直接开启局域网服务（GUI 模式）
@@ -119,18 +128,18 @@ SolsticeLanHost v1.6.0.exe
 
 ## 常见问题
 
-- **提示文件名必须是 Solstice UNO v… .html**：请选择随游戏提供的 `Solstice UNO v1.10.0.html` 或旧名 `Solstice UNO.html`，不要重命名为 `index.html` 或其他与游戏无关的名字。只有 `Solstice UNO` 后面的版本号可以自由变化；`Solstice UNO v1.9.1 (copy).html`、`Solstice UNO notes.html` 这类带额外备注的名字仍会被拒绝。名称合规但内容不是游戏 HTML 时，会显示「这不是可用的 Solstice UNO 游戏文件（找不到 HTML 文档标记）。」
+- **提示文件名必须是 Solstice UNO v… .html**：请选择随游戏提供的 `Solstice UNO v1.10.1.html` 或旧名 `Solstice UNO.html`，不要重命名为 `index.html` 或其他与游戏无关的名字。只有 `Solstice UNO` 后面的版本号可以自由变化；`Solstice UNO v1.9.1 (copy).html`、`Solstice UNO notes.html` 这类带额外备注的名字仍会被拒绝。名称合规但内容不是游戏 HTML 时，会显示「这不是可用的 Solstice UNO 游戏文件（找不到 HTML 文档标记）。」
 - **同目录有多个版本，导入哪一个**：GUI 自动载入（未显式传 `--html`）会挑版本号最高的合法 `Solstice UNO*.html`，例如 v1.10.0 会正确高于 v1.9.1；如果启动参数显式给了 `--html`，或你自己拖入 / 浏览选了某个版本，则使用你指定的那个，方便回退测试。
 - **朋友打不开地址**：确认在同一 Wi-Fi，并使用窗口里显示的本机局域网 IP 地址（`http://<房主IP>:<端口>/` 这一行，不是 `127.0.0.1`）；防火墙允许了专用网络，且路由器没有开启 AP 隔离。
 - **端口被占用**：停止占用程序，或在窗口里换一个端口重新启动。朋友们需改用新地址。
-- **版本不一致错误**：这表示对方浏览器里的游戏版本与房主不同。让朋友刷新或从房主 exe 显示的地址打开；房主也可以重新导入当前 `Solstice UNO v1.10.0.html` 并重启服务后让朋友刷新。不要手动混用新旧 HTML。
+- **版本不一致错误**：这表示对方浏览器里的游戏版本与房主不同。让朋友刷新或从房主 exe 显示的地址打开；房主也可以重新导入当前 `Solstice UNO v1.10.1.html` 并重启服务后让朋友刷新。不要手动混用新旧 HTML。
 - **掉线了怎么办**：让客人的页面保持打开并检查 Wi-Fi；浏览器会自动重连，房主与其余玩家会看到「等待 xxx 重新连接…」并暂停计时。超时后该客人由 AI 接管；客人页面会提示「重连超时」并返回大厅。要改变等待时长，请房主在开局前的等待房间改「掉线重连等待」。
 - **更新公告 / 检查更新在哪里**：游戏内点顶栏扩音器图标，公告底部有「检查更新」栏；房主程序主窗口左下角点「更新公告」，弹窗右上角有「检查更新」链接。公告正文与问卷均内置；常驻问卷链接 `https://v.wjx.cn/vm/YYHQQ9v.aspx` 只有点击时才打开。检查更新只有点击时才联网（游戏访问 GitHub Releases latest；房主程序读取 `version.json`），不自动下载、安装或执行文件。
 - **检查更新失败**：离线、超时、请求太频繁（GitHub 匿名 API 每小时约 60 次）或网络受限时，会提示稍后再试；内置公告仍可正常查看。房主程序可用环境变量 `SOLSTICE_UPDATE_MANIFEST_URL` 指向镜像 / 本地清单测试（支持 GitHub Contents API `{content: base64}` 结构或直接 manifest JSON）。本机若出现 OS TLS 凭据错误，请检查系统 TLS 与网络环境。
 - **Windows 提示未知发布者 / SmartScreen**：这是本地自行编译、未做商业代码签名的 exe；文件属性里的「公司 / 版权 / 产品 / 版本」及图标是作者元数据与署名，不等于受信任的发布者证书。可点「更多信息 → 仍要运行」；源码在本目录 `src/` 中，可用 `build.ps1` 重编译。
 - **关闭窗口后连接断开**：房间与中继是 exe 进程内的内存状态，关闭窗口即停止服务，这是预期行为。
 - **只支持 Windows**：exe 使用 Windows 自带的 .NET Framework 4.x / WinForms，适用于 Windows 10 与 Windows 11。
-- **计时器与协议怎么看**：服务运行时牌桌中央会显示倒计时；exe 页眉徽标与步骤 02 说明写 `HTTP + WebSocket · TCP`，运行日志输出对应语言版本的传输协议说明；`/api/config` 与 `/api/health` 返回 `version: "1.6.0"`、`transport: "HTTP + WebSocket over TCP"`、`htmlName: "Solstice UNO v1.10.0.html"`（实际导入哪个版本就返回哪个名字）。切换界面语言时这些地址与版本不变。
+- **计时器与协议怎么看**：服务运行时牌桌中央会显示倒计时；exe 页眉徽标与步骤 02 说明写 `HTTP + WebSocket · TCP`，运行日志输出对应语言版本的传输协议说明；`/api/config` 与 `/api/health` 返回 `version: "1.6.1"`、`transport: "HTTP + WebSocket over TCP"`、`htmlName: "Solstice UNO v1.10.1.html"`（实际导入哪个版本就返回哪个名字）。切换界面语言时这些地址与版本不变。
 
 ## 重新编译
 
@@ -148,4 +157,4 @@ $csc = "C:\Windows\Microsoft.NET\Framework64\v4.0.30319\csc.exe"
 .\IconGen.exe .\lan-host\assets\solstice-icon.ico
 ```
 
-`build.ps1` 顶部的 `$version = "1.6.0"` 决定输出文件名 `SolsticeLanHost v1.6.0.exe`；重新编译后生成的是这个带版本号的文件，不会再生成旧名 `SolsticeLanHost.exe`。如需升版，请同时修改 `$version`、`src/Program.cs` 里的三个 Assembly 版本属性、页眉 / 页脚 / 公告窗口标题与 `HostNewsText()` 中的版本、`src/HostLoc.cs` 的三语字典，以及 `src/LanServer.cs` 中 `/api/config`、`/api/health` 的 `version`。编译后的 exe 文件版本为 `1.6.0.0`，产品版本 `1.6.0 · 回梦小依 (BackDream)`，产品名为 `Solstice UNO · 至日优诺`。
+`build.ps1` 顶部的 `$version = "1.6.1"` 决定输出文件名 `SolsticeLanHost v1.6.1.exe`；重新编译后生成的是这个带版本号的文件，不会再生成旧名 `SolsticeLanHost.exe`。如需升版，请同时修改 `$version`、`src/Program.cs` 里的三个 Assembly 版本属性、页眉 / 页脚 / 公告窗口标题与 `HostNewsText()` 中的版本、`src/HostLoc.cs` 的三语字典，以及 `src/LanServer.cs` 中 `/api/config`、`/api/health` 的 `version`。编译后的 exe 文件版本为 `1.6.1.0`，产品版本 `1.6.1 · 回梦小依 (BackDream)`，产品名为 `Solstice UNO · 至日优诺`。

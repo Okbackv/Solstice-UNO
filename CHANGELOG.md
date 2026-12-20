@@ -2,6 +2,23 @@
 
 本项目采用「文件名带版本号」的发布方式：游戏 `Solstice UNO v<版本>.html`，房主程序 `SolsticeLanHost v<版本>.exe`。
 
+## v1.10.1 · 2026-12-20
+
+### 修复：GitHub 匿名 API 额度耗尽时「检查更新」失败
+
+- 原因：游戏与房主程序都先访问 GitHub 匿名 REST API。共享出口 IP 的匿名额度为每小时 60 次；额度耗尽后两处接口均返回 HTTP 403，界面于是显示「暂时无法检查更新」。不是地址失效，也不是游戏/房主版本或下载地址写错。
+- **游戏 v1.10.1**：保留 Releases latest API 为首选；当它返回 403、超时、非 2xx 或格式异常时，自动回退读取 `https://cdn.jsdelivr.net/gh/Okbackv/Solstice-UNO@main/version.json` 与 `https://raw.githubusercontent.com/Okbackv/Solstice-UNO/main/version.json` 的 `releaseTag`（带时间戳防缓存）。三条路径都失败时才显示原有的友好错误；全部请求仍只在点击「检查更新」时发生，绝不自动下载、安装或执行文件。
+- **房主 v1.6.1**：GitHub Contents API 失败后，自动回退读取 jsDelivr CDN 与 raw.githubusercontent.com 的 `version.json`；`SOLSTICE_UPDATE_MANIFEST_URL` 仍可覆盖首选清单；新增可选环境变量 `SOLSTICE_UPDATE_MANIFEST_FALLBACKS`（用 `;` 或空白分隔的 HTTP(S) 地址列表）覆盖回退列表，便于本地镜像 / 自动化测试。
+- 房主程序版本同步为 **1.6.1**（页眉、页脚、公告副标题、Assembly、`/api/config`、`/api/health` 与默认示例文件名 `Solstice UNO v1.10.1.html`）；三语公告新增 v1.6.1 条目。
+- 公告顶部新增 v1.10.1 三语说明；三语 i18n 仍为各 **464** 键且对齐；`<meta name="version">` 与 `APP_VERSION` 为 1.10.1。其余热座、手柄、按键提示与联机功能不变。
+- 验证：模拟 Releases API 返回 403 时，游戏真实读取 jsDelivr 清单并得到 `latest`（4 / 4 QA 通过）；全部更新源均失败时仍返回友好错误；主 API 正常时仍优先使用其 `html_url`。房主 v1.6.1 以「首选 HTTP 403 → 本地回退清单 v1.6.2」实测弹出「发现新版本」；并用真实默认链路观察到 API 返回 403 后回退网络在当前构建机 .NET Framework 上失败（已取消任务），这属于本机 .NET/Schannel 环境限制，正常 Windows 上回退至 jsDelivr 的 TLS 路径未能在本沙箱实机验证。
+
+### 发布文件
+| 文件 | 大小 | SHA-256 |
+| --- | --- | --- |
+| `Solstice UNO v1.10.1.html` | 6,978,719 字节 | `7b674629092c5e3b39354d9c051e2a73a269218ef21de9395e8c3a8051e55030` |
+| `SolsticeLanHost v1.6.1.exe` | 833,536 字节 | `a468b85a4997a0cd96723c9ba9b32789c19e50501eb8279d0bc75ca74b2b0ba4` |
+
 ## v1.10.0 · 2026-12-20
 
 ### 游戏（v1.10.0）

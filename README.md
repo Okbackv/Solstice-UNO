@@ -3,7 +3,7 @@
 白色与浅蓝为主色的 UNO 游戏。**单文件、零外部依赖、可离线游玩**：完整规则、1–3 位 AI 对手、热座同屏（2–4 人共用一台设备）、完整手柄支持、三语界面、7 页图解规则书、自动存档、可局域网联机的多人模式（等待房间、聊天、掉线重连等待）、内置更新公告与两首内嵌循环播放的背景音乐。
 
 作者 / 发布者：**回梦小依 (BackDream)**  
-当前版本：游戏 **v1.10.0** · 房主程序 **v1.6.0**（2026-12-20）
+当前版本：游戏 **v1.10.1** · 房主程序 **v1.6.1**（2026-12-20）
 
 仓库地址：**https://github.com/Okbackv/Solstice-UNO** · [Releases](https://github.com/Okbackv/Solstice-UNO/releases)
 
@@ -11,18 +11,24 @@
 
 ## 立即开始
 
-- **单机 / AI 对战**：下载或克隆本仓库后，用现代浏览器（Edge / Chrome / Firefox / Safari）直接打开 `Solstice UNO v1.10.0.html` 即可；无需安装、无需联网，也可以把这一份 HTML 单独发给朋友离线玩。
+- **单机 / AI 对战**：下载或克隆本仓库后，用现代浏览器（Edge / Chrome / Firefox / Safari）直接打开 `Solstice UNO v1.10.1.html` 即可；无需安装、无需联网，也可以把这一份 HTML 单独发给朋友离线玩。
 - **热座同屏**：同一台设备上 2–4 人轮流玩，在大厅把「对战模式」切到「热座同屏」并选人数；每回合会先盖上传机隐私遮罩，由当前玩家确认后查看自己的手牌。
-- **局域网多人（Windows）**：运行 `lan-host/SolsticeLanHost v1.6.0.exe`（主窗口可切换 中文 / EN / 日本語）→ 点「导入游戏文件…」选择 `Solstice UNO v1.10.0.html` → 启动服务（默认端口 8765）→ 打开房主页面；朋友们用浏览器打开窗口显示的局域网地址并加入房间。
-- **GitHub Release（推荐发布方式）**：在 [Releases](https://github.com/Okbackv/Solstice-UNO/releases) 中下载 v1.10.0 附件。GitHub 会把附件名里的空格规范为点号，所以 Release 里实际文件名是 `Solstice.UNO.v1.10.0.html` 与 `SolsticeLanHost.v1.6.0.exe`（仓库内路径仍为带空格的 `Solstice UNO v1.10.0.html` / `lan-host/SolsticeLanHost v1.6.0.exe`，内容相同）。
+- **局域网多人（Windows）**：运行 `lan-host/SolsticeLanHost v1.6.1.exe`（主窗口可切换 中文 / EN / 日本語）→ 点「导入游戏文件…」选择 `Solstice UNO v1.10.1.html` → 启动服务（默认端口 8765）→ 打开房主页面；朋友们用浏览器打开窗口显示的局域网地址并加入房间。
+- **GitHub Release（推荐发布方式）**：在 [Releases](https://github.com/Okbackv/Solstice-UNO/releases) 中下载 v1.10.1 附件。GitHub 会把附件名里的空格规范为点号，所以 Release 里实际文件名是 `Solstice.UNO.v1.10.1.html` 与 `SolsticeLanHost.v1.6.1.exe`（仓库内路径仍为带空格的 `Solstice UNO v1.10.1.html` / `lan-host/SolsticeLanHost v1.6.1.exe`，内容相同）。
 - 当前发布文件的完整校验值见 [`version.json`](version.json) 与 [`CHANGELOG.md`](CHANGELOG.md)。
 
 | 游戏文件 | 大小 | SHA-256 |
 | --- | --- | --- |
-| `Solstice UNO v1.10.0.html` | 6,974,879 字节 | `ddb7094822c69a6261e56f4c88b6f57ef9f5da1b30166a3338bf655abf7f7ab6` |
-| `lan-host/SolsticeLanHost v1.6.0.exe` | 829,440 字节 | `eccf5644626656396c37c3eb4a61cf0c70b94d13122e6b6316cd219beabfaf02` |
+| `Solstice UNO v1.10.1.html` | 6,978,719 字节 | `7b674629092c5e3b39354d9c051e2a73a269218ef21de9395e8c3a8051e55030` |
+| `lan-host/SolsticeLanHost v1.6.1.exe` | 833,536 字节 | `a468b85a4997a0cd96723c9ba9b32789c19e50501eb8279d0bc75ca74b2b0ba4` |
 
 > 房主 exe 是用 Windows 自带 .NET Framework 4.x 的 `csc.exe` 本地编译的小工具，没有购买商业代码签名证书，SmartScreen 可能提示未知发布者；可用源码与 `lan-host/build.ps1` 自行重编译。
+
+## v1.10.1 / v1.6.1 修复：更新检查不再被 GitHub 匿名额度卡死
+
+- **原因**：两处检查更新都优先访问 GitHub 匿名 REST API；共享出口 IP 的匿名额度只有 60 次/小时，额度用尽后两个接口都会返回 HTTP 403，因此同时显示无法检查更新。不是版本地址改变，也不是版本号或附件名写错。
+- **游戏 v1.10.1**：Releases API 受限、超时、非 2xx 或格式异常时，自动回退读取 jsDelivr CDN 与 `raw.githubusercontent.com` 上官方 `version.json` 的 `releaseTag`，仍然只在点击「检查更新」时联网，不自动下载或执行文件。
+- **房主 v1.6.1**：Contents API 失败后自动回退 jsDelivr CDN 与 raw.githubusercontent.com 上的 `version.json`。`SOLSTICE_UPDATE_MANIFEST_URL` 仍可覆盖首选清单；新增可选 `SOLSTICE_UPDATE_MANIFEST_FALLBACKS`（`;` 或空白分隔的 HTTP(S) 地址）覆盖回退列表。三语公告新增 v1.6.1 修复说明，其余功能与协议未改。
 
 ## 功能亮点
 
@@ -36,7 +42,7 @@
 - **掉线重连等待**：房主可选 5（默认）/ 10 / 15 / 20 秒。客人短暂断线时保留座位、手牌与重连令牌，自动带令牌重连；局内等待时轮次、选色、UNO 待回应与 AI 行动计时暂停，重连成功后从剩余时间继续；超过等待时间才由 AI 接管。该保护针对客人端短暂断网；房主关闭 / 离开仍会结束房间。
 - **结算后回等待房间**：多人对局结束后点「回到等待房间」，保留房间、座位与聊天，直接准备下一局；也可用「离开房间」回大厅。单机结算仍为「回到大厅」。
 - **背景音乐与署名**：左下角显示两行彩色渐变字——`BGM: 至日与轻摇` / `AUTHOR: 回梦小依`（牌桌为 `BGM: 轻跃至日之上`）；两首 MP3 完整内嵌，不依赖外部文件或网络。
-- **更新公告与检查更新**：顶栏扩音器按钮，三语公告弹窗，当前版本未读小红点；公告底部可手动「检查更新」，有新版本时显示「前往下载」。房主 exe 主窗口左下角也有「更新公告」窗口，右上角可手动「检查更新」。
+- **更新公告与检查更新**：顶栏扩音器按钮，三语公告弹窗，当前版本未读小红点；公告底部可手动「检查更新」，有新版本时显示「前往下载」。房主 exe 主窗口左下角也有「更新公告」窗口，右上角可手动「检查更新」。v1.10.1 / v1.6.1 起，GitHub 匿名 API 被限流或失败时会自动回退到 jsDelivr / raw 上的官方 `version.json`；仍只在点击时联网，不自动下载或执行文件。
 - **界面与无障碍**：桌面 / 手机适配、键盘与手柄操作、读屏标签、减弱动画偏好、自绘 SVG 图标。
 
 ## 问卷调查
@@ -89,7 +95,7 @@
 
 ## 局域网玩法速览
 
-1. 同一 Wi-Fi / 局域网内的房主电脑运行 `lan-host/SolsticeLanHost v1.6.0.exe` 并导入当前 HTML；可在窗口左下角打开「更新公告」，并在标题旁切换 中文 / EN / 日本語。
+1. 同一 Wi-Fi / 局域网内的房主电脑运行 `lan-host/SolsticeLanHost v1.6.1.exe` 并导入当前 HTML；可在窗口左下角打开「更新公告」，并在标题旁切换 中文 / EN / 日本語。
 2. 房主打开自己的局域网页面并「创建房间（我是房主）」；把窗口显示的网页地址给朋友；朋友打开后「加入房间」。
 3. 等待房间可设本桌人数（2–4 人）、掉线重连等待（5 / 10 / 15 / 20 秒）、聊天、房主踢人；准备好后「开始对局」，空位由 AI 补齐。
 4. 结算后可「回到等待房间」开下一局；房主离开 / 结束联机时房间关闭。
@@ -111,10 +117,10 @@ v1.10.0 游戏与 v1.6.0 房主程序都已内置**手动检查更新**：
 
 ```text
 .
-├─ Solstice UNO v1.10.0.html      单文件游戏（v1.10.0；内联 CSS / JS / SVG / Web Audio / 两首 MP3）
+├─ Solstice UNO v1.10.1.html      单文件游戏（v1.10.0；内联 CSS / JS / SVG / Web Audio / 两首 MP3）
 ├─ BGM/                            两首背景音乐源 MP3（回梦小依）
 ├─ lan-host/
-│  ├─ SolsticeLanHost v1.6.0.exe   房主程序（Windows，.NET Framework 4.x；中文 / EN / 日本語）
+│  ├─ SolsticeLanHost v1.6.1.exe   房主程序（Windows，.NET Framework 4.x；中文 / EN / 日本語）
 │  ├─ README.md                   使用、版本校验与排错
 │  ├─ build.ps1                   用系统 csc.exe 重编译
 │  ├─ assets/solstice-icon.ico    自绘图标
@@ -139,7 +145,7 @@ HTML 本身无需构建。房主程序在装有 Windows 自带 .NET Framework 4.
 powershell -ExecutionPolicy Bypass -File .\lan-host\build.ps1
 ```
 
-产物是 `lan-host/SolsticeLanHost v1.6.0.exe`。详细说明见 [`lan-host/README.md`](lan-host/README.md)。
+产物是 `lan-host/SolsticeLanHost v1.6.1.exe`。详细说明见 [`lan-host/README.md`](lan-host/README.md)。
 
 ## 验证摘要
 
@@ -148,8 +154,10 @@ powershell -ExecutionPolicy Bypass -File .\lan-host\build.ps1
 - **v1.10.0 按键提示 QA（Edge，12 / 12 通过）**：键盘 / 手柄提示切换、设置弹窗立即刷新、大厅与牌桌上下文提示栏、抽牌堆 / 保留 / 传机按钮键帽、`drawnChoice` 保留键帽、切回键盘后 `K` 保留所摸牌与换人、传机遮罩 `Enter` 提示、变色弹窗 `1–4` 键帽。也验证切换提示不会关闭原有键盘 / 手柄 / 鼠标 / 触控输入。
 - **v1.10.0 静态与回归**：HTML `<meta name="version">` 与 `APP_VERSION` 为 1.10.0；`node --check` 通过；三语 i18n 各 **464** 键且对齐；单人 AI、联机、聊天、掉线重连与更新检查路径保留，原有 21 / 21 真实中继 QA 结论作为历史回归参考。
 - **v1.6.0 房主三语**：实际启动主窗口并切换到 English / 日本語，核对主窗口、状态标签、按钮、运行日志、公告窗口；通过 `SOLSTICE_UI_LANG_FILE` 使用可写偏好文件验证首次直接以日本語启动（日志也为日语）。本机沙箱禁止写入 `%APPDATA%`，因此默认偏好写入路径未在本机实际落盘验证；正常桌面环境使用 `%APPDATA%\SolsticeLanHost\ui-language.txt`，无写入权限时静默保持当前会话语言。新版本检查沿用 v1.5.1 逻辑，未改网络接口。
-- **v1.6.0 构建**：`build.ps1` 重新编译成功；exe **829,440 字节**，SHA-256 `eccf5644626656396c37c3eb4a61cf0c70b94d13122e6b6316cd219beabfaf02`，FileVersion 1.6.0.0、ProductVersion `1.6.0 · 回梦小依 (BackDream)`。
-- **v1.10.0 / v1.6.0 headless**：最终 v1.6.0 exe 以 `--headless` 加载最终 v1.10.0 HTML；`/` 返回 6,974,879 字节且 SHA-256 与源文件一致，`/api/config` 与 `/api/health` 的 `version` 为 1.6.0、`htmlBytes` 为 6,974,879、`htmlName` 为 `Solstice UNO v1.10.0.html`。
+- **v1.10.1 更新回退 QA（Edge，4 / 4 通过）**：确认当时 API 匿名额度 `remaining=0`；模拟 Releases API 返回 HTTP 403 时，游戏真实读取 jsDelivr 的 `version.json` 并得到 `latest` 状态（未报错）；所有来源均失败时回到友好错误；主 Releases API 正常时仍优先采用其 `html_url`。全部只在点击时联网，游戏 v1.10.1 其余热座 / 手柄 / 提示逻辑未改。
+- **v1.6.1 房主更新回退实测**：以 `SOLSTICE_UPDATE_MANIFEST_URL=http://127.0.0.1:8777/forbidden` 返回 403、`SOLSTICE_UPDATE_MANIFEST_FALLBACKS=http://127.0.0.1:8777/manifest.json` 返回临时的 `host.version=1.6.2` 启动最终 v1.6.1 GUI，点击「检查更新」后弹出「发现新版本 Solstice LAN Host v1.6.2！」——证明首个清单失败后会继续使用回退来源。未设置覆盖时，程序依次尝试 GitHub Contents API、jsDelivr CDN、raw.githubusercontent.com；在当前构建机 .NET Framework 链路上三条 HTTPS 均因本机 Schannel/网络限制失败（真实点击显示「已取消一个任务」），未能在本沙箱验证真实公网回退；该限制与 v1.5.1 以来记录的构建机 TLS 现象一致。
+- **v1.6.1 构建**：`build.ps1` 重新编译成功；exe **833,536 字节**，SHA-256 `a468b85a4997a0cd96723c9ba9b32789c19e50501eb8279d0bc75ca74b2b0ba4`，FileVersion 1.6.1.0、ProductVersion `1.6.1 · 回梦小依 (BackDream)`。
+- **v1.10.1 / v1.6.1 headless**：最终 v1.6.1 exe 以 `--headless` 加载最终 v1.10.1 HTML；`/` 返回 6,978,719 字节且 SHA-256 与源文件一致，`/api/config` 与 `/api/health` 的 `version` 为 1.6.1、`htmlBytes` 为 6,978,719、`htmlName` 为 `Solstice UNO v1.10.1.html`。
 - **构建机说明**：本机 .NET Framework 的 OS Schannel 对 `api.github.com` 返回 `SEC_E_NO_CREDENTIALS`（同机 curl/git 亦受影响，Node / Edge 正常），房主程序的默认 HTTPS 更新检查在本机不可用；沿用受支持的环境变量 `SOLSTICE_UPDATE_MANIFEST_URL` 以本地 HTTP 清单验证更新检查的约定。正常 Windows 上默认仍走 GitHub API。
 - 最终文件校验值与 [`version.json`](version.json) 一致；房主 exe 与 HTML 文件哈希见上表。
 

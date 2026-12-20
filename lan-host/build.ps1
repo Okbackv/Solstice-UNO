@@ -8,7 +8,7 @@ $candidates = @(
 )
 $csc = $candidates | Where-Object { Test-Path -LiteralPath $_ } | Select-Object -First 1
 if (-not $csc) { throw "Cannot find csc.exe from .NET Framework 4.x. Run this on Windows 10/11 with .NET Framework 4.8 installed." }
-$version = "1.6.0"
+$version = "1.6.1"
 $out = Join-Path $here "SolsticeLanHost v$version.exe"
 $icon = Join-Path $here "assets\solstice-icon.ico"
 $iconArgs = @()

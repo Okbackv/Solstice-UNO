@@ -20,16 +20,16 @@ using System.Text.RegularExpressions;
 [assembly: AssemblyProduct("Solstice UNO · 至日优诺")]
 [assembly: AssemblyCopyright("Copyright © 回梦小依 (BackDream)")]
 [assembly: AssemblyTrademark("回梦小依 / BackDream")]
-[assembly: AssemblyVersion("1.6.0.0")]
-[assembly: AssemblyFileVersion("1.6.0.0")]
-[assembly: AssemblyInformationalVersion("1.6.0 · 回梦小依 (BackDream)")]
+[assembly: AssemblyVersion("1.6.1.0")]
+[assembly: AssemblyFileVersion("1.6.1.0")]
+[assembly: AssemblyInformationalVersion("1.6.1 · 回梦小依 (BackDream)")]
 
 namespace SolsticeLanHost
 {
     static class Program
     {
         public const string GameHtmlLegacyFileName = "Solstice UNO.html";
-        public const string GameHtmlExampleFileName = "Solstice UNO v1.10.0.html";
+        public const string GameHtmlExampleFileName = "Solstice UNO v1.10.1.html";
         // Accept the legacy unversioned name and any versioned name (v1.9.1, 1.9.1, v2.3.1-beta, ...).
         static readonly Regex GameHtmlNamePattern = new Regex(
             @"^Solstice UNO(?:[ _.-]*v?(?<version>\d+(?:\.\d+){1,3})(?:[-+][0-9A-Za-z.-]+)?)?\.html$",
@@ -566,7 +566,7 @@ namespace SolsticeLanHost
             _chipProtocol.SetLook(Color.FromArgb(232, 245, 255), Color.FromArgb(41, 111, 178), Color.FromArgb(192, 222, 247));
             _chipProtocol.Anchor = AnchorStyles.Top | AnchorStyles.Right;
             Controls.Add(_chipProtocol);
-            Label byline = MakeLabel("v1.6.0 · 回梦小依 (BackDream)", 8.5F, FontStyle.Regular, Color.FromArgb(111, 143, 170), 652, 55, 222, 20, ContentAlignment.MiddleRight);
+            Label byline = MakeLabel("v1.6.1 · 回梦小依 (BackDream)", 8.5F, FontStyle.Regular, Color.FromArgb(111, 143, 170), 652, 55, 222, 20, ContentAlignment.MiddleRight);
             byline.Anchor = AnchorStyles.Top | AnchorStyles.Right;
             Controls.Add(byline);
 
@@ -717,7 +717,7 @@ namespace SolsticeLanHost
             card4.Controls.Add(logBox);
 
             // footer
-            Label footL = MakeLabel("© 2026 回梦小依 (BackDream) · Solstice LAN Host 1.6.0", 8.5F, FontStyle.Regular, Color.FromArgb(117, 144, 168), 27, 764, 360, 22, ContentAlignment.MiddleLeft);
+            Label footL = MakeLabel("© 2026 回梦小依 (BackDream) · Solstice LAN Host 1.6.1", 8.5F, FontStyle.Regular, Color.FromArgb(117, 144, 168), 27, 764, 360, 22, ContentAlignment.MiddleLeft);
             footL.Anchor = AnchorStyles.Bottom | AnchorStyles.Left;
             Controls.Add(footL);
             LinkLabel newsLink = new LinkLabel();
@@ -1059,7 +1059,7 @@ namespace SolsticeLanHost
             Controls.Add(title);
 
             Label sub = new Label();
-            sub.Text = "Solstice LAN Host v1.6.0 · 2026-12-20";
+            sub.Text = "Solstice LAN Host v1.6.1 · 2026-12-20";
             sub.Font = new Font("Segoe UI", 9.5F, FontStyle.Regular);
             sub.ForeColor = Color.FromArgb(91, 126, 155);
             sub.AutoSize = false;
@@ -1135,8 +1135,10 @@ namespace SolsticeLanHost
             HostLoc.Apply(this);
         }
 
-        const string CurrentHostVersion = "1.6.0";
+        const string CurrentHostVersion = "1.6.1";
         const string UpdateManifestApi = "https://api.github.com/repos/Okbackv/Solstice-UNO/contents/version.json?ref=main";
+        const string UpdateManifestMirrorCdn = "https://cdn.jsdelivr.net/gh/Okbackv/Solstice-UNO@main/version.json";
+        const string UpdateManifestMirrorRaw = "https://raw.githubusercontent.com/Okbackv/Solstice-UNO/main/version.json";
         const string UpdateReleasesUrl = "https://github.com/Okbackv/Solstice-UNO/releases/latest";
 
         async Task CheckForUpdatesAsync(LinkLabel trigger)
@@ -1149,42 +1151,80 @@ namespace SolsticeLanHost
                 try { ServicePointManager.SecurityProtocol |= SecurityProtocolType.Tls12; } catch { /* keep system default */ }
                 string latestHost = null;
                 string releaseTag = null;
-                string sourceUrl = UpdateManifestApi;
                 string overrideUrl = Environment.GetEnvironmentVariable("SOLSTICE_UPDATE_MANIFEST_URL");
-                if (!string.IsNullOrWhiteSpace(overrideUrl))
+                List<string> sourceUrls = new List<string>();
+                bool overrideSet = !string.IsNullOrWhiteSpace(overrideUrl);
+                if (overrideSet)
                 {
                     Uri parsedUri;
                     if (!Uri.TryCreate(overrideUrl.Trim(), UriKind.Absolute, out parsedUri) || (parsedUri.Scheme != Uri.UriSchemeHttps && parsedUri.Scheme != Uri.UriSchemeHttp))
                         throw new Exception(HostLoc.T("SOLSTICE_UPDATE_MANIFEST_URL 不是有效的 HTTP(S) 地址。"));
-                    sourceUrl = parsedUri.AbsoluteUri;
+                    sourceUrls.Add(parsedUri.AbsoluteUri);
                 }
-                using (HttpClient http = new HttpClient())
+                else
                 {
-                    http.Timeout = TimeSpan.FromSeconds(15);
-                    http.DefaultRequestHeaders.UserAgent.ParseAdd("SolsticeLanHost/" + CurrentHostVersion);
-                    http.DefaultRequestHeaders.Accept.ParseAdd("application/vnd.github+json");
-                    using (HttpResponseMessage res = await http.GetAsync(sourceUrl))
+                    sourceUrls.Add(UpdateManifestApi);
+                }
+                string fallbackEnv = Environment.GetEnvironmentVariable("SOLSTICE_UPDATE_MANIFEST_FALLBACKS");
+                if (!string.IsNullOrWhiteSpace(fallbackEnv))
+                {
+                    string[] fallbackParts = fallbackEnv.Split(new char[] { ';', ' ', '\t', '\r', '\n' }, StringSplitOptions.RemoveEmptyEntries);
+                    foreach (string rawFallback in fallbackParts)
                     {
-                        if (!res.IsSuccessStatusCode) throw new Exception(HostLoc.F("GitHub 返回 HTTP {0}", (int)res.StatusCode));
-                        string body = await res.Content.ReadAsStringAsync();
-                        JavaScriptSerializer ser = new JavaScriptSerializer();
-                        Dictionary<string, object> outer = ser.Deserialize<Dictionary<string, object>>(body);
-                        Dictionary<string, object> manifest = outer;
-                        object directHost;
-                        if (outer == null || !outer.TryGetValue("host", out directHost) || !(directHost is Dictionary<string, object>))
-                        {
-                            object contentObj;
-                            if (outer == null || !outer.TryGetValue("content", out contentObj) || contentObj == null) throw new Exception(HostLoc.T("返回的版本清单格式不正确。"));
-                            string b64 = Convert.ToString(contentObj).Replace("\n", "").Replace("\r", "").Replace(" ", "");
-                            string manifestText = Encoding.UTF8.GetString(Convert.FromBase64String(b64));
-                            manifest = ser.Deserialize<Dictionary<string, object>>(manifestText);
-                        }
-                        Dictionary<string, object> host = manifest == null ? null : manifest["host"] as Dictionary<string, object>;
-                        if (host == null || host["version"] == null) throw new Exception(HostLoc.T("版本清单缺少 host 信息。"));
-                        latestHost = Convert.ToString(host["version"]);
-                        releaseTag = manifest["releaseTag"] == null ? "" : Convert.ToString(manifest["releaseTag"]);
+                        Uri parsedFallback;
+                        if (!Uri.TryCreate(rawFallback.Trim(), UriKind.Absolute, out parsedFallback) || (parsedFallback.Scheme != Uri.UriSchemeHttps && parsedFallback.Scheme != Uri.UriSchemeHttp))
+                            throw new Exception(HostLoc.T("SOLSTICE_UPDATE_MANIFEST_URL 不是有效的 HTTP(S) 地址。"));
+                        sourceUrls.Add(parsedFallback.AbsoluteUri);
                     }
                 }
+                else if (!overrideSet)
+                {
+                    string bust = "?t=" + DateTime.UtcNow.Ticks;
+                    sourceUrls.Add(UpdateManifestMirrorCdn + bust);
+                    sourceUrls.Add(UpdateManifestMirrorRaw + bust);
+                }
+                Exception lastError = null;
+                using (HttpClient http = new HttpClient())
+                {
+                    http.Timeout = TimeSpan.FromSeconds(12);
+                    http.DefaultRequestHeaders.UserAgent.ParseAdd("SolsticeLanHost/" + CurrentHostVersion);
+                    http.DefaultRequestHeaders.Accept.ParseAdd("application/vnd.github+json");
+                    http.DefaultRequestHeaders.Accept.ParseAdd("application/json");
+                    foreach (string sourceUrl in sourceUrls)
+                    {
+                        try
+                        {
+                            using (HttpResponseMessage res = await http.GetAsync(sourceUrl))
+                            {
+                                if (!res.IsSuccessStatusCode) throw new Exception(HostLoc.F("GitHub 返回 HTTP {0}", (int)res.StatusCode));
+                                string body = await res.Content.ReadAsStringAsync();
+                                JavaScriptSerializer ser = new JavaScriptSerializer();
+                                Dictionary<string, object> outer = ser.Deserialize<Dictionary<string, object>>(body);
+                                Dictionary<string, object> manifest = outer;
+                                object directHost;
+                                if (outer == null || !outer.TryGetValue("host", out directHost) || !(directHost is Dictionary<string, object>))
+                                {
+                                    object contentObj;
+                                    if (outer == null || !outer.TryGetValue("content", out contentObj) || contentObj == null) throw new Exception(HostLoc.T("返回的版本清单格式不正确。"));
+                                    string b64 = Convert.ToString(contentObj).Replace("\n", "").Replace("\r", "").Replace(" ", "");
+                                    string manifestText = Encoding.UTF8.GetString(Convert.FromBase64String(b64));
+                                    manifest = ser.Deserialize<Dictionary<string, object>>(manifestText);
+                                }
+                                Dictionary<string, object> host = manifest == null ? null : manifest["host"] as Dictionary<string, object>;
+                                if (host == null || host["version"] == null) throw new Exception(HostLoc.T("版本清单缺少 host 信息。"));
+                                latestHost = Convert.ToString(host["version"]);
+                                releaseTag = manifest["releaseTag"] == null ? "" : Convert.ToString(manifest["releaseTag"]);
+                                lastError = null;
+                                break;
+                            }
+                        }
+                        catch (Exception sourceError)
+                        {
+                            lastError = sourceError;
+                        }
+                    }
+                }
+                if (latestHost == null) throw lastError ?? new Exception(HostLoc.T("返回的版本清单格式不正确。"));
                 if (CompareVersions(latestHost, CurrentHostVersion) <= 0)
                 {
                     MessageBox.Show(this, HostLoc.F("当前已是最新版本（Solstice LAN Host v{0}）。", CurrentHostVersion), HostLoc.T("检查更新"), MessageBoxButtons.OK, MessageBoxIcon.Information);
@@ -1241,7 +1281,10 @@ namespace SolsticeLanHost
             if (HostLoc.Current == "en")
             {
                 return string.Join(Environment.NewLine, new string[] {
-                    "This release (Solstice LAN Host v1.6.0)", "",
+                    "v1.6.1 · Update-check fallback", "",
+                    "• Fixed update checks failing when GitHub's anonymous API is rate-limited (HTTP 403) or unreachable. The host still tries the GitHub Contents API first, then automatically reads the official version.json from the jsDelivr CDN and raw.githubusercontent.com. SOLSTICE_UPDATE_MANIFEST_URL still overrides the source list.",
+                    "• Check for updates still runs only when clicked; no automatic polling, download, installation or execution. Companion game v1.10.1 adds the same fallback for its Releases API. Versions are now 1.6.1 / 1.10.1.", "",
+                    "v1.6.0", "",
                     "• English and Japanese interfaces added: switch at any time with 中文 / EN / 日本語 near the title. The choice is remembered; the main window, dialogs, activity log, status hints, What's new text and update checks are all trilingual.",
                     "• Works with Solstice UNO v1.10.0: Hotseat (2–4 players sharing one device with turn-by-turn privacy covers) and full gamepad support (menus, cards, draw, UNO, rulebook and settings).",
                     "• Keeps the What's new window (Check for updates reads the public version.json on GitHub) and the survey link at the bottom. Version fields are now 1.6.0.", "",
@@ -1258,7 +1301,10 @@ namespace SolsticeLanHost
             if (HostLoc.Current == "ja")
             {
                 return string.Join(Environment.NewLine, new string[] {
-                    "今回の更新（Solstice LAN Host v1.6.0）", "",
+                    "v1.6.1 · アップデート確認のフォールバック", "",
+                    "• GitHub の匿名 API が制限（HTTP 403）されたり到達できない場合にアップデート確認が失敗する問題を修正しました。従来どおり GitHub Contents API を先に試し、失敗時は jsDelivr CDN と raw.githubusercontent.com の公式 version.json を自動的に読み込みます。SOLSTICE_UPDATE_MANIFEST_URL は引き続き取得先を上書きします。",
+                    "• アップデート確認はクリック時のみ実行され、自動ポーリング・ダウンロード・インストール・実行は行いません。ゲーム v1.10.1 にも同じフォールバックを追加しました。バージョンは 1.6.1 / 1.10.1 です。", "",
+                    "v1.6.0", "",
                     "• English / 日本語 インターフェースを追加：タイトル付近の「中文 · EN · 日本語」でいつでも切り替えられ、選択は記憶されます。メイン画面、ダイアログ、実行ログ、状態表示、更新情報、アップデート確認が 3 言語対応になりました。",
                     "• ゲーム v1.10.0 に対応：ホットシート（2–4 人が 1 台を共有し、手番ごとに受け渡し画面で手札を隠す）とゲームパッド完全対応（メニュー、カード、ドロー、UNO、ルールブック、設定）。",
                     "• 「更新情報」ウィンドウ（右上のアップデート確認は GitHub の公開 version.json を使用）と下部のアンケートリンクを維持。バージョンは 1.6.0 です。", "",
@@ -1273,7 +1319,12 @@ namespace SolsticeLanHost
                 });
             }
             return string.Join(Environment.NewLine, new string[] {
-                "本版更新（Solstice LAN Host v1.6.0）",
+                "v1.6.1 · 更新检查回退",
+                "",
+                "• 修复 GitHub 匿名 API 触发频率限制（HTTP 403）或无法连接时房主程序检查更新只会失败的问题：仍先访问 GitHub Contents API，受限 / 失败后自动改读 jsDelivr CDN 与 raw.githubusercontent.com 上的官方 version.json；SOLSTICE_UPDATE_MANIFEST_URL 覆盖仍保持最高优先级。",
+                "• 只有点击「检查更新」时才联网，不自动轮询、下载、安装或执行任何文件；配套游戏 v1.10.1 同步为 Releases API 加入相同回退。当前版本 1.6.1 / 1.10.1。",
+                "",
+                "v1.6.0",
                 "",
                 "• 新增 English / 日本語 界面：标题旁可用「中文 · EN · 日本語」随时切换并记住选择；主窗口、对话框、运行日志、状态提示、更新公告与检查更新全部支持三语。",
                 "• 配套游戏升级到 v1.10.0：热座同屏（2–4 人共用一台设备，逐回合传递设备并由隐私遮罩隐藏手牌）与完整手柄支持（菜单导航、选牌出牌、摸牌、UNO、规则书、设置）。",

@@ -9,7 +9,7 @@
 <meta name="publisher" content="回梦小依 (BackDream)">
 <meta name="copyright" content="Copyright © 回梦小依 (BackDream)">
 <meta name="application-name" content="Solstice UNO · 至日优诺">
-<meta name="version" content="1.10.1">
+<meta name="version" content="1.11.0">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%2360adf2'/%3E%3Crect x='17' y='11' width='30' height='42' rx='6' transform='rotate(-8 32 32)' fill='%23ffffff'/%3E%3Ccircle cx='32' cy='32' r='9' fill='%234b98e2'/%3E%3Cg stroke='%23ffffff' stroke-width='3' stroke-linecap='round'%3E%3Cpath d='M32 16v5M32 43v5M16 32h5M43 32h5'/%3E%3C/g%3E%3C/svg%3E">
 <title>Solstice UNO</title>
 <style>
@@ -1954,6 +1954,68 @@ html.no-animation .pill--timer.is-urgent{animation:none}
   .gamepad-badge .gamepad-badge-text{display:none}
 }
 
+/* v1.11.0 — special features, their risk notes and decision dialogs */
+.lobby-features{grid-column:1/-1; display:grid; grid-template-columns:auto minmax(0,1fr); align-items:center; gap:6px 16px; margin-top:1px; padding-top:9px; border-top:1px solid rgba(99,147,191,.18)}
+.lobby-features-head,.lan-features-head{display:flex; align-items:center; gap:9px}
+.lobby-features-title,.lan-features-title{display:inline-flex; align-items:center; gap:6px; color:#286596; font-size:11px; font-weight:800; letter-spacing:.08em; white-space:nowrap}
+.lobby-features-title svg,.lan-features-title svg{width:14px; height:14px; flex:none}
+.lobby-features-count,.features-count{color:#6685a0; font-size:10.5px; font-weight:600; white-space:nowrap}
+.feature-chips{display:flex; align-items:center; flex-wrap:wrap; gap:7px; min-width:0}
+.feature-chip{display:inline-flex; align-items:center; gap:7px; min-height:30px; padding:4px 10px; border-radius:999px; border:1px solid rgba(96,146,192,.28); background:rgba(255,255,255,.72); color:#54738d; font-family:inherit; font-size:11.5px; font-weight:700; line-height:1.15; cursor:pointer; transition:background .2s,border-color .2s,color .2s,box-shadow .2s}
+.feature-chip:hover:not(:disabled){border-color:#65a9e5; color:#1d5d98; background:#fff}
+.feature-chip:focus-visible{outline:2px solid #4b9be8; outline-offset:2px}
+.feature-chip-dot{width:8px; height:8px; flex:none; border-radius:50%; background:#a9bccb; box-shadow:0 1px 2px rgba(49,88,123,.16); transition:background .2s,box-shadow .2s}
+.feature-chip-state{padding:1px 5px; border-radius:999px; background:rgba(116,153,184,.13); font-size:9px; font-weight:700; opacity:.8}
+.feature-chip.is-on{border-color:rgba(50,142,226,.55); background:linear-gradient(180deg,#eff8ff,#dcefff); color:#175d9f; box-shadow:0 4px 10px rgba(60,134,204,.12)}
+.feature-chip.is-on .feature-chip-dot{background:#3a9cf0; box-shadow:0 0 0 3px rgba(58,156,240,.17)}
+.feature-chip.is-on .feature-chip-state{background:#2f8de3; color:#fff; opacity:1}
+.feature-chip:disabled{cursor:default; opacity:1}
+.feature-risk{grid-column:1/-1; display:flex; align-items:flex-start; gap:6px; margin:0; color:#92603f; font-size:10.5px; line-height:1.45}
+.risk-mark,.fig-special-risk-mark{display:inline-flex; align-items:center; justify-content:center; flex:none; width:14px; height:14px; margin-top:1px; border-radius:50%; background:#e5a25f; color:#fff; font-size:9px; font-weight:800; line-height:1}
+.lan-features{margin-top:10px; padding:10px 12px 9px; border-radius:16px; border:1px solid rgba(100,150,194,.2); background:rgba(231,244,255,.58)}
+.lan-features-head{justify-content:space-between; margin-bottom:6px}
+.lan-features .feature-chips{margin-bottom:7px}
+.lan-features .feature-host-note{margin:5px 0 0; color:#6685a0; font-size:10.5px; line-height:1.5}
+.lan-features .feature-risk{font-size:10px}
+.challenge-card{width:min(100%,560px); padding-bottom:22px}
+.pad-focus{outline:3px solid #2f8be3 !important; outline-offset:3px !important; box-shadow:0 0 0 6px rgba(54,137,221,.18) !important}
+.feature-chip.pad-focus,.color-opt.pad-focus,.btn.pad-focus{outline:3px solid #2f8be3 !important; outline-offset:3px !important}
+.challenge-actions{display:flex; flex-direction:column; gap:9px; margin-top:16px}
+.challenge-btn{width:100%; justify-content:center; min-height:52px; text-align:center}
+.challenge-card .color-hint{margin-top:10px}
+.swap-actions{gap:8px}
+.swap-name{display:inline-flex; align-items:center; gap:8px; font-weight:700}
+.swap-name .avatar{width:24px; height:24px; flex:none}
+.swap-count{margin-left:8px; font-size:10.5px; font-weight:600; opacity:.72}
+.shortcuts-block{margin-top:13px}
+.shortcuts-block .shortcuts{margin-top:0}
+.shortcuts-title{margin-bottom:7px; color:#3d79ab; font-size:10px; font-weight:800; letter-spacing:.13em; text-transform:uppercase}
+.shortcuts-block--pad{margin-top:15px; padding-top:11px; border-top:1px dashed rgba(97,143,184,.28)}
+.shortcut-row--pad .shortcut-keys{min-width:112px; flex-wrap:wrap; row-gap:4px}
+.shortcut-row--pad .shortcut-keys kbd{font-size:9px; padding:2px 6px}
+.shortcuts-pad-note{margin:8px 0 0; color:#66839d; font-size:10px; line-height:1.55}
+.fig-special{display:flex; flex-direction:column; gap:8px; width:100%; min-height:0}
+.fig-special-item{display:flex; flex-direction:column; align-items:center; gap:4px; padding:8px 8px 9px; border-radius:14px; border:1px solid rgba(89,140,188,.18); background:rgba(255,255,255,.62)}
+.fig-special-glyph{display:flex; align-items:center; gap:7px; color:#2e7bb8; font-family:var(--display); font-size:23px; font-weight:800; line-height:1}
+.fig-special-glyph span{font-family:inherit; font-size:14px; opacity:.58}
+.fig-special-item strong{color:#2b567c; font-size:11.5px; line-height:1.3; text-align:center}
+.fig-special .fig-caption{font-size:10.5px; line-height:1.5}
+.fig-special-risk{display:flex; align-items:flex-start; gap:6px; margin-top:1px; padding:8px 9px; border-radius:12px; border:1px solid rgba(228,167,103,.34); background:#fff4e3; color:#8c5c36}
+.fig-special-risk p{margin:0; font-size:10px; line-height:1.5}
+@media (max-width:760px){
+  .lobby-features{grid-template-columns:1fr; gap:6px}
+  .lobby-features-head{flex-wrap:wrap}
+  .shortcuts-block--pad .shortcut-row{font-size:11px}
+  .shortcut-row--pad .shortcut-keys{min-width:96px}
+  .challenge-card{padding:23px 19px 18px}
+  .challenge-card h2{font-size:27px}
+}
+@media (max-height:760px){
+  .fig-special{gap:6px}
+  .fig-special-item{padding:6px 7px}
+  .fig-special-risk{padding:6px 8px}
+}
+
 </style>
 </head>
 <body>
@@ -2082,6 +2144,7 @@ html.no-animation .pill--timer.is-urgent{animation:none}
             <p class="pref-note" id="prefNote"></p>
           </div>
           <div class="prefs-grid" id="lobbyPrefs"></div>
+          <div id="lobbyFeatures" class="lobby-features"></div>
         </section>
 
         <div class="control-hint-bar lobby-control-hint" id="lobbyHint" hidden></div>
@@ -2148,6 +2211,12 @@ html.no-animation .pill--timer.is-urgent{animation:none}
   <div class="modal-layer modal-layer--color" id="modal-color" hidden>
     <div class="modal-card color-card" id="colorCard" role="dialog" aria-modal="true" aria-labelledby="colorTitle" tabindex="-1"></div>
   </div>
+  <div class="modal-layer modal-layer--color" id="modal-swap" hidden>
+    <div class="modal-card color-card challenge-card" id="swapCard" role="dialog" aria-modal="true" aria-labelledby="swapTitle" tabindex="-1"></div>
+  </div>
+  <div class="modal-layer modal-layer--color" id="modal-challenge" hidden>
+    <div class="modal-card color-card challenge-card" id="challengeCard" role="dialog" aria-modal="true" aria-labelledby="challengeTitle" tabindex="-1"></div>
+  </div>
   <div class="modal-layer modal-layer--result" id="modal-result" hidden>
     <div class="modal-card result-modal" id="resultCard" role="dialog" aria-modal="true" aria-labelledby="resultTitle" tabindex="-1"></div>
   </div>
@@ -2182,7 +2251,7 @@ html.no-animation .pill--timer.is-urgent{animation:none}
 <script>
 (function () {
   'use strict';
-const APP_VERSION = "1.10.1";
+const APP_VERSION = "1.11.0";
 /* ==========================================================================
    SOLSTICE UNO — copy deck (简体中文 / English / 日本語)
    ========================================================================== */
@@ -2303,13 +2372,20 @@ const I18N = {
       "color": "选择颜色",
       "shuffling": "洗牌发牌中",
       "roundEnd": "本局结束",
-      "matchEnd": "牌局结束"
+      "matchEnd": "牌局结束",
+      "challenge": "决定是否质疑 +4",
+      "swap": "选择换牌对象",
+      "stack": "应对叠加"
     },
     "timer": {
       "label": "思考 {n}s",
       "color": "选色 {n}s",
       "aria": "思考限时，还剩 {n} 秒",
-      "colorAria": "选择颜色限时，还剩 {n} 秒"
+      "colorAria": "选择颜色限时，还剩 {n} 秒",
+      "challenge": "质疑 +4 · {n}s",
+      "swap": "选择换牌 · {n}s",
+      "challengeAria": "质疑 +4 限时，还剩 {n} 秒",
+      "swapAria": "选择换牌限时，还剩 {n} 秒"
     },
     "prompt": {
       "yourTurnWith": "你的回合 · 可出{color}牌，或与「{target}」相同的牌。",
@@ -2324,7 +2400,15 @@ const I18N = {
       "waitingUno": "{name} 正在准备喊 UNO…",
       "waitingDrawn": "{name} 正在考虑刚抽到的牌…",
       "roundEnd": "本局结束，正在结算。",
-      "matchEnd": "牌局结束。"
+      "matchEnd": "牌局结束。",
+      "stackResponse": "叠加中：累计 {n} 张 — 出可叠加的牌继续，或摸牌承受惩罚。",
+      "waitingStack": "{name} 正在应对累计 {n} 张的叠加…",
+      "wild4ChallengeYou": "质疑 {name} 的 +4，还是不质疑？",
+      "waitingChallenge": "{name} 正在决定是否质疑 +4…",
+      "swapChoiceYou": "选择一名玩家交换手牌。",
+      "waitingSwap": "{name} 正在选择换牌对象…",
+      "wild4PlayedChallenge": "变色 +4 已打出 — 指定颜色；若这是一张直接打出的 +4，下一位可以质疑（你有同色牌时质疑会成功）。",
+      "wild4StackPlayed": "变色 +4 已打出 — 指定颜色；它会叠加进当前的累计惩罚。"
     },
     "pile": {
       "drawCount": "{n} 张",
@@ -2394,7 +2478,16 @@ const I18N = {
       "turnTimeoutKeep": "{name} 思考超时，保留了刚摸到的牌。",
       "turnTimeoutColor": "{name} 思考超时，自动指定了{color}。",
       "reconnectWait": "{name} 掉线了，正在等待重连…",
-      "reconnectBack": "{name} 重新连接成功。"
+      "reconnectBack": "{name} 重新连接成功。",
+      "stackAdd": "{name} 叠上 {card}，累计 {n} 张。",
+      "stackPenalty": "{name} 摸走累计 {n} 张并被跳过。",
+      "swap7": "{name} 与 {target} 交换了全部手牌。",
+      "swap0": "0 换牌：所有人按顺序把整手牌交给下家。",
+      "challengeSuccess": "{name} 质疑成功！{attacker} 摸 {n} 张。",
+      "challengeFail": "{name} 质疑失败：摸 {n} 张并被跳过。",
+      "challengeAccepted": "{name} 选择不质疑：摸 {n} 张并被跳过。",
+      "turnTimeoutChallenge": "超时：{name} 视为不质疑 +4。",
+      "turnTimeoutSwap": "超时：{name} 自动选择与 {target} 换牌。"
     },
     "toast": {
       "illegalMatch": "这张牌接不上当前的牌面。",
@@ -2408,7 +2501,8 @@ const I18N = {
       "colorChosen": "已指定{color}。",
       "recordCleared": "战绩已清空。",
       "resumeFailed": "没有找到可继续的牌局。",
-      "settingsReset": "已恢复默认设置"
+      "settingsReset": "已恢复默认设置",
+      "stackOnly": "叠加进行中：只能继续叠加，或摸牌承受累计惩罚。"
     },
     "fx": {
       "yourTurn": "轮到你了",
@@ -2440,7 +2534,7 @@ const I18N = {
       "detected": "已连接房主服务 · 房间号 {room}",
       "notDetected": "未检测到房主服务",
       "protocol": "内部连接：HTTP（页面）+ WebSocket（房间消息）· TCP",
-      "timerHint": "联机思考限时：出牌 / 补牌选择 30 秒，指定颜色 12 秒；超时会自动打出、摸牌或选色。",
+      "timerHint": "联机思考限时：出牌 / 补牌选择 30 秒，指定颜色 12 秒；超时会自动打出、摸牌或选色。+4 质疑与 7 换牌限时 30 秒，超时按不质疑或自动选择处理。",
       "hostOnlyHint": "要创建房间，请运行 Solstice LAN Host 并导入本游戏的 HTML，再从它显示的地址打开页面。",
       "joinManualHint": "房主会把地址和房间号告诉你；也可以在下方手动填写连接地址。",
       "nickname": "你的昵称",
@@ -2508,7 +2602,8 @@ const I18N = {
       "graceLabel": "掉线重连等待",
       "graceSeconds": "{n} 秒",
       "graceGuest": "掉线重连等待：{n} 秒（由房主设置）",
-      "reconnectTag": "重连中…"
+      "reconnectTag": "重连中…",
+      "featuresGuest": "仅房主可修改；选择结果会实时同步给所有客人。"
     },
     "menu": {
       "eyebrow": "TABLE MENU",
@@ -2553,7 +2648,10 @@ const I18N = {
       "descWild4": "为这张变色 +4 指定颜色；下一位将抽 4 张牌并被跳过。",
       "descInitial": "起始翻出了变色牌。选一种颜色，然后由你先出牌。",
       "hint": "点击颜色，或直接按数字键 1–4",
-      "pick": "选择{color}"
+      "pick": "选择{color}",
+      "hintGamepad": "方向键 / 左摇杆选择颜色，按 A 确认（LB / RB 也可切换）",
+      "descWild4Stack": "为这张变色 +4 指定颜色；它会叠加进当前累计惩罚，下一位需要继续叠加或摸走累计张数。",
+      "descWild4Challenge": "为这张变色 +4 指定颜色。若有玩家质疑，出牌时手里还有旧颜色牌会质疑成功。"
     },
     "result": {
       "roundEyebrow": "本局结算",
@@ -2621,7 +2719,7 @@ const I18N = {
           "points": [
             "<strong>禁止（Skip）：</strong>跳过下一位，直接轮到你之后的那一家。",
             "<strong>反转（Reverse）：</strong>三人或四人桌时调转方向；两人单挑时视同禁止。",
-            "<strong>抽两张（+2）：</strong>下一位抽 2 张并被跳过。不能叠加，也不会传递惩罚。",
+            "<strong>抽两张（+2）：</strong>下一位抽 2 张并被跳过。默认不能叠加；开启第 8 页的「+2 / +4 叠加」后，可以继续叠牌传递惩罚。",
             "<strong>计分：</strong>三张功能牌在结算时都算 <strong>20 分</strong>。"
           ],
           "note": "功能牌按符号相接，不限颜色。例如蓝色禁止可以压在红色禁止上。"
@@ -2632,9 +2730,9 @@ const I18N = {
           "lead": "两张深色变色牌是牌桌上最灵活、也最昂贵的武器。打出后由你指定接下来的颜色。",
           "points": [
             "<strong>变色牌（Wild）：</strong>任何回合都能出。指定新颜色后，下一位必须跟色或使用变色牌。",
-            "<strong>变色 +4：</strong>指定颜色，下一位抽 4 张并被跳过。但只有当你手里<strong>没有当前颜色的牌</strong>时才能使用。",
-            "如果手里有当前颜色的牌，系统会阻止你出 +4；这张牌会保持半暗，点击时会提示原因。",
-            "<strong>不能叠加：</strong>+2 与 +4 都必须立刻结算，不能继续压牌把惩罚翻倍。",
+            "<strong>变色 +4：</strong>指定颜色，下一位抽 4 张并被跳过。默认只有当你手里<strong>没有当前颜色的牌</strong>时才能使用；开启第 8 页的「+4 质疑」后随时可出，但可能被质疑。",
+            "默认若手里有当前颜色的牌，系统会阻止你出 +4；这张牌保持半暗并在点击时提示原因。开启「+4 质疑」后不再半暗。",
+            "<strong>默认不能叠加：</strong>+2 与 +4 必须立刻结算；开启第 8 页的「+2 / +4 叠加」后按叠加规则处理。",
             "<strong>计分：</strong>变色牌与变色 +4 都算 <strong>50 分</strong>。"
           ],
           "note": "先把同色牌打薄，再交出 +4 — 对手会记住你手里还剩什么颜色。"
@@ -2666,20 +2764,20 @@ const I18N = {
         {
           "nav": "操作",
           "title": "快捷键与牌桌诀窍",
-          "lead": "鼠标、触屏和键盘都能完成整场牌局。卡牌就是按钮：点按直接打出，也可以用方向键移动焦点后按 Enter。",
+          "lead": "鼠标、触屏、键盘和手柄（标准映射）都能完成整场牌局。卡牌就是按钮：点按直接打出，也可以用方向键移动焦点后按 Enter。画面提示可在「设置 → 操作方式」里切换显示键盘或手柄按键；鼠标与触控始终可用。",
           "shortcuts": [
             {
               "keys": [
                 "←",
                 "→"
               ],
-              "desc": "在手牌之间移动焦点"
+              "desc": "在手牌之间移动焦点；在大厅和弹窗中用方向键移动焦点"
             },
             {
               "keys": [
                 "Enter"
               ],
-              "desc": "打出当前聚焦的牌"
+              "desc": "确认当前焦点；在牌桌上依次激活聚焦的手牌（先选中，再打出）"
             },
             {
               "keys": [
@@ -2713,8 +2811,92 @@ const I18N = {
                 "Esc"
               ],
               "desc": "关闭菜单或规则书"
+            },
+            {
+              "keys": [
+                "K"
+              ],
+              "desc": "保留刚抽到的牌（摸牌后可出或保留时）"
+            },
+            {
+              "keys": [
+                "Tab"
+              ],
+              "desc": "在大厅和弹窗的按钮之间依次移动焦点"
             }
-          ]
+          ],
+          "gamepadShortcuts": [
+            {
+              "keys": [
+                "方向键",
+                "左摇杆"
+              ],
+              "desc": "在大厅、菜单和弹窗中移动焦点；牌局中上 / 左切换到上一张手牌，下 / 右切换到下一张手牌"
+            },
+            {
+              "keys": [
+                "A"
+              ],
+              "desc": "确认 / 选中；弹窗中按下当前聚焦的按钮；传机遮罩上查看手牌"
+            },
+            {
+              "keys": [
+                "B"
+              ],
+              "desc": "摸牌（应对叠加时也会摸牌承受惩罚）；关闭可关闭的弹窗"
+            },
+            {
+              "keys": [
+                "X"
+              ],
+              "desc": "保留刚摸的牌；按可用的手牌按钮"
+            },
+            {
+              "keys": [
+                "Y"
+              ],
+              "desc": "UNO 倒计时中喊 UNO；传机遮罩上查看手牌"
+            },
+            {
+              "keys": [
+                "LB",
+                "RB"
+              ],
+              "desc": "切换到上一张 / 下一张手牌；变色界面切换颜色；规则书中翻页"
+            },
+            {
+              "keys": [
+                "LT",
+                "RT"
+              ],
+              "desc": "LT：摸牌，弹窗中向上滚动；RT：UNO 倒计时中喊 UNO，弹窗中向下滚动"
+            },
+            {
+              "keys": [
+                "View"
+              ],
+              "desc": "打开规则书；在可关闭的弹窗中返回 / 关闭"
+            },
+            {
+              "keys": [
+                "Start"
+              ],
+              "desc": "大厅打开设置；牌局中打开菜单；传机遮罩上查看手牌；关闭可关闭的弹窗"
+            }
+          ],
+          "gamepadNote": "手柄使用浏览器标准映射：A / B / X / Y 对应下方、右、左、上方按键，LB / RB 为肩键，LT / RT 为扳机，View / Start 为中间两个小键。"
+        },
+        {
+          "nav": "特色",
+          "title": "特色功能：让牌桌更热闹，也可能更失控",
+          "lead": "特色功能来自线上 UNO 的常见变体，会持续增加。它们不是标准规则，可能破坏游戏体验与平衡 — 请先和同桌成员商量好再开启。",
+          "points": [
+            "<strong>+2 / +4 叠加：</strong>+2 可以叠在 +2 上；+4 可以叠在 +2 或 +4 上；+2 不能叠在 +4 上。不能或不想继续叠的玩家摸走累计张数并被跳过。若最后一张是 +2 或 +4，出完立即获胜，但下一位仍要先摸走累计张数；不能继续叠加或质疑。",
+            "<strong>0-7 换牌：</strong>打出 7 时，出牌者与自选的另一名玩家交换全部手牌；打出 0 时，所有人按当前出牌方向把全部手牌交给下家。打出最后一张 0 或 7 时立即获胜、不换牌。因换牌只剩 1 张牌的玩家同样要喊 UNO。",
+            "<strong>+4 质疑：</strong>开启后，即使手里有当前颜色的牌也可以打 +4。若 +4 直接打出（前面没有叠加的 +2/+4），下一位可以质疑他出牌时是否还持有出牌前颜色的牌：质疑成功，出 +4 者摸 4 张，质疑方不摸牌并正常出牌；质疑失败，质疑方摸 6 张并被跳过；不质疑则摸 4 张并被跳过。叠加在 +2/+4 上的 +4 不可质疑；若同时开启叠加，下一位也可用 +4 继续叠加。",
+            "<strong>使用范围：</strong>默认全部关闭、每个功能独立开关，可同时开启多个。单人 / 热座在大厅或设置中调整；联机由房主在等待房间设置并同步给所有人，客人不能修改。"
+          ],
+          "note": "注意：特色功能可能破坏游戏体验。全部关闭即可回到标准规则；有些对局可能因换牌或质疑变得很漫长或很混乱。"
         }
       ],
       "fig": {
@@ -2744,8 +2926,11 @@ const I18N = {
           "优先打掉手里数量最多的颜色，让选择保持灵活。",
           "最后一张变色 +4 别急着交 — 留到下家只剩一两张牌时最致命。",
           "经常看一眼对手的手牌数：对即将喊 UNO 的人，禁止和 +2 最有价值。"
-        ]
-      }
+        ],
+        "specialCaption": "默认全部关闭 · 每项独立开关 · 可同时开启多项"
+      },
+      "keyboardTitle": "键盘",
+      "gamepadTitle": "手柄（浏览器标准映射）"
     },
     "settings": {
       "title": "设置",
@@ -2787,7 +2972,8 @@ const I18N = {
       "inputHints": "按键提示",
       "inputHintsDesc": "选择画面提示显示键盘快捷键还是手柄按键；鼠标与触控始终可用。",
       "inputHintsKeyboard": "键盘",
-      "inputHintsGamepad": "手柄"
+      "inputHintsGamepad": "手柄",
+      "featuresLocked": "联机时由房主在等待房间设置特色功能；客人只能查看。"
     },
     "ping": {
       "aria": "延迟 {ms} 毫秒"
@@ -2859,6 +3045,39 @@ const I18N = {
       "pages": "翻页",
       "color": "选色",
       "menu": "菜单"
+    },
+    "features": {
+      "title": "特色功能",
+      "risk": "注意：特色功能可能破坏游戏体验与平衡；请先和牌桌成员约定好。",
+      "stack": "+2 / +4 叠加",
+      "stackDesc": "+2 叠 +2；+4 可叠 +2 或 +4，+2 不能叠 +4。不能或不想继续叠牌者摸走累计张数并被跳过。",
+      "swap07": "0-7 换牌",
+      "swap07Desc": "7：出牌者自选一名玩家交换全部手牌；0：所有人按当前出牌方向把整手牌交给下家。最后一张 0 / 7 立即获胜、不换牌；换到 1 张牌也要喊 UNO。",
+      "wild4Challenge": "+4 质疑",
+      "wild4ChallengeDesc": "开启后，有同色牌也能出 +4。直接打出的 +4 可被下家质疑：质疑成功出牌者摸 4，质疑方正常出牌；失败质疑方摸 6 并被跳过；不质疑则摸 4 并被跳过。叠加中的 +4 不可质疑。",
+      "on": "开",
+      "off": "关",
+      "enabledCount": "{n} 项已开启",
+      "nextGame": "对局中修改的特色功能将在下一局生效。",
+      "caps": "线上 UNO 常见变体 · 默认全部关闭 · 每项独立开关"
+    },
+    "challenge": {
+      "eyebrow": "+4 CHALLENGE",
+      "title": "质疑 {name} 的 +4？",
+      "desc": "出 +4 之前，牌桌颜色是{color}。质疑 {name} 当时是否还持有{color}牌。",
+      "question": "质疑 +4",
+      "accept": "不质疑 · 摸 {n} 张并跳过",
+      "stack": "叠加打出 +4（累计 {n} 张）",
+      "stackHint": "叠加打出的 +4 不会触发新的质疑；下一位需要继续叠加或摸走累计张数。",
+      "hint": "质疑成功：{attacker} 摸 4 张，你正常出牌。质疑失败：你摸 6 张并被跳过。",
+      "timeout": "联机限时 30 秒；超时按「不质疑」处理。"
+    },
+    "swap": {
+      "eyebrow": "0-7 SWAP",
+      "title": "选择换牌对象",
+      "desc": "你打出了 7：选择一名其他玩家，与他交换全部手牌。",
+      "with": "与 {name} 交换手牌",
+      "hint": "只交换手牌，不交换分数；选择后轮到下一位出牌。"
     }
   },
   "en": {
@@ -2977,13 +3196,20 @@ const I18N = {
       "color": "Choose a color",
       "shuffling": "Shuffling & dealing",
       "roundEnd": "Round complete",
-      "matchEnd": "Match complete"
+      "matchEnd": "Match complete",
+      "challenge": "Decide on +4 challenge",
+      "swap": "Choose swap partner",
+      "stack": "Facing a stack"
     },
     "timer": {
       "label": "Thinking {n}s",
       "color": "Color {n}s",
       "aria": "Thinking time — {n} seconds left",
-      "colorAria": "Color choice time — {n} seconds left"
+      "colorAria": "Color choice time — {n} seconds left",
+      "challenge": "Challenge +4 · {n}s",
+      "swap": "Choose swap · {n}s",
+      "challengeAria": "Time to decide on the +4 challenge: {n} seconds left",
+      "swapAria": "Time to choose a swap partner: {n} seconds left"
     },
     "prompt": {
       "yourTurnWith": "Your turn · Play a {color} card or any card matching “{target}”.",
@@ -2998,7 +3224,15 @@ const I18N = {
       "waitingUno": "{name} is getting ready to call UNO…",
       "waitingDrawn": "{name} is deciding on the card they just drew…",
       "roundEnd": "Round complete. Tallying the hands…",
-      "matchEnd": "Match complete."
+      "matchEnd": "Match complete.",
+      "stackResponse": "Stack in progress: {n} cards pending — add a stackable card, or draw to take the penalty.",
+      "waitingStack": "{name} is facing a {n}-card stack…",
+      "wild4ChallengeYou": "Challenge {name}’s +4, or decline?",
+      "waitingChallenge": "{name} is deciding whether to challenge the +4…",
+      "swapChoiceYou": "Choose a player to swap hands with.",
+      "waitingSwap": "{name} is choosing a swap partner…",
+      "wild4PlayedChallenge": "Wild +4 played — name a color. If it was played directly, the next player may challenge; the challenge succeeds if you still hold the previous color.",
+      "wild4StackPlayed": "Wild +4 played — name a color. It joins the current stacking penalty."
     },
     "pile": {
       "drawCount": "{n} left",
@@ -3068,7 +3302,16 @@ const I18N = {
       "turnTimeoutKeep": "{name} ran out of thinking time and kept the drawn card.",
       "turnTimeoutColor": "{name} ran out of thinking time and auto-called {color}.",
       "reconnectWait": "{name} dropped out — waiting for reconnect…",
-      "reconnectBack": "{name} reconnected."
+      "reconnectBack": "{name} reconnected.",
+      "stackAdd": "{name} stacks {card}; {n} cards pending.",
+      "stackPenalty": "{name} draws {n} from the stack and is skipped.",
+      "swap7": "{name} swaps hands with {target}.",
+      "swap0": "0 swap: everyone passes their hand to the next player in order.",
+      "challengeSuccess": "{name}’s challenge succeeds: {attacker} draws {n}.",
+      "challengeFail": "{name}’s challenge fails: draws {n} and is skipped.",
+      "challengeAccepted": "{name} declines to challenge: draws {n} and is skipped.",
+      "turnTimeoutChallenge": "Timeout: {name} declines the +4 challenge.",
+      "turnTimeoutSwap": "Timeout: {name} automatically swaps with {target}."
     },
     "toast": {
       "illegalMatch": "That card does not fit the top of the discard pile.",
@@ -3082,7 +3325,8 @@ const I18N = {
       "colorChosen": "{color} it is.",
       "recordCleared": "Your record has been cleared.",
       "resumeFailed": "No saved table could be found.",
-      "settingsReset": "Settings reset"
+      "settingsReset": "Settings reset",
+      "stackOnly": "A stack is in progress: play a stackable card, or draw the accumulated penalty."
     },
     "fx": {
       "yourTurn": "Your turn",
@@ -3114,7 +3358,7 @@ const I18N = {
       "detected": "Host service found · Room {room}",
       "notDetected": "Host service not detected",
       "protocol": "Internal transport: HTTP (page) + WebSocket (room messages) · TCP",
-      "timerHint": "LAN thinking limits: 30 seconds to play or choose after drawing, 12 seconds to call a color. On timeout the move is made automatically.",
+      "timerHint": "Online thinking limits: 30 seconds to play or resolve a draw, 12 seconds to name a color; on timeout the game plays, draws or picks a color. +4 challenge and 7-swap choice also allow 30 seconds; timeout means declining or auto-selecting.",
       "hostOnlyHint": "To create a room, run Solstice LAN Host, import this game's HTML, then open the page from the address it shows.",
       "joinManualHint": "The host will share the address and room code. You can also enter a connection address below.",
       "nickname": "Your nickname",
@@ -3182,7 +3426,8 @@ const I18N = {
       "graceLabel": "Reconnect grace",
       "graceSeconds": "{n} s",
       "graceGuest": "Reconnect grace: {n} s (set by the host)",
-      "reconnectTag": "Reconnecting…"
+      "reconnectTag": "Reconnecting…",
+      "featuresGuest": "Only the host can change these; selections sync live to every guest."
     },
     "menu": {
       "eyebrow": "TABLE MENU",
@@ -3227,7 +3472,10 @@ const I18N = {
       "descWild4": "Choose the color for Wild +4. The next player draws four and loses their turn.",
       "descInitial": "The opening card is a Wild. Pick a color, then you take the first turn.",
       "hint": "Click a color, or press 1–4 on your keyboard",
-      "pick": "Choose {color}"
+      "pick": "Choose {color}",
+      "hintGamepad": "Choose with the D-pad / left stick and press A to confirm (LB / RB also cycle)",
+      "descWild4Stack": "Name a color for this Wild +4; it joins the current stacking penalty. The next player must stack again or draw the total.",
+      "descWild4Challenge": "Name a color for this Wild +4. If it is challenged, the challenge succeeds when you still held the previous color at the moment you played it."
     },
     "result": {
       "roundEyebrow": "ROUND COMPLETE",
@@ -3295,7 +3543,7 @@ const I18N = {
           "points": [
             "<strong>Skip:</strong> the next player loses their turn; play passes to the player after them.",
             "<strong>Reverse:</strong> flips the direction with three or four players. In a duel it acts as a Skip.",
-            "<strong>Draw Two (+2):</strong> the next player draws two and is skipped. No stacking — the penalty resolves at once.",
+            "<strong>Draw Two (+2):</strong> the next player draws two and is skipped. By default it cannot be stacked; with “+2 / +4 stacking” from page 8, Draw cards can be piled on to pass the penalty along.",
             "<strong>Scoring:</strong> all three action cards are worth <strong>20 points</strong>."
           ],
           "note": "Actions match by symbol, not color. A Blue Skip can sit on a Red Skip."
@@ -3306,9 +3554,9 @@ const I18N = {
           "lead": "The two dark cards are the table's most flexible — and most valuable — weapons. Playing one lets you name the color that comes next.",
           "points": [
             "<strong>Wild:</strong> playable on any turn. Name a color; the next player must follow it or play a Wild.",
-            "<strong>Wild Draw Four (+4):</strong> name a color; the next player draws four and is skipped. You may only play it when your hand holds <strong>no card of the current color</strong>.",
-            "If you do hold that color, +4 stays dim and cannot be played; clicking it explains why.",
-            "<strong>No stacking:</strong> +2 and +4 resolve immediately. They never pile up into a larger penalty.",
+            "<strong>Wild Draw Four (+4):</strong> name a color; the next player draws four and is skipped. By default you may only play it when your hand holds <strong>no card of the current color</strong>; with “+4 challenge” from page 8 it is always playable but can be challenged.",
+            "By default +4 stays dim and cannot be played while you hold the current color; clicking it explains why. With “+4 challenge” on, it is no longer dimmed.",
+            "<strong>No stacking by default:</strong> +2 and +4 resolve immediately. With “+2 / +4 stacking” from page 8, follow the stacking rules instead.",
             "<strong>Scoring:</strong> both Wild and Wild +4 are worth <strong>50 points</strong>."
           ],
           "note": "Thin out your main color before giving up a +4 — rivals are counting what you keep."
@@ -3340,20 +3588,20 @@ const I18N = {
         {
           "nav": "Controls",
           "title": "Shortcuts and table craft",
-          "lead": "Play with a mouse, touch or keyboard. Cards are buttons: click or tap to play, or move with the arrow keys and press Enter.",
+          "lead": "Play the whole match with a mouse, touch, keyboard or a standard-mapping gamepad. Cards are buttons: click or tap to play, or move focus with the arrow keys and press Enter. On-screen hints can show keyboard or gamepad buttons in Settings → Controls; mouse and touch always work.",
           "shortcuts": [
             {
               "keys": [
                 "←",
                 "→"
               ],
-              "desc": "Move focus along your hand"
+              "desc": "Move focus between hand cards; in the lobby and dialogs, use the arrow keys to move focus"
             },
             {
               "keys": [
                 "Enter"
               ],
-              "desc": "Play the focused card"
+              "desc": "Activate the focused control; on the table, successive activations select then play the focused card"
             },
             {
               "keys": [
@@ -3387,8 +3635,92 @@ const I18N = {
                 "Esc"
               ],
               "desc": "Close a menu or the rulebook"
+            },
+            {
+              "keys": [
+                "K"
+              ],
+              "desc": "Keep the card you just drew (when choosing whether to play or keep)"
+            },
+            {
+              "keys": [
+                "Tab"
+              ],
+              "desc": "Step through buttons in the lobby and dialogs"
             }
-          ]
+          ],
+          "gamepadShortcuts": [
+            {
+              "keys": [
+                "D-Pad",
+                "L-Stick"
+              ],
+              "desc": "Move focus in the lobby, menus and dialogs; in a hand, left / up picks the previous card and right / down the next"
+            },
+            {
+              "keys": [
+                "A"
+              ],
+              "desc": "Confirm / select; press the focused button in a dialog; reveal your hand on the hotseat screen"
+            },
+            {
+              "keys": [
+                "B"
+              ],
+              "desc": "Draw (also accepts the penalty when facing a stack); close a dismissible dialog"
+            },
+            {
+              "keys": [
+                "X"
+              ],
+              "desc": "Keep the just-drawn card; activate an available hand card"
+            },
+            {
+              "keys": [
+                "Y"
+              ],
+              "desc": "Call UNO during the countdown; reveal your hand on the hotseat screen"
+            },
+            {
+              "keys": [
+                "LB",
+                "RB"
+              ],
+              "desc": "Previous / next hand card; cycle colors in the color chooser; turn rulebook pages"
+            },
+            {
+              "keys": [
+                "LT",
+                "RT"
+              ],
+              "desc": "LT: draw, or scroll a dialog up · RT: call UNO during the countdown, or scroll a dialog down"
+            },
+            {
+              "keys": [
+                "View"
+              ],
+              "desc": "Open the rulebook; go back / close in a dialog when allowed"
+            },
+            {
+              "keys": [
+                "Start"
+              ],
+              "desc": "Open Settings from the lobby or the menu in a game; reveal on the hotseat screen; close a dismissible dialog"
+            }
+          ],
+          "gamepadNote": "Gamepad hints use the browser standard mapping: A / B / X / Y are the bottom / right / left / top face buttons; LB / RB are the shoulders, LT / RT the triggers, and View / Start the two centre buttons."
+        },
+        {
+          "nav": "Extras",
+          "title": "Special features: more chaos, less certainty",
+          "lead": "Special features are popular online UNO variants and will keep growing. They are not standard rules and may disrupt the game experience and balance — agree with everyone at the table before turning them on.",
+          "points": [
+            "<strong>+2 / +4 stacking:</strong> a +2 may be stacked on a +2; a +4 may be stacked on a +2 or +4; a +2 cannot be stacked on a +4. A player who cannot or will not stack draws the accumulated total and is skipped. If your last card is a +2 or +4 you win at once, but the next player still draws the accumulated total first; nobody may stack on or challenge a finished hand.",
+            "<strong>0-7 hand swap:</strong> when a 7 is played, its player swaps entire hands with another player of their choice. When a 0 is played, everyone passes their whole hand to the next player in the current direction of play. Playing a 0 or 7 as your final card wins immediately with no swap. Any player left with exactly one card after a swap must still call UNO.",
+            "<strong>+4 challenge:</strong> when enabled, +4 may be played even if you hold the current color. If a +4 is played directly (not stacked onto +2/+4), the next player may challenge whether its player still held a card of the color in play before the +4. Challenge succeeds: the +4 player draws 4; the challenger draws nothing and takes a normal turn. Challenge fails: the challenger draws 6 and is skipped. No challenge: draw 4 and be skipped. A +4 stacked on +2/+4 cannot be challenged; with stacking also on, the next player may instead stack a +4.",
+            "<strong>Where to set them:</strong> all off by default. Each feature has its own switch and several may be on at once. Solo and hotseat players change them in the lobby or Settings; online, only the host changes them in the waiting room and they sync to everyone. Guests cannot edit them."
+          ],
+          "note": "Warning: special features can disrupt the game experience. Turn them all off for standard UNO; swaps and challenges can make a round much longer or much wilder."
         }
       ],
       "fig": {
@@ -3418,8 +3750,11 @@ const I18N = {
           "Lead with the color you hold most of, so your options stay open.",
           "Hold your last +4 unless the next rival is down to one or two cards.",
           "Watch hand counts. Skip and +2 are worth far more against a player about to call UNO."
-        ]
-      }
+        ],
+        "specialCaption": "All off by default · independent switches · several can be on together"
+      },
+      "keyboardTitle": "Keyboard",
+      "gamepadTitle": "Gamepad (browser standard mapping)"
     },
     "settings": {
       "title": "Settings",
@@ -3461,7 +3796,8 @@ const I18N = {
       "inputHints": "Button hints",
       "inputHintsDesc": "Choose whether on-screen hints show keyboard shortcuts or gamepad buttons. Mouse and touch stay available at all times.",
       "inputHintsKeyboard": "Keyboard",
-      "inputHintsGamepad": "Gamepad"
+      "inputHintsGamepad": "Gamepad",
+      "featuresLocked": "Online, the host sets special features in the waiting room; guests can only view them."
     },
     "ping": {
       "aria": "Latency {ms} milliseconds"
@@ -3533,6 +3869,39 @@ const I18N = {
       "pages": "Change page",
       "color": "Pick a color",
       "menu": "Menu"
+    },
+    "features": {
+      "title": "Special features",
+      "risk": "Warning: special features can disrupt the game experience and balance. Agree with everyone at the table first.",
+      "stack": "+2 / +4 stacking",
+      "stackDesc": "+2 on +2; +4 on +2 or +4; +2 cannot go on +4. If you cannot or will not stack, draw the total and lose your turn.",
+      "swap07": "0-7 hand swap",
+      "swap07Desc": "7: swap hands with a player of your choice. 0: everyone passes their whole hand to the next player in the direction of play. A final 0 or 7 wins at once with no swap; a one-card hand received by swapping must still call UNO.",
+      "wild4Challenge": "+4 challenge",
+      "wild4ChallengeDesc": "When on, +4 can be played with the matching color in hand. A directly played +4 can be challenged: success makes the +4 player draw 4 and the challenger plays normally; failure draws 6 and skips the challenger; declining draws 4 and skips. A stacked +4 cannot be challenged.",
+      "on": "On",
+      "off": "Off",
+      "enabledCount": "{n} on",
+      "nextGame": "Changes made during a game take effect in the next game.",
+      "caps": "Popular online UNO variants · all off by default · independent switches"
+    },
+    "challenge": {
+      "eyebrow": "+4 CHALLENGE",
+      "title": "Challenge {name}’s +4?",
+      "desc": "Before the +4, the table color was {color}. Challenge whether {name} still held a {color} card at that moment.",
+      "question": "Challenge +4",
+      "accept": "Don’t challenge · draw {n} & skip",
+      "stack": "Stack +4 (total {n})",
+      "stackHint": "A stacked +4 opens no new challenge; the next player must stack again or draw the accumulated total.",
+      "hint": "Challenge succeeds: {attacker} draws 4 and you take a normal turn. Challenge fails: you draw 6 and are skipped.",
+      "timeout": "Online timer: 30 seconds; a timeout counts as declining the challenge."
+    },
+    "swap": {
+      "eyebrow": "0-7 SWAP",
+      "title": "Choose a hand to swap with",
+      "desc": "You played a 7: choose another player and swap entire hands.",
+      "with": "Swap hands with {name}",
+      "hint": "Only hands are swapped — scores stay put. After the swap, play passes to the next player."
     }
   },
   "ja": {
@@ -3651,13 +4020,20 @@ const I18N = {
       "color": "色を選択",
       "shuffling": "シャッフル・配布中",
       "roundEnd": "ラウンド終了",
-      "matchEnd": "試合終了"
+      "matchEnd": "試合終了",
+      "challenge": "+4 チャレンジを選択",
+      "swap": "交換相手を選択",
+      "stack": "積み重ねに対応"
     },
     "timer": {
       "label": "思考 {n}秒",
       "color": "色選択 {n}秒",
       "aria": "思考制限時間、残り {n} 秒",
-      "colorAria": "色選択の制限時間、残り {n} 秒"
+      "colorAria": "色選択の制限時間、残り {n} 秒",
+      "challenge": "+4 チャレンジ · {n}s",
+      "swap": "交換相手を選択 · {n}s",
+      "challengeAria": "+4 チャレンジの制限時間：残り {n} 秒",
+      "swapAria": "交換相手選択の制限時間：残り {n} 秒"
     },
     "prompt": {
       "yourTurnWith": "あなたの番 · {color} のカード、または「{target}」と同じカードを出せます。",
@@ -3672,7 +4048,15 @@ const I18N = {
       "waitingUno": "{name} が UNO を宣言しようとしています…",
       "waitingDrawn": "{name} が引いたカードを考えています…",
       "roundEnd": "ラウンド終了。点数を計算しています…",
-      "matchEnd": "試合終了。"
+      "matchEnd": "試合終了。",
+      "stackResponse": "積み重ね中：合計 {n} 枚。重ねられる札を出すか、引いてペナルティを受けてください。",
+      "waitingStack": "{name} さんが合計 {n} 枚の積み重ねに対応中…",
+      "wild4ChallengeYou": "{name} さんの +4 にチャレンジしますか？",
+      "waitingChallenge": "{name} さんが +4 にチャレンジするか考え中…",
+      "swapChoiceYou": "手札を交換する相手を選んでください。",
+      "waitingSwap": "{name} さんが交換相手を選択中…",
+      "wild4PlayedChallenge": "ワイルドドロー4 を出しました。色を指定してください。直接出した場合は次の人がチャレンジできます（前の色の札が残っていると成功）。",
+      "wild4StackPlayed": "ワイルドドロー4 を出しました。色を指定してください。現在の累積ペナルティに加算されます。"
     },
     "pile": {
       "drawCount": "残り {n} 枚",
@@ -3742,7 +4126,16 @@ const I18N = {
       "turnTimeoutKeep": "{name} は思考時間切れのため引いたカードを残しました。",
       "turnTimeoutColor": "{name} は思考時間切れのため{color}を自動で指定しました。",
       "reconnectWait": "{name} が切断しました。再接続を待っています…",
-      "reconnectBack": "{name} が再接続しました。"
+      "reconnectBack": "{name} が再接続しました。",
+      "stackAdd": "{name} が {card} を重ねました（合計 {n} 枚）。",
+      "stackPenalty": "{name} は累積 {n} 枚を引き、手番を飛ばされます。",
+      "swap7": "{name} は {target} と手札全体を交換しました。",
+      "swap0": "0 交換：全員が順番に手札を次の人へ渡しました。",
+      "challengeSuccess": "{name} のチャレンジ成功：{attacker} が {n} 枚引きました。",
+      "challengeFail": "{name} のチャレンジ失敗：{n} 枚引き、手番を飛ばされます。",
+      "challengeAccepted": "{name} はチャレンジせず {n} 枚引き、手番を飛ばされました。",
+      "turnTimeoutChallenge": "タイムアウト：{name} は +4 にチャレンジしませんでした。",
+      "turnTimeoutSwap": "タイムアウト：{name} は自動的に {target} と交換しました。"
     },
     "toast": {
       "illegalMatch": "そのカードは今の場には出せません。",
@@ -3756,7 +4149,8 @@ const I18N = {
       "colorChosen": "{color}に決定。",
       "recordCleared": "戦績をリセットしました。",
       "resumeFailed": "続けられる対戦が見つかりませんでした。",
-      "settingsReset": "設定を初期化しました"
+      "settingsReset": "設定を初期化しました",
+      "stackOnly": "積み重ね中です。重ねられる札を出すか、累積分を引いてください。"
     },
     "fx": {
       "yourTurn": "あなたの番",
@@ -3788,7 +4182,7 @@ const I18N = {
       "detected": "ホストサービスを検出 · ルーム {room}",
       "notDetected": "ホストサービスが見つかりません",
       "protocol": "内部通信：HTTP（ページ）+ WebSocket（ルーム）· TCP",
-      "timerHint": "LAN の思考制限：カードを出す・引いた後に選ぶまで 30 秒、色の指定は 12 秒。時間切れになると自動で進行します。",
+      "timerHint": "オンラインの思考制限：カードを出す・ドロー後の選択は 30 秒、色指定は 12 秒。時間切れで自動的にプレイ・ドロー・色選択を行います。+4 チャレンジと 7 の交換相手選択も 30 秒で、時間切れは不チャレンジまたは自動選択になります。",
       "hostOnlyHint": "ルームを作るには Solstice LAN Host を起動してこのゲームの HTML を読み込み、表示されるアドレスからページを開いてください。",
       "joinManualHint": "ホストからアドレスとルームコードを受け取り、下の手動接続からも参加できます。",
       "nickname": "ニックネーム",
@@ -3856,7 +4250,8 @@ const I18N = {
       "graceLabel": "再接続の猶予",
       "graceSeconds": "{n} 秒",
       "graceGuest": "再接続の猶予：{n} 秒（ホストが設定）",
-      "reconnectTag": "再接続中…"
+      "reconnectTag": "再接続中…",
+      "featuresGuest": "変更できるのはホストだけです。選択内容はゲスト全員に即時同期されます。"
     },
     "menu": {
       "eyebrow": "TABLE MENU",
@@ -3901,7 +4296,10 @@ const I18N = {
       "descWild4": "ワイルドドロー4 の色を指定します。次の人は 4 枚引いてスキップです。",
       "descInitial": "最初のカードはワイルド。色を選ぶと、あなたから先手で始まります。",
       "hint": "色をクリック、または数字キー 1–4 を押してください",
-      "pick": "{color}を選ぶ"
+      "pick": "{color}を選ぶ",
+      "hintGamepad": "方向キー / 左スティックで選び、A で決定（LB / RB でも切り替え）",
+      "descWild4Stack": "このワイルドドロー4 の色を指定します。現在の積み重ねに加算され、次の人はさらに重ねるか累積枚数を引きます。",
+      "descWild4Challenge": "このワイルドドロー4 の色を指定します。チャレンジされた場合、出した時点で前の色の札が残っていると成功されます。"
     },
     "result": {
       "roundEyebrow": "ラウンド精算",
@@ -3969,7 +4367,7 @@ const I18N = {
           "points": [
             "<strong>スキップ：</strong>次の人はターンを飛ばされ、その次の人へ。2 人対戦でも同じです。",
             "<strong>リバース：</strong>3〜4 人なら進行方向が逆に。2 人対戦ではスキップと同じ働きをします。",
-            "<strong>+2：</strong>次の人は 2 枚引いてスキップ。重ねがけはできず、その場で罰則が確定します。",
+            "<strong>+2：</strong>次の人は 2 枚引いてスキップ。既定では重ねられません。8 ページの「+2 / +4 の積み重ね」を有効にすると、+2 を重ねて罰則を回せます。",
             "<strong>得点：</strong>機能札は 3 種類とも <strong>20 点</strong>です。"
           ],
           "note": "機能札は記号でつながります。赤のスキップの上に青のスキップを出せます。"
@@ -3980,9 +4378,9 @@ const I18N = {
           "lead": "2 枚の暗いカードは、テーブルで最も自由で、最も価値の高い武器。出した人が次の色を決められます。",
           "points": [
             "<strong>ワイルド：</strong>いつでも出せます。色を指定すると、次の人はその色かワイルドを出さなければなりません。",
-            "<strong>ワイルドドロー4：</strong>色を指定し、次の人に 4 枚引かせてターンを飛ばします。ただし手札に<strong>現在の色のカードがない</strong>ときだけ使用可能です。",
-            "現在の色のカードを持っている間は +4 を出せません。暗く表示され、押すと理由が表示されます。",
-            "<strong>重ねがけ禁止：</strong>+2 と +4 はすぐに処理されます。罰則を増やして押し付けることはできません。",
+            "<strong>ワイルドドロー4：</strong>色を指定し、次の人に 4 枚引かせてターンを飛ばします。既定では手札に<strong>現在の色のカードがない</strong>ときだけ使用可能です。8 ページの「+4 チャレンジ」を有効にすると、同色の札があっても出せますが、チャレンジされる可能性があります。",
+            "既定では現在の色の札を持っている間 +4 は暗く表示されて出せず、押すと理由が表示されます。「+4 チャレンジ」を有効にすると暗くなりません。",
+            "<strong>既定では重ねがけ禁止：</strong>+2 と +4 はすぐに処理されます。8 ページの「+2 / +4 の積み重ね」を有効にした場合は、そのルールに従います。",
             "<strong>得点：</strong>ワイルドとワイルドドロー4 はどちらも <strong>50 点</strong>です。"
           ],
           "note": "+4 を切る前に、メインの色を減らしておきましょう。相手は手札の色を数えています。"
@@ -4014,20 +4412,20 @@ const I18N = {
         {
           "nav": "操作",
           "title": "ショートカットと小さな心得",
-          "lead": "マウスでもタッチでもキーボードでも遊べます。カードはボタンなので、クリック／タップで出すか、矢印キーで選んで Enter。",
+          "lead": "マウス・タッチ・キーボード・標準マッピングのゲームパッドだけで 1 試合を最後までプレイできます。カードはボタンです。クリック／タップで出すか、矢印キーでフォーカスを移動して Enter。画面のヒントは「設定 → 操作方式」でキーボード／ゲームパッド表示に切り替えられます。マウスとタッチは常に使えます。",
           "shortcuts": [
             {
               "keys": [
                 "←",
                 "→"
               ],
-              "desc": "手札の中でフォーカスを移動"
+              "desc": "手札のフォーカス移動。ロビーとダイアログでは 4 方向キーすべてでフォーカス移動"
             },
             {
               "keys": [
                 "Enter"
               ],
-              "desc": "フォーカス中のカードを出す"
+              "desc": "フォーカス中の操作を確定。牌卓では手札を選択してからもう一度確定すると出せます"
             },
             {
               "keys": [
@@ -4061,8 +4459,92 @@ const I18N = {
                 "Esc"
               ],
               "desc": "メニューやルールブックを閉じる"
+            },
+            {
+              "keys": [
+                "K"
+              ],
+              "desc": "引いたばかりの札を保持（出すか保持するかの選択時）"
+            },
+            {
+              "keys": [
+                "Tab"
+              ],
+              "desc": "ロビーやダイアログのボタンを順に移動"
             }
-          ]
+          ],
+          "gamepadShortcuts": [
+            {
+              "keys": [
+                "十字キー",
+                "左スティック"
+              ],
+              "desc": "ロビー・メニュー・ダイアログでフォーカス移動。手札では左上で前、右下で次へ"
+            },
+            {
+              "keys": [
+                "A"
+              ],
+              "desc": "決定／選択。ダイアログではフォーカス中のボタンを押す。ホットシート画面では手札を表示"
+            },
+            {
+              "keys": [
+                "B"
+              ],
+              "desc": "山札から引く（積み重ね対応中はペナルティを受け取る）。閉じられるダイアログを閉じる"
+            },
+            {
+              "keys": [
+                "X"
+              ],
+              "desc": "引いたばかりの札を保持。出せる手札ボタンを押す"
+            },
+            {
+              "keys": [
+                "Y"
+              ],
+              "desc": "UNO のカウントダウン中に宣言。ホットシート画面では手札を表示"
+            },
+            {
+              "keys": [
+                "LB",
+                "RB"
+              ],
+              "desc": "前／次の手札。色選択画面では色を切り替え。ルールブックでは前／次のページ"
+            },
+            {
+              "keys": [
+                "LT",
+                "RT"
+              ],
+              "desc": "LT：1 枚引く、ダイアログを上へスクロール ／ RT：UNO カウントダウン中に宣言、ダイアログを下へスクロール"
+            },
+            {
+              "keys": [
+                "View"
+              ],
+              "desc": "ルールブックを開く。閉じられるダイアログでは戻る／閉じる"
+            },
+            {
+              "keys": [
+                "Start"
+              ],
+              "desc": "ロビーでは設定を開く。対局中はメニューを開く。ホットシート画面では手札を表示。閉じられるダイアログを閉じる"
+            }
+          ],
+          "gamepadNote": "ゲームパッドはブラウザの標準マッピングに従います。A / B / X / Y は下・右・左・上のボタン、LB / RB はショルダー、LT / RT はトリガー、View / Start は中央の 2 ボタンです。"
+        },
+        {
+          "nav": "特殊",
+          "title": "特殊ルール：もっと賑やかに、ちょっと危険に",
+          "lead": "特殊ルールはオンライン UNO でおなじみの変則ルールで、これからも増えていきます。標準ルールではなく、ゲーム体験やバランスを崩す可能性があります。有効にする前に同席者とよく話し合ってください。",
+          "points": [
+            "<strong>+2 / +4 の積み重ね：</strong>+2 は +2 に、+4 は +2 または +4 に重ねられます。+2 を +4 に重ねることはできません。重ねられない、または重ねたくないプレイヤーは累積枚数を引き、手番を飛ばされます。最後の 1 枚が +2 / +4 なら出した瞬間に勝利ですが、次の人は累積枚数を先に引きます。勝負がついた後に重ねたりチャレンジしたりはできません。",
+            "<strong>0-7 手札交換：</strong>7 を出したプレイヤーは、選んだほかのプレイヤーと手札全体を交換します。0 を出すと、全員が現在の順方向に従って手札全体を次の人へ渡します。最後の 1 枚として 0 や 7 を出した場合は即座に勝利し、交換は行いません。交換の結果 1 枚になったプレイヤーも UNO を宣言する必要があります。",
+            "<strong>+4 チャレンジ：</strong>有効にすると、現在の色の札を持っていても +4 を出せます。+4 を直接出した場合（+2/+4 に重ねていない場合）、次の人は +4 を出す前の色の札をそのプレイヤーがまだ持っていたかチャレンジできます。成功すると +4 を出した人が 4 枚引き、チャレンジした人は何も引かずに通常どおりプレイします。失敗するとチャレンジした人が 6 枚引き、手番を飛ばされます。チャレンジしない場合は 4 枚引いて手番を飛ばされます。+2/+4 に重ねた +4 はチャレンジできません。積み重ねも有効なら、次の人は代わりに +4 を重ねることもできます。",
+            "<strong>設定できる場所：</strong>既定はすべてオフ。各ルールを個別に切り替えられ、複数を同時にオンにもできます。ソロ / ホットシートはロビーまたは設定で変更します。オンラインではホストだけが待機ルームで変更でき、全員に同期されます。ゲストは変更できません。"
+          ],
+          "note": "注意：特殊ルールはゲーム体験を損なう可能性があります。すべてオフにすれば標準 UNO に戻ります。交換やチャレンジで、1 ラウンドが長引いたり大荒れになったりすることがあります。"
         }
       ],
       "fig": {
@@ -4092,8 +4574,11 @@ const I18N = {
           "一番多く持っている色から出して、選択肢を広く保つ。",
           "最後の +4 は、次の相手が残り 1〜2 枚になるまで温存する。",
           "相手の手札枚数をよく見る。UNO 目前の相手にはスキップや +2 が効く。"
-        ]
-      }
+        ],
+        "specialCaption": "既定はすべてオフ · 個別に切り替え · 複数同時にオン可"
+      },
+      "keyboardTitle": "キーボード",
+      "gamepadTitle": "ゲームパッド（ブラウザ標準マッピング）"
     },
     "settings": {
       "title": "設定",
@@ -4135,7 +4620,8 @@ const I18N = {
       "inputHints": "操作ヒント",
       "inputHintsDesc": "画面のヒントにキーボードのショートカットとゲームパッドのボタンのどちらを表示するか選択します。マウスとタッチは常に使えます。",
       "inputHintsKeyboard": "キーボード",
-      "inputHintsGamepad": "ゲームパッド"
+      "inputHintsGamepad": "ゲームパッド",
+      "featuresLocked": "オンラインではホストが待機ルームで特殊ルールを設定します。ゲストは閲覧のみです。"
     },
     "ping": {
       "aria": "遅延 {ms} ミリ秒"
@@ -4207,6 +4693,39 @@ const I18N = {
       "pages": "ページ切替",
       "color": "色を選ぶ",
       "menu": "メニュー"
+    },
+    "features": {
+      "title": "特殊ルール",
+      "risk": "注意：特殊ルールはゲーム体験やバランスを崩す可能性があります。同席者と話し合ってから有効にしてください。",
+      "stack": "+2 / +4 の積み重ね",
+      "stackDesc": "+2 は +2 に、+4 は +2 / +4 に重ねられます。+2 を +4 に重ねることはできません。重ねられない、または重ねたくない場合は累積枚数を引いて手番を飛ばされます。",
+      "swap07": "0-7 手札交換",
+      "swap07Desc": "7：好きな相手と手札全体を交換。0：全員が現在の順方向に従って次の人へ手札を渡します。最後の 0 / 7 は即座に勝利し交換なし。交換で 1 枚になった人も UNO 宣言が必要です。",
+      "wild4Challenge": "+4 チャレンジ",
+      "wild4ChallengeDesc": "有効なら同色の札を持っていても +4 を出せます。直接出した +4 は次の人がチャレンジ可能。成功で +4 側が 4 枚引き、チャレンジャーは通常プレイ。失敗でチャレンジャーが 6 枚引いて飛ばされ、不チャレンジは 4 枚引いて飛ばされます。重ねた +4 は不可。",
+      "on": "オン",
+      "off": "オフ",
+      "enabledCount": "{n} 件オン",
+      "nextGame": "プレイ中に変更した特殊ルールは次の対局から適用されます。",
+      "caps": "オンライン UNO でおなじみの変則ルール · 既定はすべてオフ · 個別に切り替え"
+    },
+    "challenge": {
+      "eyebrow": "+4 チャレンジ",
+      "title": "{name} さんの +4 にチャレンジ？",
+      "desc": "+4 の前のテーブルの色は{color}でした。その時点で {name} さんが{color}の札を持っていたかチャレンジできます。",
+      "question": "+4 にチャレンジ",
+      "accept": "チャレンジしない · {n} 枚引いてスキップ",
+      "stack": "+4 を重ねて出す（合計 {n} 枚）",
+      "stackHint": "重ねて出した +4 に新しいチャレンジは発生しません。次の人はさらに重ねるか、累積枚数を引きます。",
+      "hint": "チャレンジ成功：{attacker} が 4 枚引き、あなたは通常どおりプレイします。失敗：あなたが 6 枚引き、スキップされます。",
+      "timeout": "オンライン制限時間は 30 秒。タイムアウトは「チャレンジしない」として処理されます。"
+    },
+    "swap": {
+      "eyebrow": "0-7 SWAP",
+      "title": "交換する相手を選ぶ",
+      "desc": "7 を出しました。ほかのプレイヤーを 1 人選び、手札全体を交換します。",
+      "with": "{name} さんと交換",
+      "hint": "交換するのは手札だけで、得点はそのままです。交換後は次の人の手番になります。"
     }
   }
 };
@@ -4229,6 +4748,17 @@ const STORE_KEYS = {
   save: "solstice.save.v1"
 };
 const DEFAULT_STATS = { games: 0, wins: 0, streak: 0, bestStreak: 0 };
+const FEATURE_KEYS = ["stack", "swap07", "wild4Challenge"];
+function defaultFeatures() { return { stack: false, swap07: false, wild4Challenge: false }; }
+function normalizeFeatures(raw) {
+  const out = defaultFeatures();
+  if (raw && typeof raw === "object") {
+    FEATURE_KEYS.forEach(function (k) { if (raw[k] === true) out[k] = true; });
+  }
+  return out;
+}
+function featureOn(s, key) { return !!(s && s.features && s.features[key] === true); }
+function isNumber07(card) { return !!(card && card.type === "number" && (card.value === 0 || card.value === 7)); }
 
 let state = null;
 let settings = loadSettings();
@@ -4290,7 +4820,7 @@ function detectLang() {
   return "zh";
 }
 function defaultPrefs() {
-  return { soundVolume: 70, musicVolume: 55, animations: true, highlight: true, sortHand: "color", difficulty: "normal", opponents: 3, mode: "quick", hotseat: false, hotseatPlayers: 2, inputHints: "keyboard" };
+  return { soundVolume: 70, musicVolume: 55, animations: true, highlight: true, sortHand: "color", difficulty: "normal", opponents: 3, mode: "quick", hotseat: false, hotseatPlayers: 2, inputHints: "keyboard", features: defaultFeatures() };
 }
 function normalizeVolumeValue(raw) {
   const n = Number(raw);
@@ -4315,7 +4845,8 @@ function loadSettings() {
     mode: ["quick", "match"].indexOf(raw.mode) >= 0 ? raw.mode : def.mode,
     hotseat: typeof raw.hotseat === "boolean" ? raw.hotseat : def.hotseat,
     hotseatPlayers: [2, 3, 4].indexOf(raw.hotseatPlayers) >= 0 ? raw.hotseatPlayers : def.hotseatPlayers,
-    inputHints: ["keyboard", "gamepad"].indexOf(raw.inputHints) >= 0 ? raw.inputHints : def.inputHints
+    inputHints: ["keyboard", "gamepad"].indexOf(raw.inputHints) >= 0 ? raw.inputHints : def.inputHints,
+    features: normalizeFeatures(raw.features)
   };
 }
 function saveSettings() { writeStore(STORE_KEYS.settings, settings); }
@@ -4450,10 +4981,19 @@ function nextIndex(s, from, steps, dir) {
   const k = steps == null ? 1 : steps;
   return ((from + d * k) % n + n) % n;
 }
+function stackTopAllows(s, card) {
+  if (!s || !s.pendingDraw || !featureOn(s, "stack") || !card) return false;
+  const topType = s.pendingDraw.lastType;
+  if (card.type === "draw2") return topType === "draw2";
+  if (card.type === "wild4") return topType === "draw2" || topType === "wild4";
+  return false;
+}
 function isLegal(s, p, card) {
   if (!card) return false;
+  if (s.pendingDraw) return stackTopAllows(s, card);
   if (card.type === "wild") return true;
   if (card.type === "wild4") {
+    if (featureOn(s, "wild4Challenge")) return true;
     return !s.players[p].hand.some(function (c) { return c.color === s.currentColor; });
   }
   if (card.color === s.currentColor) return true;
@@ -4472,7 +5012,8 @@ function getPlayable(s, p) {
   return hand.filter(function (c) { return isLegal(s, p, c); });
 }
 function illegalReason(s, p, card) {
-  if (card && card.type === "wild4" && s.players[p].hand.some(function (c) { return c.color === s.currentColor; })) return "wild4";
+  if (s.pendingDraw) return "stack-only";
+  if (card && card.type === "wild4" && !featureOn(s, "wild4Challenge") && s.players[p].hand.some(function (c) { return c.color === s.currentColor; })) return "wild4";
   if (s.players[p].isHuman && s.phase === "drawnChoice" && card && card.id !== s.drawnCardId) return "drawn-only";
   return "match";
 }
@@ -4491,7 +5032,7 @@ function isValidSave(s) {
   if (!Array.isArray(s.scores) || s.scores.length !== s.players.length) return false;
   if (!s.scores.every(function (n) { return Number.isFinite(n) && n >= 0; })) return false;
   if (!Array.isArray(s.deck) || !Array.isArray(s.discard) || s.discard.length < 1) return false;
-  if (["playing", "drawnChoice", "colorChoice", "unoPending", "roundEnd", "matchEnd"].indexOf(s.phase) < 0) return false;
+  if (["playing", "drawnChoice", "colorChoice", "unoPending", "wild4Challenge", "swapChoice", "roundEnd", "matchEnd"].indexOf(s.phase) < 0) return false;
   if ([1, -1].indexOf(s.direction) < 0) return false;
   if (!Number.isInteger(s.currentPlayer) || s.currentPlayer < 0 || s.currentPlayer >= s.players.length) return false;
   if (!Number.isInteger(s.round) || s.round < 1) return false;
@@ -4504,6 +5045,19 @@ function isValidSave(s) {
   }
   if (!s.deck.every(isValidCard) || !s.discard.every(isValidCard)) return false;
   if (s.phase === "colorChoice" && (!s.pendingWild || s.pendingWild.player !== 0)) return false;
+  if (s.pendingDraw) {
+    const pd = s.pendingDraw;
+    if (typeof pd !== "object" || !Number.isInteger(pd.total) || pd.total < 2 || !Number.isInteger(pd.target) || pd.target < 0 || pd.target >= s.players.length) return false;
+    if (["draw2", "wild4"].indexOf(pd.lastType) < 0) return false;
+    if (s.phase === "wild4Challenge" && (!Number.isInteger(pd.attacker) || pd.attacker < 0 || pd.attacker >= s.players.length || pd.target !== s.currentPlayer)) return false;
+  }
+  if (s.phase === "wild4Challenge" && !s.pendingDraw) return false;
+  if (s.pendingSwap) {
+    const ps = s.pendingSwap;
+    if (typeof ps !== "object" || !Number.isInteger(ps.player) || ps.player < 0 || ps.player >= s.players.length || typeof ps.cardId !== "string") return false;
+    if (s.phase === "swapChoice" && ps.player !== s.currentPlayer) return false;
+  }
+  if (s.phase === "swapChoice" && !s.pendingSwap) return false;
   if (!Array.isArray(s.log)) return false;
   return true;
 }
@@ -4537,6 +5091,13 @@ function formatLog(s, ev) {
     case "reverse": return t("log.reverse", { dir: directionName(ev.dir) });
     case "reverseTwo": return t("log.reverseTwo", { name: name });
     case "drawPenalty": return t(ev.amount === 4 ? "log.drawPenalty4" : "log.drawPenalty2", { name: name });
+    case "stackAdd": return t("log.stackAdd", { name: name, card: cardLabel(ev.card), n: ev.n });
+    case "stackPenalty": return t("log.stackPenalty", { name: name, n: ev.n });
+    case "swap7": return t("log.swap7", { name: name, target: ev.target != null && s.players[ev.target] ? nameAt(s, ev.target) : "" });
+    case "swap0": return t("log.swap0", { name: name });
+    case "challengeSuccess": return t("log.challengeSuccess", { name: name, attacker: ev.attacker != null && s.players[ev.attacker] ? nameAt(s, ev.attacker) : "", n: ev.n });
+    case "challengeFail": return t("log.challengeFail", { name: name, attacker: ev.attacker != null && s.players[ev.attacker] ? nameAt(s, ev.attacker) : "", n: ev.n });
+    case "challengeAccepted": return t("log.challengeAccepted", { name: name, n: ev.n });
     case "drawOne": return t("log.drawOne", { name: name });
     case "drawMany": return t("log.drawMany", { name: name, n: ev.n });
     case "uno": return t("log.uno", { name: name });
@@ -4553,6 +5114,8 @@ function formatLog(s, ev) {
     case "turnTimeoutDraw": return t("log.turnTimeoutDraw", { name: name });
     case "turnTimeoutKeep": return t("log.turnTimeoutKeep", { name: name });
     case "turnTimeoutColor": return t("log.turnTimeoutColor", { name: name, color: colorName(ev.color) });
+    case "turnTimeoutChallenge": return t("log.turnTimeoutChallenge", { name: name });
+    case "turnTimeoutSwap": return t("log.turnTimeoutSwap", { name: name, target: ev.target != null && s.players[ev.target] ? nameAt(s, ev.target) : "" });
     default: return "";
   }
 }
@@ -4640,6 +5203,9 @@ function createGame(opts) {
     drawnCardId: null,
     pendingWild: null,
     pendingUno: null,
+    pendingDraw: null,
+    pendingSwap: null,
+    features: normalizeFeatures(opts.features),
     roundWinner: null,
     matchWinner: null,
     roundPoints: 0,
@@ -4665,6 +5231,8 @@ function setupRound(s, starter) {
   s.drawnCardId = null;
   s.pendingWild = null;
   s.pendingUno = null;
+  s.pendingDraw = null;
+  s.pendingSwap = null;
   s.pendingPlayAction = null;
   s.lastAction = null;
   s.log = [];
@@ -4758,27 +5326,116 @@ function beginAfterAction() {
   afterAction();
 }
 
+function queueUnoForCurrent(s) {
+  if (!s || s.phase !== "playing") return false;
+  const cur = s.players[s.currentPlayer];
+  if (!cur || cur.hand.length !== 1 || cur.saidUno) return false;
+  if (cur.isHuman) {
+    s.phase = "unoPending";
+    s.pendingUno = { player: s.currentPlayer, deadline: Date.now() + UNO_WINDOW_MS };
+    return true;
+  }
+  cur.saidUno = true;
+  addLog(s, "uno", { p: s.currentPlayer });
+  return false;
+}
+function settlePendingPenalty(s, p, variant) {
+  const pd = s && s.pendingDraw;
+  if (!pd) return { ok: false, reason: "no-pending-draw" };
+  const total = pd.total;
+  const drawn = drawCards(s, p, total);
+  s.pendingDraw = null;
+  s.phase = "playing";
+  s.drawnCardId = null;
+  s.currentPlayer = nextIndex(s, p, 1, s.direction);
+  if (variant === "challengeAccepted") addLog(s, "challengeAccepted", { p: p, n: drawn.length || total });
+  else addLog(s, "stackPenalty", { p: p, n: drawn.length || total, amount: total });
+  setLastAction(s, { kind: "draw", player: p, n: drawn.length || total, reason: variant || "stack", effect: { type: "stackPenalty", target: p, amount: drawn.length || total } });
+  queueUnoForCurrent(s);
+  return { ok: true, n: drawn.length || total, skipped: true };
+}
+function acceptPendingDraw(p) {
+  const s = state;
+  if (!s || !s.pendingDraw || s.currentPlayer !== p) return { ok: false, reason: "phase" };
+  if (s.phase !== "playing" && s.phase !== "wild4Challenge") return { ok: false, reason: "phase" };
+  const res = settlePendingPenalty(s, p, s.phase === "wild4Challenge" ? "challengeAccepted" : "stack");
+  if (res.ok) afterAction();
+  return res;
+}
+function challengePendingDraw(p) {
+  const s = state;
+  if (!s || s.phase !== "wild4Challenge" || !s.pendingDraw || s.currentPlayer !== p) return { ok: false, reason: "phase" };
+  const pd = s.pendingDraw;
+  const attacker = pd.attacker;
+  const success = pd.attackerHadMatch === true;
+  s.phase = "playing";
+  s.pendingDraw = null;
+  s.drawnCardId = null;
+  if (success) {
+    const drawn = drawCards(s, attacker, 4);
+    addLog(s, "challengeSuccess", { p: p, attacker: attacker, n: drawn.length || 4 });
+    setLastAction(s, { kind: "challenge", player: p, attacker: attacker, success: true, n: drawn.length || 4, effect: { type: "challenge", success: true, target: attacker, amount: drawn.length || 4 } });
+    if (s.players[attacker].hand.length > 1) s.players[attacker].saidUno = false;
+    queueUnoForCurrent(s);
+  } else {
+    const drawn = drawCards(s, p, 6);
+    addLog(s, "challengeFail", { p: p, attacker: attacker, n: drawn.length || 6 });
+    s.currentPlayer = nextIndex(s, p, 1, s.direction);
+    setLastAction(s, { kind: "challenge", player: p, attacker: attacker, success: false, n: drawn.length || 6, effect: { type: "challenge", success: false, target: p, amount: drawn.length || 6 } });
+    queueUnoForCurrent(s);
+  }
+  afterAction();
+  return { ok: true, success: success, n: success ? 4 : 6 };
+}
+function clearPendingSwap(s) { s.pendingSwap = null; s.pendingPlayAction = null; }
+function chooseSwapTarget(target, p) {
+  const s = state;
+  if (!s || s.phase !== "swapChoice" || !s.pendingSwap) return { ok: false, reason: "phase" };
+  const from = p == null ? s.pendingSwap.player : p;
+  if (s.pendingSwap.player !== from || s.currentPlayer !== from) return { ok: false, reason: "turn" };
+  if (!Number.isInteger(target) || target < 0 || target >= s.players.length || target === from) return { ok: false, reason: "bad-target" };
+  const ps = s.pendingSwap;
+  const action = s.pendingPlayAction || { kind: "play", player: from, card: publicCard(topCard(s)), color: topCard(s).color || null, effect: null };
+  const a = s.players[from], b = s.players[target];
+  const tmp = a.hand; a.hand = b.hand; b.hand = tmp;
+  s.players.forEach(function (pl) { pl.saidUno = false; if (pl.hand.length > 1) pl.saidUno = false; });
+  s.pendingSwap = null;
+  s.pendingPlayAction = null;
+  s.phase = "playing";
+  addLog(s, "swap7", { p: from, target: target });
+  action.effect = { type: "swap07", value: 7, player: from, target: target };
+  s.currentPlayer = nextIndex(s, from, 1, s.direction);
+  const card = topCard(s);
+  finishTurn(s, from, card, action);
+  setLastAction(s, action);
+  afterAction();
+  return { ok: true, target: target };
+}
 function playCard(p, cardId, opts) {
   opts = opts || {};
   const s = state;
   if (!s) return { ok: false, reason: "no-state" };
   const pl = s.players[p];
   if (!pl) return { ok: false, reason: "no-player" };
-  if (s.phase !== "playing" && !(s.phase === "drawnChoice" && pl.isHuman)) return { ok: false, reason: "phase" };
-  if (s.phase === "colorChoice" || s.phase === "unoPending") return { ok: false, reason: "phase" };
+  const challengeStack = s.phase === "wild4Challenge" && !!s.pendingDraw && featureOn(s, "stack") && s.currentPlayer === p;
+  if (s.phase !== "playing" && !(s.phase === "drawnChoice" && pl.isHuman) && !challengeStack) return { ok: false, reason: "phase" };
+  if (s.phase === "colorChoice" || s.phase === "unoPending" || s.phase === "swapChoice") return { ok: false, reason: "phase" };
   if (s.currentPlayer !== p) return { ok: false, reason: "turn" };
   const idx = pl.hand.findIndex(function (c) { return c.id === cardId; });
   if (idx < 0) return { ok: false, reason: "not-in-hand" };
   const card = pl.hand[idx];
+  if (challengeStack && card.type !== "wild4") return { ok: false, reason: "phase" };
   if (s.phase === "drawnChoice" && pl.isHuman && s.drawnCardId !== cardId) return { ok: false, reason: "drawn-only" };
   if (!isLegal(s, p, card)) return { ok: false, reason: illegalReason(s, p, card) };
+  const hadMatch = card.type === "wild4" ? pl.hand.some(function (c) { return c.id !== card.id && c.color === s.currentColor; }) : null;
 
   pl.hand.splice(idx, 1);
   s.discard.push(card);
   s.drawnCardId = null;
   s.turnCount += 1;
+  const colorBefore = s.currentColor;
   if (card.color) s.currentColor = card.color;
-  const action = { kind: "play", player: p, card: publicCard(card), color: card.color || null, effect: null };
+  const action = { kind: "play", player: p, card: publicCard(card), color: card.color || null, effect: null, hadMatch: hadMatch, colorBefore: colorBefore };
 
   if (isWild(card)) {
     if (pl.isHuman && !opts.ai) {
@@ -4831,9 +5488,76 @@ function chooseColor(color, p) {
   return { ok: true, initial: false };
 }
 
+function swapHands07(s, p, target) {
+  const tmp = s.players[p].hand;
+  s.players[p].hand = s.players[target].hand;
+  s.players[target].hand = tmp;
+  s.players.forEach(function (pl) { pl.saidUno = false; });
+  addLog(s, "swap7", { p: p, target: target });
+}
+function aiChooseSwapTarget(s, p) {
+  const candidates = [];
+  for (let i = 0; i < s.players.length; i++) if (i !== p) candidates.push(i);
+  if (!candidates.length) return p;
+  let best = candidates[0];
+  for (const i of candidates) {
+    if (s.players[i].hand.length < s.players[best].hand.length) best = i;
+  }
+  return best;
+}
+function beginDirectWild4Challenge(s, p, target, action) {
+  s.pendingDraw = { total: 4, lastType: "wild4", target: target, direct: true, attacker: p, attackerHadMatch: action.hadMatch === true, colorBefore: action.colorBefore || null };
+  s.currentPlayer = target;
+  action.effect = { type: "wild4", target: target, amount: 4, color: s.currentColor, challenge: true };
+  const pl = s.players[p];
+  if (pl.hand.length === 1 && !pl.saidUno) {
+    if (pl.isHuman) {
+      s.phase = "unoPending";
+      s.pendingUno = { player: p, deadline: Date.now() + UNO_WINDOW_MS };
+      action.unoPending = true;
+      return;
+    }
+    pl.saidUno = true;
+    addLog(s, "uno", { p: p });
+    action.unoCalled = p;
+  }
+  if (pl.hand.length > 1) pl.saidUno = false;
+  s.phase = "wild4Challenge";
+}
 function applyPostPlay(s, p, card, action) {
   const n = s.players.length;
   if (card.type === "number") {
+    if (isNumber07(card) && featureOn(s, "swap07") && s.players[p].hand.length > 0) {
+      if (card.value === 7) {
+        const candidates = [];
+        for (let i = 0; i < n; i++) if (i !== p) candidates.push(i);
+        if (!s.players[p].isHuman || action.ai || candidates.length === 1) {
+          const target = candidates.length === 1 ? candidates[0] : aiChooseSwapTarget(s, p);
+          swapHands07(s, p, target);
+          action.effect = { type: "swap07", value: 7, player: p, target: target };
+          s.currentPlayer = nextIndex(s, p, 1, s.direction);
+          finishTurn(s, p, card, action);
+          return;
+        }
+        s.phase = "swapChoice";
+        s.pendingSwap = { player: p, cardId: card.id };
+        s.pendingPlayAction = action;
+        s.currentPlayer = p;
+        action.effect = { type: "swap07", value: 7, awaitingChoice: true };
+        return;
+      }
+      const oldHands = s.players.map(function (pl) { return pl.hand; });
+      for (let i = 0; i < n; i++) {
+        const giver = nextIndex(s, i, -1, s.direction);
+        s.players[i].hand = oldHands[giver];
+        s.players[i].saidUno = false;
+      }
+      addLog(s, "swap0", { p: p });
+      action.effect = { type: "swap07", value: 0, player: p };
+      s.currentPlayer = nextIndex(s, p, 1, s.direction);
+      finishTurn(s, p, card, action);
+      return;
+    }
     s.currentPlayer = nextIndex(s, p, 1);
   } else if (card.type === "skip") {
     const skipped = nextIndex(s, p, 1);
@@ -4853,6 +5577,27 @@ function applyPostPlay(s, p, card, action) {
       s.currentPlayer = nextIndex(s, p, 1, s.direction);
     }
   } else if (card.type === "draw2") {
+    if (featureOn(s, "stack")) {
+      const target = nextIndex(s, p, 1);
+      if (s.pendingDraw) {
+        s.pendingDraw.total += 2;
+        s.pendingDraw.lastType = "draw2";
+        s.pendingDraw.target = target;
+        s.pendingDraw.direct = false;
+        s.pendingDraw.attacker = p;
+        s.pendingDraw.attackerHadMatch = null;
+        action.effect = { type: "stack", added: 2, total: s.pendingDraw.total, target: target, top: "draw2" };
+      } else {
+        s.pendingDraw = { total: 2, lastType: "draw2", target: target, direct: true, attacker: p, attackerHadMatch: null, colorBefore: null };
+        action.effect = { type: "stack", added: 2, total: 2, target: target, top: "draw2" };
+      }
+      addLog(s, "stackAdd", { p: p, card: publicCard(card), n: s.pendingDraw.total });
+      s.currentPlayer = target;
+      s.phase = "playing";
+      if (s.players[p].hand.length === 0) settlePendingPenalty(s, target, "stack");
+      finishTurn(s, p, card, action);
+      return;
+    }
     const target = nextIndex(s, p, 1);
     const drawn = drawCards(s, target, 2);
     addLog(s, "drawPenalty", { p: target, n: drawn.length || 2, amount: 2 });
@@ -4863,6 +5608,44 @@ function applyPostPlay(s, p, card, action) {
     s.currentPlayer = nextIndex(s, p, 1);
   } else if (card.type === "wild4") {
     const target = nextIndex(s, p, 1);
+    const stacking = featureOn(s, "stack");
+    const challengeOn = featureOn(s, "wild4Challenge");
+    if (stacking && s.pendingDraw) {
+      s.pendingDraw.total += 4;
+      s.pendingDraw.lastType = "wild4";
+      s.pendingDraw.target = target;
+      s.pendingDraw.direct = false;
+      s.pendingDraw.attacker = p;
+      s.pendingDraw.attackerHadMatch = action.hadMatch === true;
+      action.effect = { type: "stack", added: 4, total: s.pendingDraw.total, target: target, top: "wild4", color: s.currentColor };
+      addLog(s, "stackAdd", { p: p, card: publicCard(card), n: s.pendingDraw.total });
+      s.currentPlayer = target;
+      s.phase = "playing";
+      if (s.players[p].hand.length === 0) settlePendingPenalty(s, target, "stack");
+      finishTurn(s, p, card, action);
+      return;
+    }
+    if (stacking || challengeOn) {
+      if (s.players[p].hand.length === 0) {
+        const drawn = drawCards(s, target, 4);
+        addLog(s, "drawPenalty", { p: target, n: drawn.length || 4, amount: 4 });
+        action.effect = { type: "wild4", target: target, amount: 4, drawn: drawn.length, color: s.currentColor, lastCard: true };
+        s.currentPlayer = nextIndex(s, target, 1);
+        finishTurn(s, p, card, action);
+        return;
+      }
+      if (challengeOn) {
+        beginDirectWild4Challenge(s, p, target, action);
+        return;
+      }
+      s.pendingDraw = { total: 4, lastType: "wild4", target: target, direct: true, attacker: p, attackerHadMatch: action.hadMatch === true, colorBefore: action.colorBefore || null };
+      action.effect = { type: "wild4", target: target, amount: 4, color: s.currentColor, pendingStack: true };
+      s.currentPlayer = target;
+      s.phase = "playing";
+      if (s.players[p].hand.length > 1) s.players[p].saidUno = false;
+      finishTurn(s, p, card, action);
+      return;
+    }
     const drawn = drawCards(s, target, 4);
     addLog(s, "drawPenalty", { p: target, n: drawn.length || 4, amount: 4 });
     action.effect = { type: "wild4", target: target, amount: 4, drawn: drawn.length, color: s.currentColor };
@@ -4880,24 +5663,22 @@ function finishTurn(s, p, card, action) {
   if (pl.hand.length > 1) {
     pl.saidUno = false;
     s.phase = "playing";
+    queueUnoForCurrent(s);
     return;
   }
-  if (pl.isHuman) {
-    if (!pl.saidUno) {
+  if (!pl.saidUno) {
+    if (pl.isHuman) {
       s.phase = "unoPending";
       s.pendingUno = { player: p, deadline: Date.now() + UNO_WINDOW_MS };
       if (action) action.unoPending = true;
       return;
     }
-    s.phase = "playing";
-  } else {
-    if (!pl.saidUno) {
-      pl.saidUno = true;
-      addLog(s, "uno", { p: p });
-      if (action) action.unoCalled = p;
-    }
-    s.phase = "playing";
+    pl.saidUno = true;
+    addLog(s, "uno", { p: p });
+    if (action) action.unoCalled = p;
   }
+  s.phase = "playing";
+  queueUnoForCurrent(s);
 }
 
 function finalizeRound(winner) {
@@ -4909,6 +5690,9 @@ function finalizeRound(winner) {
   s.roundPoints = pts;
   s.pendingUno = null;
   s.pendingWild = null;
+  s.pendingDraw = null;
+  s.pendingSwap = null;
+  s.pendingPlayAction = null;
   s.drawnCardId = null;
   s.phase = "roundEnd";
   addLog(s, "roundWin", { p: winner, pts: pts });
@@ -4945,6 +5729,12 @@ function callUno(p) {
   s.phase = "playing";
   addLog(s, "uno", { p: p });
   setLastAction(s, { kind: "uno", player: p });
+  if (s.pendingDraw && s.pendingDraw.direct && featureOn(s, "wild4Challenge")) {
+    s.phase = "wild4Challenge";
+    s.currentPlayer = s.pendingDraw.target;
+  } else {
+    queueUnoForCurrent(s);
+  }
   if (!fastMode) playSfx("uno");
   afterAction();
   return { ok: true };
@@ -4959,6 +5749,12 @@ function unoTimeout() {
   const drawn = drawCards(s, p, 2);
   addLog(s, "unoMiss", { p: p });
   setLastAction(s, { kind: "draw", player: p, n: drawn.length, reason: "uno" });
+  if (s.pendingDraw && s.pendingDraw.direct && featureOn(s, "wild4Challenge")) {
+    s.phase = "wild4Challenge";
+    s.currentPlayer = s.pendingDraw.target;
+  } else {
+    queueUnoForCurrent(s);
+  }
   if (!fastMode) {
     playSfx("penalty");
     showToast("toast.unoMiss", {}, "warn", 2800);
@@ -4970,11 +5766,17 @@ function humanDraw(p) {
   p = p == null ? 0 : p;
   const s = state;
   if (!s || s.phase !== "playing" || s.currentPlayer !== p || !s.players[p].isHuman) return { ok: false, reason: "phase" };
+  if (s.pendingDraw) {
+    const settled = settlePendingPenalty(s, p, "stack");
+    afterAction();
+    return settled;
+  }
   const drawn = drawCards(s, p, 1);
   if (!drawn.length) {
     addLog(s, "deckEmpty", { p: p });
     s.currentPlayer = nextIndex(s, p, 1);
     setLastAction(s, { kind: "draw", player: p, n: 0, reason: "draw" });
+    queueUnoForCurrent(s);
     afterAction();
     return { ok: true, empty: true };
   }
@@ -4989,6 +5791,7 @@ function humanDraw(p) {
   }
   s.phase = "playing";
   s.currentPlayer = nextIndex(s, p, 1);
+  queueUnoForCurrent(s);
   afterAction();
   return { ok: true, playable: false, card: card };
 }
@@ -5002,6 +5805,7 @@ function keepDrawn(p) {
   s.currentPlayer = nextIndex(s, p, 1);
   addLog(s, "kept", { p: p });
   setLastAction(s, { kind: "keep", player: p });
+  queueUnoForCurrent(s);
   afterAction();
   return { ok: true };
 }
@@ -5113,8 +5917,22 @@ function aiChooseCard(s, p, legal) {
 }
 function aiTakeTurn() {
   const s = state;
-  if (!s || s.phase !== "playing" || s.players[s.currentPlayer].isHuman) return;
+  if (!s || s.players[s.currentPlayer].isHuman) return;
+  if (s.phase === "wild4Challenge" && s.pendingDraw) {
+    const p = s.currentPlayer;
+    const w4 = featureOn(s, "stack") ? s.players[p].hand.find(function (c) { return c.type === "wild4"; }) : null;
+    if (w4) { playCard(p, w4.id, { ai: true }); return; }
+    const willing = s.difficulty === "easy" ? 0.2 : s.difficulty === "sharp" ? 0.7 : 0.45;
+    if (randomFn() < willing) challengePendingDraw(p);
+    else acceptPendingDraw(p);
+    return;
+  }
+  if (s.phase !== "playing") return;
   const p = s.currentPlayer;
+  if (s.pendingDraw && !getPlayable(s, p).length) {
+    acceptPendingDraw(p);
+    return;
+  }
   const legal = getPlayable(s, p);
   if (legal.length) {
     const card = aiChooseCard(s, p, legal);
@@ -5126,6 +5944,7 @@ function aiTakeTurn() {
     addLog(s, "deckEmpty", { p: p });
     s.currentPlayer = nextIndex(s, p, 1);
     setLastAction(s, { kind: "draw", player: p, n: 0, reason: "noMatch" });
+    queueUnoForCurrent(s);
     afterAction();
     return;
   }
@@ -5137,6 +5956,7 @@ function aiTakeTurn() {
     afterAction();
   } else {
     s.currentPlayer = nextIndex(s, p, 1);
+    queueUnoForCurrent(s);
     afterAction();
   }
 }
@@ -5145,7 +5965,7 @@ function aiTakeTurn() {
    SOLSTICE UNO — interface, rendering, sound, modals, events & debug bridge
    ========================================================================== */
 const LANG_LABEL = { zh: "中", en: "EN", ja: "日" };
-const MODAL_IDS = ["modal-lan", "modal-settings", "modal-rules", "modal-menu", "modal-notes", "modal-news", "modal-chat", "modal-color", "modal-result"];
+const MODAL_IDS = ["modal-lan", "modal-settings", "modal-rules", "modal-menu", "modal-notes", "modal-news", "modal-chat", "modal-color", "modal-swap", "modal-challenge", "modal-result"];
 const SUIT_ICONS = { red: "suit-circle", yellow: "suit-triangle", green: "suit-square", blue: "suit-diamond" };
 const AVATAR_ART = {
   human: '<svg viewBox="0 0 48 48" aria-hidden="true" focusable="false"><circle cx="24" cy="17" r="7" fill="currentColor"/><path d="M10 42c.6-10.5 6.4-16.5 14-16.5S37.4 31.5 38 42z" fill="currentColor"/></svg>',
@@ -5279,7 +6099,7 @@ function renderControlHints() {
     lobbyHint.hidden = !show;
     if (show) {
       lobbyHint.innerHTML = isPad
-        ? hintBarHTML([[["D-Pad / L"], t("hint.move")], [["A"], t("hint.confirm")], [["B"], t("hint.back")], [["Start"], t("hint.menu")]])
+        ? hintBarHTML([[["D-Pad · L-Stick"], t("hint.move")], [["A"], t("hint.confirm")], [["B"], t("hint.back")], [["Start"], t("hint.menu")]])
         : hintBarHTML([[["Tab / ↑↓←→"], t("hint.move")], [["Enter"], t("hint.confirm")], [["Esc"], t("hint.back")]]);
     }
   }
@@ -5336,15 +6156,11 @@ function renderControlHints() {
   } else if (top.id === "modal-result") {
     items = isPad ? [[["D-Pad"], t("hint.move")], [["A"], t("hint.confirm")]] : [[["Tab"], t("hint.move")], [["Enter"], t("hint.confirm")]];
   } else {
-    items = isPad ? [[["D-Pad / L"], t("hint.move")], [["A"], t("hint.confirm")], [["B"], t("hint.back")]] : [[["Tab / ↑↓"], t("hint.move")], [["Enter"], t("hint.confirm")], [["Esc"], t("hint.back")]];
+    items = isPad ? [[["D-Pad · L-Stick"], t("hint.move")], [["A"], t("hint.confirm")], [["B"], t("hint.back")]] : [[["Tab / ↑↓"], t("hint.move")], [["Enter"], t("hint.confirm")], [["Esc"], t("hint.back")]];
   }
   mh.hidden = !items;
   mh.innerHTML = items ? hintBarHTML(items) : "";
-  if (top.id === "modal-color") {
-    const opts = Array.from(layer.querySelectorAll(".color-opt"));
-    const nums = ["1", "2", "3", "4", "5", "6"];
-    opts.forEach(function (btn, i) { setButtonKeycap(btn, isPad ? null : (nums[i] || null)); });
-  }
+  if (top.id === "modal-color" && isPad) mh.innerHTML = hintBarHTML([[["D-Pad", "L"], t("hint.move")], [["A"], t("hint.color")]]);
 }
 function isNetClient() {
   return !!(state && state.network && state.network.role === "client");
@@ -5683,7 +6499,7 @@ function scheduleAIIfNeeded(delay) {
   if (fastMode || ui.screen !== "game" || !state || !isAuthority()) return;
   if (lanGamePausedForReconnect()) return;
   if (ui.introActive) return;
-  if (state.phase !== "playing") return;
+  if (state.phase !== "playing" && state.phase !== "wild4Challenge") return;
   const current = state.players[state.currentPlayer];
   if (!current || current.isHuman) return;
   if (ui.modalStack.length > 0) return;
@@ -5693,7 +6509,7 @@ function scheduleAIIfNeeded(delay) {
     if (ui.screen !== "game" || !state || !isAuthority()) return;
     if (lanGamePausedForReconnect()) return;
     if (ui.modalStack.length > 0) return;
-    if (state.phase !== "playing") return;
+    if (state.phase !== "playing" && state.phase !== "wild4Challenge") return;
     const cur = state.players[state.currentPlayer];
     if (!cur || cur.isHuman) return;
     aiTakeTurn();
@@ -5746,7 +6562,8 @@ function clearAuthorityTurnClock() {
 }
 function timerSeconds(ms) { return Math.max(0, Math.ceil(ms / 1000)); }
 function turnClockText(clock, ms) {
-  return t(clock && clock.kind === "color" ? "timer.color" : "timer.label", { n: timerSeconds(ms) });
+  const k = clock && clock.kind;
+  return t(k === "color" ? "timer.color" : k === "challenge" ? "timer.challenge" : k === "swap" ? "timer.swap" : "timer.label", { n: timerSeconds(ms) });
 }
 function turnClockRemaining(clock) {
   const l = lanState();
@@ -5756,7 +6573,8 @@ function turnClockRemaining(clock) {
   return Math.max(0, clock.deadline - Date.now());
 }
 function turnClockAria(clock, ms) {
-  return t(clock && clock.kind === "color" ? "timer.colorAria" : "timer.aria", { n: timerSeconds(ms) });
+  const k = clock && clock.kind;
+  return t(k === "color" ? "timer.colorAria" : k === "challenge" ? "timer.challengeAria" : k === "swap" ? "timer.swapAria" : "timer.aria", { n: timerSeconds(ms) });
 }
 function turnTimerPillHTML() {
   if (!state || !state.turnClock) return "";
@@ -5796,6 +6614,8 @@ function syncTurnClockForAuthority() {
   let kind = "turn";
   if (s.network && !ui.introActive) {
     if (s.phase === "colorChoice" && s.pendingWild) { actor = s.pendingWild.player; kind = "color"; }
+    else if (s.phase === "wild4Challenge" && s.pendingDraw) { actor = s.currentPlayer; kind = "challenge"; }
+    else if (s.phase === "swapChoice" && s.pendingSwap) { actor = s.pendingSwap.player; kind = "swap"; }
     else if (s.phase === "playing" || s.phase === "drawnChoice") actor = s.currentPlayer;
     if (actor < 0 || !s.players[actor] || !s.players[actor].isHuman) actor = -1;
   }
@@ -5843,6 +6663,17 @@ function authorityTurnTimeout(token) {
     const color = aiChooseColor(s, actor, s.pendingWild.type);
     addLog(s, "turnTimeoutColor", { p: actor, color: color });
     chooseColor(color, actor);
+    return;
+  }
+  if (s.phase === "wild4Challenge" && s.pendingDraw && s.currentPlayer === actor) {
+    addLog(s, "turnTimeoutChallenge", { p: actor });
+    acceptPendingDraw(actor);
+    return;
+  }
+  if (s.phase === "swapChoice" && s.pendingSwap && s.pendingSwap.player === actor) {
+    const target = aiChooseSwapTarget(s, actor);
+    addLog(s, "turnTimeoutSwap", { p: actor, target: target });
+    chooseSwapTarget(target, actor);
     return;
   }
   if (s.phase === "playing" && s.currentPlayer === actor) {
@@ -6054,6 +6885,15 @@ function statusInfo() {
   }
   if (s.phase === "roundEnd") return { key: "status.roundEnd", text: t("status.roundEnd"), cls: "" };
   if (s.phase === "matchEnd") return { key: "status.matchEnd", text: t("status.matchEnd"), cls: "" };
+  if (s.phase === "wild4Challenge") {
+    if (s.currentPlayer === mySeat()) return { key: "status.challenge", text: t("status.challenge"), cls: "is-urgent" };
+    return { key: "status.aiTurn", text: t("status.aiTurn", { name: nameAt(s, s.currentPlayer) }), cls: "is-thinking" };
+  }
+  if (s.phase === "swapChoice") {
+    if (s.pendingSwap && s.pendingSwap.player === mySeat()) return { key: "status.swap", text: t("status.swap"), cls: "is-your-turn" };
+    return { key: "status.aiTurn", text: t("status.aiTurn", { name: nameAt(s, s.currentPlayer) }), cls: "is-thinking" };
+  }
+  if (s.pendingDraw && s.currentPlayer === mySeat()) return { key: "status.stack", text: t("status.stack"), cls: "is-urgent" };
   if (s.currentPlayer === mySeat()) return { key: "status.yourTurn", text: t("status.yourTurn"), cls: "is-your-turn" };
   return { key: "status.aiTurn", text: t("status.aiTurn", { name: nameAt(s, s.currentPlayer) }), cls: "is-thinking" };
 }
@@ -6181,6 +7021,7 @@ function renderPrefs() {
 function renderLobby() {
   renderStatsInto(els.lobbyStats, false);
   renderPrefs();
+  renderLobbyFeatures();
   renderHeroArt();
   const saved = readSavedState();
   if (saved) {
@@ -6210,8 +7051,16 @@ function promptInfo() {
   if (s.phase === "colorChoice") {
     const pw = s.pendingWild;
     if (pw && pw.player !== mySeat()) return { text: t("prompt.waitingColor", { name: nameAt(s, pw.player) }), cls: "" };
-    const key = pw && pw.initial ? "prompt.wildInitial" : pw && pw.type === "wild4" ? "prompt.wild4Played" : "prompt.wildPlayed";
+    const key = pw && pw.initial ? "prompt.wildInitial" : pw && pw.type === "wild4" ? (s.pendingDraw ? "prompt.wild4StackPlayed" : featureOn(s, "wild4Challenge") ? "prompt.wild4PlayedChallenge" : "prompt.wild4Played") : "prompt.wildPlayed";
     return { text: t(key), cls: "" };
+  }
+  if (s.phase === "wild4Challenge" && s.pendingDraw) {
+    if (s.currentPlayer === mySeat()) return { text: t("prompt.wild4ChallengeYou", { name: nameAt(s, s.pendingDraw.attacker) }), cls: "is-urgent" };
+    return { text: t("prompt.waitingChallenge", { name: nameAt(s, s.currentPlayer) }), cls: "" };
+  }
+  if (s.phase === "swapChoice" && s.pendingSwap) {
+    if (s.pendingSwap.player === mySeat()) return { text: t("prompt.swapChoiceYou"), cls: "is-your-turn" };
+    return { text: t("prompt.waitingSwap", { name: nameAt(s, s.pendingSwap.player) }), cls: "" };
   }
   if (s.phase === "unoPending") {
     if (s.pendingUno && s.pendingUno.player === mySeat()) return { text: t("prompt.unoPending"), cls: "is-urgent" };
@@ -6224,11 +7073,13 @@ function promptInfo() {
   if (s.phase === "roundEnd") return { text: t("prompt.roundEnd"), cls: "" };
   if (s.phase === "matchEnd") return { text: t("prompt.matchEnd"), cls: "" };
   if (s.currentPlayer === mySeat()) {
+    if (s.pendingDraw) return { text: t("prompt.stackResponse", { n: s.pendingDraw.total }), cls: "is-your-turn" };
     const top = topCard(s);
     const vars = { color: colorName(s.currentColor) };
     const text = isWild(top) ? t("prompt.yourTurnWildTop", vars) : t("prompt.yourTurnWith", Object.assign(vars, { target: targetLabel(top) }));
     return { text: text, cls: "is-your-turn" };
   }
+  if (s.pendingDraw) return { text: t("prompt.waitingStack", { name: nameAt(s, s.currentPlayer), n: s.pendingDraw.total }), cls: "" };
   return { text: t(s.hotseat ? "hotseat.turnOf" : "prompt.aiThinking", { name: nameAt(s, s.currentPlayer) }), cls: "" };
 }
 function renderSeat(p) {
@@ -6236,7 +7087,7 @@ function renderSeat(p) {
   const pl = s.players[p];
   const live = s.phase !== "roundEnd" && s.phase !== "matchEnd";
   const active = activePlayerForUI() === p && (live || s.phase === "roundEnd" || s.phase === "matchEnd");
-  const thinking = active && live && !pl.isHuman && s.phase === "playing";
+  const thinking = active && live && !pl.isHuman && (s.phase === "playing" || s.phase === "wild4Challenge");
   const isUno = live && pl.hand.length === 1 && pl.saidUno;
   const shown = Math.min(pl.hand.length, 7);
   let mini = "";
@@ -6961,6 +7812,7 @@ function focusModal(layer, selector) {
   if (!target) target = layer.querySelector(".modal-card");
   if (target && typeof target.focus === "function") {
     try { target.focus({ preventScroll: true }); } catch (err) { try { target.focus(); } catch (err2) { /* ignore */ } }
+    if (typeof Gamepad !== "undefined" && Gamepad.markFocus && settings && settings.inputHints === "gamepad") Gamepad.markFocus(target);
     if (target.closest && target.closest(".rule-panel")) {
       try { target.scrollIntoView({ block: "nearest" }); } catch (err3) { /* ignore */ }
     }
@@ -7031,12 +7883,12 @@ function refreshTopModal(selector) {
 }
 function syncModalsWithState() {
   if (!state) {
-    ["modal-color", "modal-result"].forEach(function (id) { closeModalById(id, { force: true, restore: false, schedule: false }); });
+    ["modal-color", "modal-swap", "modal-challenge", "modal-result"].forEach(function (id) { closeModalById(id, { force: true, restore: false, schedule: false }); });
     return;
   }
   if (ui.introActive) return;
   if (typeof hotseatLocked === "function" && hotseatLocked()) {
-    ["modal-color", "modal-result"].forEach(function (id) { closeModalById(id, { force: true, restore: false, schedule: false }); });
+    ["modal-color", "modal-swap", "modal-challenge", "modal-result"].forEach(function (id) { closeModalById(id, { force: true, restore: false, schedule: false }); });
     return;
   }
   const wantColor = state.phase === "colorChoice" && state.pendingWild && state.pendingWild.player === mySeat();
@@ -7044,6 +7896,18 @@ function syncModalsWithState() {
     if (!hasModal("modal-color")) openModal("modal-color", { dismissible: false, silent: true });
   } else if (hasModal("modal-color")) {
     closeModalById("modal-color", { force: true, restore: false, schedule: false });
+  }
+  const wantSwap = state.phase === "swapChoice" && state.pendingSwap && state.pendingSwap.player === mySeat();
+  if (wantSwap) {
+    if (!hasModal("modal-swap")) openModal("modal-swap", { dismissible: false, silent: true });
+  } else if (hasModal("modal-swap")) {
+    closeModalById("modal-swap", { force: true, restore: false, schedule: false });
+  }
+  const wantChallenge = state.phase === "wild4Challenge" && state.pendingDraw && state.currentPlayer === mySeat();
+  if (wantChallenge) {
+    if (!hasModal("modal-challenge")) openModal("modal-challenge", { dismissible: false, silent: true });
+  } else if (hasModal("modal-challenge")) {
+    closeModalById("modal-challenge", { force: true, restore: false, schedule: false });
   }
   const wantResult = state.phase === "roundEnd" || state.phase === "matchEnd";
   if (wantResult) {
@@ -7087,6 +7951,8 @@ function renderModalContents() {
       case "modal-news": renderNewsCard(); break;
       case "modal-chat": renderChatCard(); break;
       case "modal-color": renderColorCard(); break;
+      case "modal-swap": renderSwapCard(); break;
+      case "modal-challenge": renderChallengeCard(); break;
       case "modal-result": renderResultCard(); break;
       default: break;
     }
@@ -7139,6 +8005,14 @@ function rulesFigureMarkup(i, pack) {
       '</div><div class="fig-target">' + icon("trophy") + "<div><small>" + escHTML(f.scoreTarget) + "</small><strong>500</strong></div></div>" +
       '<p class="fig-caption">' + escHTML(f.scoreCaption) + "</p>";
   }
+  if (i === 7) {
+    return '<div class="fig-special">' +
+      '<div class="fig-special-item"><span class="fig-special-glyph">+2<span>+</span>+4</span><strong>' + escHTML(t("features.stack")) + "</strong></div>" +
+      '<div class="fig-special-item"><span class="fig-special-glyph">7<span>⇄</span>0</span><strong>' + escHTML(t("features.swap07")) + "</strong></div>" +
+      '<div class="fig-special-item"><span class="fig-special-glyph">+4<span>?</span></span><strong>' + escHTML(t("features.wild4Challenge")) + "</strong></div>" +
+      '<p class="fig-caption">' + escHTML(f.specialCaption || "") + "</p>" +
+      '<div class="fig-special-risk"><span class="fig-special-risk-mark" aria-hidden="true">!</span><p>' + escHTML(t("features.risk")) + "</p></div></div>";
+  }
   return '<div class="fig-tips-card"><div class="fig-tips-icon">' + icon("bulb") + "</div><strong>" + escHTML(f.tipsTitle) + "</strong><ul>" +
     f.tips.map(function (tip) { return "<li>" + escHTML(tip) + "</li>"; }).join("") + "</ul></div>";
 }
@@ -7146,9 +8020,15 @@ function rulesPageMarkup(i, page, pack) {
   const total = pack.rules.pages.length;
   let extra = "";
   if (page.shortcuts) {
-    extra = '<div class="shortcuts">' + page.shortcuts.map(function (sc) {
-      return '<div class="shortcut-row"><span class="shortcut-keys">' + sc.keys.map(function (k) { return "<kbd>" + escHTML(k) + "</kbd>"; }).join("") + "</span><span>" + escHTML(sc.desc) + "</span></div>";
-    }).join("") + "</div>";
+    const shortcutRows = function (list, pad) {
+      return '<div class="shortcuts' + (pad ? " shortcuts--pad" : "") + '">' + list.map(function (sc) {
+        return '<div class="shortcut-row' + (pad ? " shortcut-row--pad" : "") + '"><span class="shortcut-keys">' + sc.keys.map(function (k) { return "<kbd>" + escHTML(k) + "</kbd>"; }).join("") + "</span><span>" + escHTML(sc.desc) + "</span></div>";
+      }).join("") + "</div>";
+    };
+    extra = '<div class="shortcuts-block"><div class="shortcuts-title">' + escHTML(t("rules.keyboardTitle")) + "</div>" + shortcutRows(page.shortcuts, false) + "</div>";
+    if (page.gamepadShortcuts) {
+      extra += '<div class="shortcuts-block shortcuts-block--pad"><div class="shortcuts-title">' + escHTML(t("rules.gamepadTitle")) + "</div>" + shortcutRows(page.gamepadShortcuts, true) + (page.gamepadNote ? '<p class="shortcuts-pad-note">' + escHTML(page.gamepadNote) + "</p>" : "") + "</div>";
+    }
   }
   const points = page.points && page.points.length
     ? '<ul class="rule-points">' + page.points.map(function (p) { return '<li><span class="rule-bullet" aria-hidden="true"></span><span>' + p + "</span></li>"; }).join("") + "</ul>"
@@ -7285,6 +8165,33 @@ const UPDATE_RELEASES_URL = "https://github.com/Okbackv/Solstice-UNO/releases/la
 const UPDATE_TIMEOUT_MS = 12000;
 let newsUpdateState = { status: "idle", latest: "", url: "" };
 const NEWS_ITEMS = [
+  {
+    version: "1.11.0", date: "2026-12-20",
+    title: { zh: "特色功能登场 · 方向键与手柄说明补齐", en: "Special features arrive · Arrow keys and gamepad guide completed", ja: "特殊ルール登場・矢印キーとゲームパッドの説明を補完" },
+    items: {
+      zh: [
+        "新增大厅 / 设置 / 联机等待房间的「特色功能」：+2 / +4 叠加、0-7 换牌、+4 质疑。默认全部关闭，每项独立开关，可同时开启多个；界面与规则书均提示：特色功能可能破坏游戏体验与平衡。单人 / 热座在大厅或设置中调整；联机时只有房主能在等待房间修改，并实时同步给所有客人。",
+        "三项规则按线上 UNO 的常见玩法实现：+2 可叠 +2；+4 可叠 +2 或 +4；+2 不能叠 +4。打出 7 可与自选的另一名玩家交换整手牌；0 让所有人按当前出牌方向把牌交给下家；以 0 或 7 作为最后一张牌立即获胜、不换牌；因换牌只剩 1 张牌也要喊 UNO。+4 质疑成功时出 +4 者摸 4 张、质疑方正常出牌；失败时质疑方摸 6 张并被跳过；不质疑则摸 4 张并被跳过；叠加中的 +4 不可质疑。完整边界以规则书第 08 页为准。",
+        "规则书第 07 页「快捷键与牌桌诀窍」补全手柄示例：方向键 / 左摇杆、A / B / X / Y、LB / RB、LT / RT、View / Start，并补上键盘 K 保留、Tab 切换焦点；新增第 08 页三语特色功能规则与风险说明，基础规则页也标明哪些限制只在默认关闭时适用。",
+        "修复大厅主界面方向键不生效：键盘 ↑↓←→ 现在与手柄共用空间焦点导航，在大厅、菜单和弹窗中都能移动焦点；牌桌上的 ←/→ 仍用于切换手牌。联机中新增 +4 质疑、7 换牌选择 30 秒限时，超时分别按不质疑、自动选择处理；网络同步不会提前泄露 +4 出牌者是否持有同色牌。同时修复手柄选择变色界面仍显示键盘 1–4 的问题：手柄模式下改为方向键 / 左摇杆选择颜色、A 确认、LB / RB 切换，并为手柄焦点加上清楚的可见高亮。",
+        "版本升至 v1.11.0；房主程序仍为 v1.6.1，无需更新即可使用。对局中修改的特色功能将在下一局生效；所有新内容提供简体中文、English、日本語。"
+      ],
+      en: [
+        "New Special features in the lobby, Settings and the online waiting room: +2 / +4 stacking, 0-7 hand swap and +4 challenge. All are off by default; each has its own switch and several can be on together. The UI and rulebook warn that special features may disrupt the game experience and balance. Solo and hotseat players change them in the lobby or Settings; online, only the host can edit them in the waiting room and changes sync live to every guest.",
+        "The three variants follow common online UNO rules: +2 stacks on +2; +4 stacks on +2 or +4; +2 cannot stack on +4. A 7 swaps hands with another player of your choice; a 0 passes every hand to the next player in the current direction; a final 0 or 7 wins immediately with no swap; a one-card hand received by swapping must still call UNO. A successful +4 challenge makes the +4 player draw 4 and lets the challenger play normally; failure draws 6 and skips the challenger; declining draws 4 and skips. A stacked +4 cannot be challenged. Page 08 of the rulebook gives the full boundaries.",
+        "Rulebook page 07, Shortcuts and table craft, now includes the complete gamepad guide: D-pad / left stick, A / B / X / Y, LB / RB, LT / RT and View / Start, plus keyboard K to keep and Tab to move focus. A new trilingual page 08 covers every special feature and its risk warning; the basic rule pages now mark which restrictions apply only with features off.",
+        "Fixed arrow keys not moving focus on the lobby: keyboard arrows now share the gamepad's spatial focus navigation across the lobby, menus and dialogs; ←/→ still cycles hand cards at the table. Online +4 challenges and 7-swap choices have a 30-second limit, timing out to decline or auto-select. Network views never reveal in advance whether the +4 player held the previous color. Also fixed the color chooser still showing keyboard 1–4 hints under gamepad mode: choose with the D-pad / left stick, confirm with A, cycle with LB / RB, and a clear visible focus ring now follows gamepad navigation.",
+        "Version 1.11.0; Solstice LAN Host stays at 1.6.1 and needs no update. Feature changes made during a game apply to the next game. Everything new is available in Simplified Chinese, English and Japanese."
+      ],
+      ja: [
+        "ロビー・設定・オンラインの待機ルームに「特殊ルール」を追加しました：+2 / +4 の積み重ね、0-7 手札交換、+4 チャレンジ。既定はすべてオフで、項目ごとに個別のスイッチがあり、複数を同時にオンにできます。ゲーム体験やバランスを崩す可能性があることを UI とルールブックで注意しています。ソロ / ホットシートはロビーまたは設定で変更でき、オンラインではホストだけが待機ルームで変更し、ゲスト全員へリアルタイムに同期されます。",
+        "3 つのルールはオンライン UNO で一般的な遊び方に合わせています：+2 は +2 に、+4 は +2 または +4 に重ねられ、+2 を +4 に重ねることはできません。7 は選んだ相手と手札全体を交換、0 は全員が現在の順方向に従って次の人へ手札を渡します。最後の 1 枚が 0 / 7 なら即座に勝利し交換なし。交換で 1 枚になった人も UNO を宣言します。+4 チャレンジ成功時は +4 側が 4 枚引き、チャレンジャーは通常プレイ。失敗時はチャレンジャーが 6 枚引いて飛ばされ、不チャレンジは 4 枚引いて飛ばされます。重ねた +4 はチャレンジできません。詳細はルールブック 08 ページをご覧ください。",
+        "ルールブック 07 ページ「ショートカットと小さな心得」にゲームパッドの例を追加しました：十字キー / 左スティック、A / B / X / Y、LB / RB、LT / RT、View / Start。キーボードの K（引いた札を保持）と Tab（フォーカス移動）も追加。8 ページに 3 言語の特殊ルールと注意書きを新設し、基本ルールのページでは既定のオフ時だけ適用される制限を明記しました。",
+        "ロビーで矢印キーによるフォーカス移動が効かない問題を修正しました。キーボードの ↑↓←→ はゲームパッドと同じ空間フォーカス移動を使い、ロビー・メニュー・ダイアログで動作します。牌卓の ←/→ は従来どおり手札の切り替えです。オンラインの +4 チャレンジと 7 の交換相手選択には 30 秒の制限を設け、時間切れは不チャレンジ / 自動選択になります。+4 を出した人が前の色を持っていたかどうかは、判断前にネットワーク経由で漏れません。また、ゲームパッド使用時に色選択画面がキーボードの 1–4 表示のままになる問題を修正しました。方向キー / 左スティックで選択、A で決定、LB / RB でも切り替えでき、ゲームパッドのフォーカスには分かりやすいハイライトが表示されます。",
+        "バージョンは v1.11.0 です。Solstice LAN Host は v1.6.1 のままで更新不要です。プレイ中に変更した特殊ルールは次の対局から適用されます。新要素は簡体字中国語・English・日本語に対応しています。"
+      ]
+    }
+  },
   {
     version: "1.10.1", date: "2026-12-20",
     title: { zh: "更新检查更稳了", en: "More reliable update checks", ja: "アップデート確認を改善" },
@@ -7609,10 +8516,11 @@ function renderColorCard() {
   const initial = !!pw.initial;
   const card = topCard(s);
   const title = t(initial ? "colorModal.titleInitial" : "colorModal.title");
-  const descKey = initial ? "colorModal.descInitial" : pw.type === "wild4" ? "colorModal.descWild4" : "colorModal.descWild";
+  const descKey = initial ? "colorModal.descInitial" : pw.type === "wild4" ? (s.pendingDraw ? "colorModal.descWild4Stack" : featureOn(s, "wild4Challenge") ? "colorModal.descWild4Challenge" : "colorModal.descWild4") : "colorModal.descWild";
+  const padHints = settings.inputHints === "gamepad";
   const opts = COLORS.map(function (c, i) {
     return '<button type="button" class="color-opt" data-action="pick-color" data-color="' + c + '" aria-label="' + escHTML(t("colorModal.pick", { color: colorName(c) })) + '"' + (i === 0 ? " data-autofocus" : "") + ">" +
-      '<span class="color-suit">' + icon(SUIT_ICONS[c]) + '</span><span class="color-name">' + escHTML(colorName(c)) + '</span><span class="key-hint" aria-hidden="true">' + (i + 1) + "</span></button>";
+      '<span class="color-suit">' + icon(SUIT_ICONS[c]) + '</span><span class="color-name">' + escHTML(colorName(c)) + "</span>" + (padHints ? "" : '<span class="key-hint" aria-hidden="true">' + (i + 1) + "</span>") + "</button>";
   }).join("");
   layer.querySelector(".modal-card").innerHTML =
     '<div class="color-top"><span class="color-eyebrow">' + escHTML(t("colorModal.eyebrow")) + "</span></div>" +
@@ -7620,7 +8528,56 @@ function renderColorCard() {
     '<h2 id="colorTitle">' + escHTML(title) + "</h2>" +
     '<p class="color-desc">' + escHTML(t(descKey)) + "</p>" +
     '<div class="color-options">' + opts + "</div>" +
-    '<p class="color-hint">' + escHTML(t("colorModal.hint")) + "</p>";
+    '<p class="color-hint">' + escHTML(t(padHints ? "colorModal.hintGamepad" : "colorModal.hint")) + "</p>";
+}
+function renderChallengeCard() {
+  if (!hasModal("modal-challenge")) return;
+  const layer = layerFor("modal-challenge");
+  if (!layer) return;
+  const s = state;
+  if (!s || !s.pendingDraw || s.phase !== "wild4Challenge") return;
+  const pd = s.pendingDraw;
+  const attacker = pd.attacker;
+  const me = mySeat();
+  const stackable = featureOn(s, "stack") && s.players[me] ? s.players[me].hand.find(function (c) { return c.type === "wild4"; }) : null;
+  const oldColor = pd.colorBefore ? colorName(pd.colorBefore) : "—";
+  const card = layer.querySelector(".modal-card");
+  card.innerHTML =
+    '<div class="color-top"><span class="color-eyebrow">' + escHTML(t("challenge.eyebrow")) + "</span></div>" +
+    '<div class="color-preview">' + staticCardHTML(exampleCard(null, "wild4", null)) + "</div>" +
+    '<h2 id="challengeTitle">' + escHTML(t("challenge.title", { name: nameAt(s, attacker) })) + "</h2>" +
+    '<p class="color-desc">' + escHTML(t("challenge.desc", { name: nameAt(s, attacker), color: oldColor })) + "</p>" +
+    '<div class="challenge-actions">' +
+      (stackable ? '<button type="button" class="btn btn-soft btn-lg challenge-btn" data-action="challenge-stack" data-card-id="' + escHTML(stackable.id) + '"><span>' + escHTML(t("challenge.stack", { n: pd.total + 4 })) + "</span></button>" : "") +
+      '<button type="button" class="btn btn-primary btn-lg challenge-btn" data-action="challenge-wild4"><span>' + escHTML(t("challenge.question")) + "</span></button>" +
+      '<button type="button" class="btn btn-ghost btn-lg challenge-btn" data-action="accept-wild4" data-autofocus><span>' + escHTML(t("challenge.accept", { n: pd.total })) + "</span></button>" +
+    "</div>" +
+    '<p class="color-hint">' + escHTML(t("challenge.hint", { attacker: nameAt(s, attacker) })) + "</p>" +
+    (stackable ? '<p class="color-hint">' + escHTML(t("challenge.stackHint")) + "</p>" : "") +
+    (s.network ? '<p class="color-hint">' + escHTML(t("challenge.timeout")) + "</p>" : "");
+}
+function renderSwapCard() {
+  if (!hasModal("modal-swap")) return;
+  const layer = layerFor("modal-swap");
+  if (!layer) return;
+  const s = state;
+  if (!s || s.phase !== "swapChoice" || !s.pendingSwap) return;
+  const me = s.pendingSwap.player;
+  let first = true;
+  const buttons = s.players.map(function (pl, i) {
+    if (i === me) return "";
+    const focus = first ? " data-autofocus" : "";
+    first = false;
+    return '<button type="button" class="btn btn-soft btn-lg challenge-btn" data-action="swap-target" data-target="' + i + '"' + focus + ">" +
+      '<span class="swap-name">' + avatarHTML(playerAvatar(pl)) + "<span>" + escHTML(playerName(pl)) + '</span></span><small class="swap-count">' + escHTML(t("hand.count", { n: pl.hand.length })) + "</small></button>";
+  }).join("");
+  layer.querySelector(".modal-card").innerHTML =
+    '<div class="color-top"><span class="color-eyebrow">' + escHTML(t("swap.eyebrow")) + "</span></div>" +
+    '<div class="color-preview">' + staticCardHTML(exampleCard("red", "number", 7)) + "</div>" +
+    '<h2 id="swapTitle">' + escHTML(t("swap.title")) + "</h2>" +
+    '<p class="color-desc">' + escHTML(t("swap.desc")) + "</p>" +
+    '<div class="challenge-actions swap-actions">' + buttons + "</div>" +
+    '<p class="color-hint">' + escHTML(t("swap.hint")) + "</p>";
 }
 function renderResultCard() {
   if (!hasModal("modal-result")) return;
@@ -7721,6 +8678,54 @@ function settingsSwitchHTML(key, labelKey) {
   const on = !!settings[key];
   return '<button type="button" class="settings-switch' + (on ? " is-on" : "") + '" role="switch" aria-checked="' + (on ? "true" : "false") + '" aria-label="' + escHTML(t(labelKey)) + '" data-action="settings-toggle" data-setting="' + key + '"><span class="switch-thumb"></span></button>';
 }
+function featureSwitchHTML(feature, disabled) {
+  const on = !!normalizeFeatures(settings.features)[feature];
+  return '<button type="button" class="settings-switch' + (on ? " is-on" : "") + '" role="switch" aria-checked="' + (on ? "true" : "false") + '" aria-label="' + escHTML(t("features." + feature)) + '" data-action="toggle-feature" data-feature="' + feature + '"' + (disabled ? " disabled" : "") + '><span class="switch-thumb"></span></button>';
+}
+function featureChipHTML(feature, on, editable, context) {
+  const action = context === "lan" ? "lan-feature" : "toggle-feature";
+  const attrs = (editable ? ' data-action="' + action + '"' : " disabled aria-disabled=\"true\"") + ' data-feature="' + feature + '"';
+  return '<button type="button" class="feature-chip' + (on ? " is-on" : "") + '" role="switch" aria-checked="' + (on ? "true" : "false") + '" aria-label="' + escHTML(t("features." + feature) + " · " + t(on ? "features.on" : "features.off")) + '" title="' + escHTML(t("features." + feature + "Desc")) + '"' + attrs + '>' +
+    '<span class="feature-chip-dot" aria-hidden="true"></span><span class="feature-chip-name">' + escHTML(t("features." + feature)) + '</span><span class="feature-chip-state">' + escHTML(t(on ? "features.on" : "features.off")) + "</span></button>";
+}
+function featureChipsHTML(features, editable, context) {
+  const f = normalizeFeatures(features);
+  return FEATURE_KEYS.map(function (k) { return featureChipHTML(k, f[k], editable, context); }).join("");
+}
+function lanFeaturesHTML(l, editable) {
+  const f = normalizeFeatures(l.features);
+  const count = FEATURE_KEYS.filter(function (k) { return f[k]; }).length;
+  return '<div class="lan-features-head"><span class="lan-features-title">' + icon("spark") + "<span>" + escHTML(t("features.title")) + '</span></span><span class="features-count">' + escHTML(t("features.enabledCount", { n: count })) + "</span></div>" +
+    '<div class="feature-chips">' + featureChipsHTML(f, editable, "lan") + "</div>" +
+    '<p class="feature-risk"><span class="risk-mark" aria-hidden="true">!</span><span>' + escHTML(t("features.risk")) + "</span></p>" +
+    (editable ? "" : '<p class="feature-host-note">' + escHTML(t("lan.featuresGuest")) + "</p>");
+}
+function renderLobbyFeatures() {
+  const host = typeof document !== "undefined" ? document.getElementById("lobbyFeatures") : null;
+  if (!host) return;
+  const f = normalizeFeatures(settings.features);
+  const count = FEATURE_KEYS.filter(function (k) { return f[k]; }).length;
+  host.innerHTML = '<div class="lobby-features-head"><span class="lobby-features-title">' + icon("spark") + "<span>" + escHTML(t("features.title")) + '</span></span><span class="lobby-features-count">' + escHTML(t("features.enabledCount", { n: count })) + "</span></div>" +
+    '<div class="feature-chips">' + featureChipsHTML(f, true, "settings") + "</div>" +
+    '<p class="feature-risk"><span class="risk-mark" aria-hidden="true">!</span><span>' + escHTML(t("features.risk")) + "</span></p>";
+}
+function updateFeature(feature, enabled, focusSelector) {
+  if (FEATURE_KEYS.indexOf(feature) < 0) return;
+  if (hasModal("modal-settings") && settingsTableLocked()) return;
+  const f = normalizeFeatures(settings.features);
+  const next = typeof enabled === "boolean" ? enabled : !f[feature];
+  if (f[feature] === next) return;
+  f[feature] = next;
+  settings.features = f;
+  saveSettings();
+  if (ui.screen === "lobby" && !state) renderLobby();
+  if (hasModal("modal-settings")) refreshTopModal(focusSelector || ('[data-action="toggle-feature"][data-feature="' + feature + '"]'));
+  else if (ui.screen === "lobby") requestAnimationFrame(function () {
+    const btn = document.querySelector('#lobbyFeatures [data-feature="' + feature + '"]');
+    if (btn) { try { btn.focus({ preventScroll: true }); } catch (err) { /* ignore */ } }
+  });
+  playSfx("click");
+}
 function settingsLangSwitchHTML() {
   const buttons = LANGS.map(function (code) {
     const active = settings.lang === code;
@@ -7785,6 +8790,9 @@ function renderSettingsCard() {
         row("settings.sortHand", "settings.sortHandDesc", settingsChoiceHTML("sortHand", "settings.sortHand", [{ value: "color", labelKey: "settings.sortColor" }, { value: "value", labelKey: "settings.sortValue" }, { value: "off", labelKey: "settings.sortOff" }], false)) +
         row("settings.inputHints", "settings.inputHintsDesc", settingsChoiceHTML("inputHints", "settings.inputHints", [{ value: "keyboard", labelKey: "settings.inputHintsKeyboard" }, { value: "gamepad", labelKey: "settings.inputHintsGamepad" }], false)) +
       "</div></section>" +
+    '<section class="settings-section" aria-labelledby="settingsFeatures"><h3 class="settings-section-title" id="settingsFeatures">' + escHTML(t("features.title")) + "</h3>" +
+      '<div class="settings-list">' + FEATURE_KEYS.map(function (f) { return row("features." + f, "features." + f + "Desc", featureSwitchHTML(f, locked), locked ? tableCls : ""); }).join("") + "</div>" +
+      '<div class="settings-note is-warn">' + icon("bulb") + "<span>" + escHTML(t(locked ? "settings.featuresLocked" : state ? "features.nextGame" : "features.risk")) + "</span></div></section>" +
     '<section class="settings-section" aria-labelledby="settingsTable"><h3 class="settings-section-title" id="settingsTable">' + escHTML(t("settings.table")) + "</h3>" +
       '<div class="settings-list">' +
         row("settings.hotseat", "settings.hotseatDesc", settingsChoiceHTML("hotseat", "settings.hotseat", [{ value: false, labelKey: "lobby.tableSolo" }, { value: true, labelKey: "lobby.tableHotseat" }], locked), locked ? tableCls : "") +
@@ -7869,13 +8877,15 @@ function beginNewGame(opts) {
     opponents: [1, 2, 3].indexOf(opts.opponents) >= 0 ? opts.opponents : settings.opponents,
     mode: ["quick", "match"].indexOf(opts.mode) >= 0 ? opts.mode : settings.mode,
     hotseat: typeof opts.hotseat === "boolean" ? opts.hotseat : settings.hotseat,
-    hotseatPlayers: [2, 3, 4].indexOf(Number(opts.hotseatPlayers)) >= 0 ? Number(opts.hotseatPlayers) : settings.hotseatPlayers
+    hotseatPlayers: [2, 3, 4].indexOf(Number(opts.hotseatPlayers)) >= 0 ? Number(opts.hotseatPlayers) : settings.hotseatPlayers,
+    features: normalizeFeatures(opts.features !== undefined ? opts.features : settings.features)
   };
   settings.difficulty = chosen.difficulty;
   settings.opponents = chosen.opponents;
   settings.mode = chosen.mode;
   settings.hotseat = chosen.hotseat;
   settings.hotseatPlayers = chosen.hotseatPlayers;
+  settings.features = chosen.features;
   saveSettings();
   Chat.reset();
   clearGameTimers();
@@ -7905,7 +8915,7 @@ function beginNewGame(opts) {
     const playersConfig = names.map(function (nm, i) {
       return { key: "hotseat" + (i + 1), isHuman: true, name: nm, avatar: "human" };
     });
-    state = createGame({ playersConfig: playersConfig, difficulty: chosen.difficulty, mode: chosen.mode });
+    state = createGame({ playersConfig: playersConfig, difficulty: chosen.difficulty, mode: chosen.mode, features: chosen.features });
     state.hotseat = true;
     state.localSeat = 0;
   } else {
@@ -7940,6 +8950,9 @@ function resumeSavedGame() {
   ui.skipFxOnce = true;
   ui.liveText = "";
   state = saved;
+  state.features = normalizeFeatures(state.features);
+  state.pendingDraw = state.pendingDraw || null;
+  state.pendingSwap = state.pendingSwap || null;
   if (!Number.isInteger(state.starter)) state.starter = 0;
   if (state.phase === "unoPending") {
     state.phase = "playing";
@@ -7947,6 +8960,10 @@ function resumeSavedGame() {
     state.players[mySeat()].saidUno = true;
     state.lastAction = null;
     addLog(state, "uno", { p: mySeat() });
+    if (state.pendingDraw && state.pendingDraw.direct && featureOn(state, "wild4Challenge")) {
+      state.phase = "wild4Challenge";
+      state.currentPlayer = state.pendingDraw.target;
+    }
   }
   if (state.phase === "colorChoice" && (!state.pendingWild || state.pendingWild.player !== mySeat())) {
     state.phase = "playing";
@@ -8050,6 +9067,43 @@ function chooseColorByUser(color) {
     showToast("toast.colorChosen", { color: colorName(color) }, "good", 1600);
   }
 }
+function challengeWild4ByUser() {
+  const me = mySeat();
+  if (ui.introActive || hotseatLocked() || lanReconnectBlocked()) return;
+  const s = state;
+  if (!s || s.phase !== "wild4Challenge" || !s.pendingDraw || s.currentPlayer !== me) return;
+  if (isNetClient()) { Lan.sendAction("challengeWild4", {}); return; }
+  challengePendingDraw(me);
+}
+function acceptWild4ByUser() {
+  const me = mySeat();
+  if (ui.introActive || hotseatLocked() || lanReconnectBlocked()) return;
+  const s = state;
+  if (!s || s.phase !== "wild4Challenge" || !s.pendingDraw || s.currentPlayer !== me) return;
+  if (isNetClient()) { Lan.sendAction("acceptWild4", {}); return; }
+  acceptPendingDraw(me);
+}
+function challengeStackByUser(cardId) {
+  const me = mySeat();
+  if (ui.introActive || hotseatLocked() || lanReconnectBlocked()) return;
+  const s = state;
+  if (!s || s.phase !== "wild4Challenge" || !s.pendingDraw || s.currentPlayer !== me || !featureOn(s, "stack")) return;
+  const pl = s.players[me];
+  const card = pl && pl.hand.find(function (c) { return c.id === cardId && c.type === "wild4"; });
+  if (!card) return;
+  if (isNetClient()) { Lan.sendAction("play", { cardId: cardId }); return; }
+  playCard(me, cardId);
+}
+function chooseSwapTargetByUser(target) {
+  const me = mySeat();
+  if (ui.introActive || hotseatLocked() || lanReconnectBlocked()) return;
+  const s = state;
+  if (!s || s.phase !== "swapChoice" || !s.pendingSwap || s.pendingSwap.player !== me) return;
+  target = Number(target);
+  if (!Number.isInteger(target) || target === me || !s.players[target]) return;
+  if (isNetClient()) { Lan.sendAction("swapTarget", { target: target }); return; }
+  chooseSwapTarget(target, me);
+}
 /* --------------------------------------------------------------------------
    Hand interaction: click selects (lifts) a card; only an upward drag plays it.
    -------------------------------------------------------------------------- */
@@ -8126,6 +9180,7 @@ function tryPlayHandCard(btn, id) {
     playSfx("error");
     const reason = illegalReason(s, me, card);
     if (reason === "wild4") showToast("toast.illegalWild4", {}, "warn", 3400);
+    else if (reason === "stack-only") showToast("toast.stackOnly", {}, "warn", 3000);
     else if (reason === "drawn-only") showToast("toast.drawnOnly", {}, "warn", 2800);
     else showToast("toast.illegalMatch", {}, "warn");
     return;
@@ -8144,6 +9199,7 @@ function tryPlayHandCard(btn, id) {
     if (btn) shakeCard(btn);
     playSfx("error");
     if (res.reason === "wild4") showToast("toast.illegalWild4", {}, "warn", 3400);
+    else if (res.reason === "stack-only") showToast("toast.stackOnly", {}, "warn", 3000);
     else if (res.reason === "drawn-only") showToast("toast.drawnOnly", {}, "warn", 2800);
     else showToast("toast.illegalMatch", {}, "warn");
   }
@@ -8237,6 +9293,12 @@ function handleAction(action, el) {
       break;
     case "settings-choice":
       if (el) updateSetting(el.dataset.setting, el.dataset.value, '[data-setting="' + el.dataset.setting + '"][data-value="' + el.dataset.value + '"]');
+      break;
+    case "toggle-feature":
+      if (el) updateFeature(el.dataset.feature, undefined, '[data-action="toggle-feature"][data-feature="' + el.dataset.feature + '"]');
+      break;
+    case "lan-feature":
+      if (el) Lan.setFeature(el.dataset.feature);
       break;
     case "settings-reset":
       resetSettings();
@@ -8348,6 +9410,18 @@ function handleAction(action, el) {
     case "pick-color":
       if (el) chooseColorByUser(el.dataset.color);
       break;
+    case "challenge-wild4":
+      challengeWild4ByUser();
+      break;
+    case "accept-wild4":
+      acceptWild4ByUser();
+      break;
+    case "challenge-stack":
+      if (el) challengeStackByUser(el.dataset.cardId);
+      break;
+    case "swap-target":
+      if (el) chooseSwapTargetByUser(el.dataset.target);
+      break;
     case "result-next":
       if (state && state.phase === "roundEnd" && !isNetClient()) {
         playSfx("click");
@@ -8458,6 +9532,20 @@ function onDocumentInput(e) {
     }
   }
 }
+function keyboardArrowMove(e, scope) {
+  const key = e.key;
+  if (["ArrowLeft", "ArrowRight", "ArrowUp", "ArrowDown"].indexOf(key) < 0) return false;
+  if (e.altKey || e.ctrlKey || e.metaKey || e.shiftKey) return false;
+  const active = document.activeElement;
+  if (active && active.matches) {
+    if (active.matches('input[type="range"]') && (key === "ArrowLeft" || key === "ArrowRight")) return false;
+    if (active.matches("input, textarea, select")) return false;
+  }
+  if (typeof Gamepad === "undefined" || !Gamepad.navigate) return false;
+  const dir = key.slice(5).toLowerCase();
+  if (Gamepad.navigate(dir, scope)) { e.preventDefault(); return true; }
+  return false;
+}
 function onDocumentKeydown(e) {
   if (lanReconnectBlocked()) { e.preventDefault(); return; }
   if (e.key === "Enter" && !e.shiftKey && e.target instanceof Element && e.target.matches && e.target.matches("input[data-chat-input]")) {
@@ -8481,12 +9569,13 @@ function onDocumentKeydown(e) {
       const map = { "1": "red", "2": "yellow", "3": "green", "4": "blue" };
       if (map[e.key]) { e.preventDefault(); chooseColorByUser(map[e.key]); return; }
     }
+    if (layer && keyboardArrowMove(e, layer)) return;
     if (e.key === "Tab" && layer) { trapFocus(e, layer); return; }
     return;
   }
-  if (ui.screen !== "game" || !state) return;
+  if (ui.screen !== "game" || !state) { keyboardArrowMove(e, document.getElementById("app")); return; }
   if (ui.introActive) return;
-  if (hotseatLocked()) return;
+  if (hotseatLocked()) { keyboardArrowMove(e, document.getElementById("hotseatOverlay")); return; }
   if (e.ctrlKey || e.metaKey || e.altKey) return;
   const key = e.key;
   if ((key === "u" || key === "U") && state.phase === "unoPending") { e.preventDefault(); callUnoByUser(); return; }
@@ -8495,15 +9584,16 @@ function onDocumentKeydown(e) {
   if (key === "?") { e.preventDefault(); openRules(); return; }
   if ((state.phase === "playing" || state.phase === "drawnChoice") && state.currentPlayer === mySeat() && state.players[mySeat()].isHuman) {
     const cards = Array.from(els.hand.querySelectorAll(".card"));
-    if (!cards.length) return;
-    if (key === "ArrowRight" || key === "ArrowLeft") {
+    if (cards.length && (key === "ArrowRight" || key === "ArrowLeft")) {
       e.preventDefault();
       let idx = cards.indexOf(document.activeElement);
       if (idx < 0) idx = key === "ArrowRight" ? 0 : cards.length - 1;
       else idx = (idx + (key === "ArrowRight" ? 1 : -1) + cards.length) % cards.length;
       try { cards[idx].focus({ preventScroll: false }); } catch (err) { cards[idx].focus(); }
+      return;
     }
   }
+  keyboardArrowMove(e, document.getElementById("app"));
 }
 function bindEvents() {
   document.addEventListener("click", onDocumentClick);
@@ -8538,6 +9628,18 @@ function debugStep() {
   }
   if (s.phase === "unoPending") {
     callUno();
+    return true;
+  }
+  if (s.phase === "wild4Challenge" && s.pendingDraw) {
+    const p = s.currentPlayer;
+    const w4 = featureOn(s, "stack") ? s.players[p].hand.find(function (c) { return c.type === "wild4"; }) : null;
+    if (w4) playCard(p, w4.id, { ai: true });
+    else challengePendingDraw(p);
+    return true;
+  }
+  if (s.phase === "swapChoice" && s.pendingSwap) {
+    const p = s.pendingSwap.player;
+    chooseSwapTarget(aiChooseSwapTarget(s, p), p);
     return true;
   }
   if (s.phase === "drawnChoice" && s.currentPlayer === 0) {
@@ -8616,6 +9718,14 @@ function setupDebug() {
     aiTakeTurn: aiTakeTurn,
     playCard: playCard,
     chooseColor: chooseColor,
+    challengePendingDraw: challengePendingDraw,
+    acceptPendingDraw: acceptPendingDraw,
+    chooseSwapTarget: chooseSwapTarget,
+    aiChooseSwapTarget: aiChooseSwapTarget,
+    normalizeFeatures: normalizeFeatures,
+    topModal: topModal,
+    renderControlHints: renderControlHints,
+    setFeature: updateFeature,
     callUno: callUno,
     unoTimeout: unoTimeout,
     humanDraw: humanDraw,
@@ -8813,7 +9923,7 @@ function lanState() {
       nickname: "", manualServer: "", roomDraft: "", room: "", hostName: "",
       myPeerId: null, hostPeerId: null, mySeat: null, guests: [], totalSeats: 4,
       error: "", inviteUrl: "", latencies: {}, selfLatency: 0, pingTimer: null, pingSentAt: null,
-      graceSeconds: 5, wsUrl: "", resumeToken: "", reconnecting: null, pause: null, remoteWaiting: []
+      graceSeconds: 5, features: defaultFeatures(), wsUrl: "", resumeToken: "", reconnecting: null, pause: null, remoteWaiting: []
     };
   }
   return ui.lan;
@@ -8971,6 +10081,7 @@ function lanResetSession(l) {
   l.wsUrl = "";
   l.resumeToken = "";
   l.graceSeconds = 5;
+  l.features = defaultFeatures();
   l.role = null;
   l.sessionActive = false;
   l.inGame = false;
@@ -9060,6 +10171,11 @@ function buildClientView(full, seat) {
   view.localSeat = seat;
   view.network = Object.assign({}, full.network, { role: "client" });
   view.inGame = undefined;
+  view.features = normalizeFeatures(full.features);
+  if (view.pendingDraw) {
+    delete view.pendingDraw.attackerHadMatch;
+  }
+  if (view.lastAction) delete view.lastAction.hadMatch;
   const reveal = full.phase === "roundEnd" || full.phase === "matchEnd";
   view.players = full.players.map(function (pl, i) {
     const copy = JSON.parse(JSON.stringify(pl));
@@ -9168,6 +10284,7 @@ function lanHostLobbyHTML(l) {
     '<div class="lan-seat-head"><span>' + escHTML(t("lan.seats")) + '</span><div class="lan-seat-picker" role="group" aria-label="' + escHTML(t("lan.seats")) + '">' + seatBtns + "</div></div>" +
     '<div class="lan-roster" aria-label="' + escHTML(t("lan.guestsTitle")) + '">' + lanRosterRowsHTML(l, null) + "</div>" +
     lanGraceRowHTML(l) +
+    '<div class="lan-features">' + lanFeaturesHTML(l, true) + "</div>" +
     '<p class="lan-reconnect-note" data-lan-reconnect-note hidden></p>' +
     '<p class="lan-hint-line">' + escHTML(t("lan.startHint")) + "</p>" +
     '<p class="lan-hint-line">' + escHTML(t("lan.timerHint")) + "</p>" +
@@ -9186,6 +10303,7 @@ function lanGuestLobbyHTML(l) {
     '<div class="lan-status-row">' + lanProtocolHTML() + "</div>" +
     '<div class="lan-roster">' + (l.hostName || l.guests.length ? lanRosterRowsHTML(l, selfSeat) : '<p class="lan-waiting"><span class="think-dots" aria-hidden="true"><i></i><i></i><i></i></span>' + escHTML(t("lan.waitingHost")) + "</p>") + "</div>" +
     '<p class="lan-hint-line">' + escHTML(t("lan.graceGuest", { n: ([5, 10, 15, 20].indexOf(Number(l.graceSeconds)) >= 0 ? Number(l.graceSeconds) : 5) })) + "</p>" +
+    '<div class="lan-features">' + lanFeaturesHTML(l, false) + "</div>" +
     '<p class="lan-hint-line">' + escHTML(t("lan.timerHint")) + "</p>" +
     (l.error ? '<p class="lan-error" role="alert">' + escHTML(lanErrorText(l.error)) + "</p>" : "") +
     '<div class="lan-actions is-center"><span class="lan-waiting"><span class="think-dots" aria-hidden="true"><i></i><i></i><i></i></span>' + escHTML(t("lan.waitingHost")) + '</span><button type="button" class="btn btn-ghost btn-lg" data-action="lan-leave" data-autofocus><span>' + escHTML(t("lan.leave")) + "</span></button></div>" +
@@ -9599,7 +10717,7 @@ const Lan = {
     const roster = (l.guests || []).map(function (g) { return { peerId: g.peerId, name: g.name, seat: g.seat, avatar: g.avatar, disconnected: !!g.disconnected }; });
     (l.guests || []).forEach(function (g) {
       if (g.disconnected) return;
-      Lan.sendRelay(g.peerId, { type: "lan-lobby", room: l.room, hostName: l.hostName, totalSeats: l.totalSeats, guests: roster, graceSeconds: l.graceSeconds || 5, inGame: !!l.inGame });
+      Lan.sendRelay(g.peerId, { type: "lan-lobby", room: l.room, hostName: l.hostName, totalSeats: l.totalSeats, guests: roster, graceSeconds: l.graceSeconds || 5, features: normalizeFeatures(l.features), inGame: !!l.inGame });
     });
   },
   broadcastState: function () {
@@ -9766,6 +10884,18 @@ const Lan = {
     renderLanCard();
     return true;
   },
+  setFeature: function (key, enabled) {
+    const l = lanState();
+    if (l.role !== "host" || !l.sessionActive || l.inGame || (state && state.network)) return false;
+    if (FEATURE_KEYS.indexOf(key) < 0) return false;
+    l.features = normalizeFeatures(l.features);
+    l.features[key] = typeof enabled === "boolean" ? enabled : !l.features[key];
+    this.sendLobby();
+    this.broadcastPresence();
+    playSfx("click");
+    renderLanCard();
+    return true;
+  },
   finalizeDisconnectedGuest: function (seat, token) {
     const l = lanState();
     const g = (l.guests || []).find(function (x) { return x.seat === seat && x.token === token && x.disconnected; });
@@ -9853,6 +10983,9 @@ const Lan = {
     else if (msg.action === "keepDrawn") res = keepDrawn(seat);
     else if (msg.action === "callUno") res = callUno(seat);
     else if (msg.action === "chooseColor") res = chooseColor(msg.color, seat);
+    else if (msg.action === "challengeWild4") res = challengePendingDraw(seat);
+    else if (msg.action === "acceptWild4") res = acceptPendingDraw(seat);
+    else if (msg.action === "swapTarget") res = chooseSwapTarget(Number(msg.target), seat);
     if ((!res || !res.ok) && state) this.sendRelay(fromPeer, { type: "lan-state", state: buildClientView(state, seat) });
   },
   handleRoomClosed: function () {
@@ -9881,6 +11014,7 @@ const Lan = {
         l.role = "host";
         l.sessionActive = true;
         l.inGame = false;
+        l.features = defaultFeatures();
         l.room = String(msg.room || (l.config && l.config.room) || "");
         l.hostName = lanCleanName(l.nickname, t("lan.hostRole"));
         l.totalSeats = 4;
@@ -10000,6 +11134,7 @@ const Lan = {
             }).sort(function (a, b) { return a.seat - b.seat; }) : [];
             const gs = Number(inner.graceSeconds);
             if ([5, 10, 15, 20].indexOf(gs) >= 0) l.graceSeconds = gs;
+            l.features = normalizeFeatures(inner.features);
             const mine = l.guests.find(function (g) { return g.peerId === l.myPeerId; });
             l.mySeat = mine ? mine.seat : null;
             if (l.reconnecting && l.reconnecting.active) {
@@ -10262,11 +11397,13 @@ const Lan = {
     l.remoteWaiting = [];
     const prev = state;
     if (!l.guests || !l.guests.length) {
+      const roomFeatures = normalizeFeatures(l.features);
       this.closeLocal();
       beginNewGame({
         difficulty: prev ? prev.difficulty : settings.difficulty,
         opponents: Math.max(1, prev ? prev.opponents : settings.opponents),
-        mode: prev ? prev.mode : settings.mode
+        mode: prev ? prev.mode : settings.mode,
+        features: roomFeatures
       });
       return;
     }
@@ -10309,7 +11446,7 @@ const Lan = {
     l.totalSeats = total;
     state = createGame({
       difficulty: difficulty, mode: mode, opponents: total - 1, playersConfig: cfg,
-      network: { role: "host", room: l.room }
+      network: { role: "host", room: l.room }, features: normalizeFeatures(l.features)
     });
     Sound.init();
     afterAction();
@@ -10324,6 +11461,7 @@ const Lan = {
    -------------------------------------------------------------------------- */
 const Gamepad = (function () {
   const S = { started: false, connected: false, id: "", index: null, prevButtons: {}, dir: "", nextRepeat: 0, lastPad: null };
+  let padFocusEl = null;
   const DEADZONE = 0.55;
   function now() { return (typeof performance !== "undefined" && performance.now) ? performance.now() : Date.now(); }
   function isDown(pad, i) {
@@ -10389,6 +11527,9 @@ const Gamepad = (function () {
   }
   function focusCandidate(el) {
     if (!el) return;
+    if (padFocusEl && padFocusEl !== el) padFocusEl.classList.remove("pad-focus");
+    padFocusEl = el;
+    if (el.classList) el.classList.add("pad-focus");
     try { el.focus({ preventScroll: true }); } catch (err) { try { el.focus(); } catch (err2) { /* ignore */ } }
     try { el.scrollIntoView({ block: "nearest", inline: "nearest" }); } catch (err3) { /* ignore */ }
   }
@@ -10412,7 +11553,8 @@ const Gamepad = (function () {
     }
     if (active && (active.tagName === "INPUT" || active.tagName === "TEXTAREA") && active.type !== "range" && (dir === "left" || dir === "right")) return false;
     if (!active || items.indexOf(active) < 0) {
-      focusCandidate(dir === "left" || dir === "up" ? items[items.length - 1] : items[0]);
+      const preferred = items.find(function (el) { return el.hasAttribute("data-autofocus"); }) || items.find(function (el) { return el.classList.contains("btn-primary"); });
+      focusCandidate(preferred || (dir === "left" || dir === "up" ? items[items.length - 1] : items[0]));
       return true;
     }
     const cr = active.getBoundingClientRect();
@@ -10439,6 +11581,20 @@ const Gamepad = (function () {
     focusCandidate(best);
     return true;
   }
+  function cycleColorFocus(dir) {
+    const top = typeof topModal === "function" ? topModal() : null;
+    if (!top || top.id !== "modal-color") return false;
+    const opts = Array.from(layerFor(top.id).querySelectorAll(".color-opt"));
+    if (!opts.length) return false;
+    let idx = opts.indexOf(document.activeElement);
+    if (idx < 0) idx = dir === "left" || dir === "up" ? opts.length - 1 : 0;
+    else {
+      const step = dir === "right" ? 1 : dir === "left" ? -1 : 2;
+      idx = (idx + step + opts.length) % opts.length;
+    }
+    focusCandidate(opts[idx]);
+    return true;
+  }
   function scrollModal(dir) {
     const top = typeof topModal === "function" ? topModal() : null;
     if (!top) return false;
@@ -10456,7 +11612,11 @@ const Gamepad = (function () {
     const items = candidateList(scope);
     if (!items.length) return;
     let el = document.activeElement;
-    if (!el || items.indexOf(el) < 0) { focusCandidate(items[0]); return; }
+    if (!el || items.indexOf(el) < 0) {
+      const preferred = items.find(function (x) { return x.hasAttribute("data-autofocus"); }) || items.find(function (x) { return x.classList.contains("btn-primary"); });
+      focusCandidate(preferred || items[0]);
+      return;
+    }
     if (el.tagName === "INPUT" || el.tagName === "TEXTAREA" || el.tagName === "SELECT") {
       if (el.type === "range") return;
       try { el.focus(); } catch (err) { /* ignore */ }
@@ -10512,7 +11672,11 @@ const Gamepad = (function () {
     if (typeof lanReconnectBlocked === "function" && lanReconnectBlocked()) return;
     if (hotseatLocked()) { focusCandidate(document.getElementById("btnHotseatReveal")); return; }
     const top = typeof topModal === "function" ? topModal() : null;
-    if (top) { moveFocus(dir, layerFor(top.id)); return; }
+    if (top) {
+      if (top.id === "modal-color") cycleColorFocus(dir);
+      else moveFocus(dir, layerFor(top.id));
+      return;
+    }
     if (ui.screen === "game" && state) {
       if (dir === "left" || dir === "up") cycleHand(-1); else cycleHand(1);
       return;
@@ -10528,6 +11692,7 @@ const Gamepad = (function () {
     const top = typeof topModal === "function" ? topModal() : null;
     if (top) {
       if (i === 1 || i === 8 || (i === 9 && top.dismissible)) { if (top.dismissible) closeTopModal(); return; }
+      if (top.id === "modal-color" && (i === 4 || i === 5)) { cycleColorFocus(i === 4 ? "left" : "right"); return; }
       if (top.id === "modal-rules" && i === 4) { ruleGo(-1); return; }
       if (top.id === "modal-rules" && i === 5) { ruleGo(1); return; }
       if (i === 6) { scrollModal(-1); return; }
@@ -10565,6 +11730,7 @@ const Gamepad = (function () {
     }
     if (S.connected) {
       S.connected = false; S.index = null; S.id = ""; S.prevButtons = {}; S.dir = ""; S.nextRepeat = 0;
+      if (padFocusEl) { padFocusEl.classList.remove("pad-focus"); padFocusEl = null; }
       syncBadge();
       if (!fastMode) showToast("gamepad.disconnected", {}, "warn", 2200);
     }
@@ -10599,6 +11765,8 @@ const Gamepad = (function () {
     if (typeof window !== "undefined") {
       window.addEventListener("gamepadconnected", function () { setTimeout(poll, 0); });
       window.addEventListener("gamepaddisconnected", function () { setTimeout(poll, 0); });
+      window.addEventListener("pointerdown", function () { if (padFocusEl) { padFocusEl.classList.remove("pad-focus"); padFocusEl = null; } }, true);
+      window.addEventListener("keydown", function () { if (padFocusEl) { padFocusEl.classList.remove("pad-focus"); padFocusEl = null; } }, true);
     }
     poll();
     function frame() {
@@ -10608,7 +11776,7 @@ const Gamepad = (function () {
     if (typeof window !== "undefined" && typeof window.requestAnimationFrame === "function") window.requestAnimationFrame(frame);
     else if (typeof setInterval === "function") setInterval(function () { try { poll(); } catch (err) { /* ignore */ } }, 16);
   }
-  return { init: start, poll: poll, syncBadge: syncBadge, isConnected: function () { return S.connected; }, getState: function () { return { connected: S.connected, id: S.id, index: S.index, dir: S.dir }; }, debugButton: handleButton, debugDir: handleDir };
+  return { init: start, poll: poll, syncBadge: syncBadge, isConnected: function () { return S.connected; }, getState: function () { return { connected: S.connected, id: S.id, index: S.index, dir: S.dir }; }, debugButton: handleButton, debugDir: handleDir, markFocus: function (el) { if (!el) return; if (padFocusEl && padFocusEl !== el) padFocusEl.classList.remove("pad-focus"); padFocusEl = el; if (el.classList) el.classList.add("pad-focus"); }, navigate: function (dir, scope) { const top = typeof topModal === "function" ? topModal() : null; if (top && top.id === "modal-color") return cycleColorFocus(dir); return moveFocus(dir, scope || document.getElementById("app")); } };
 })();
 
 function init() {

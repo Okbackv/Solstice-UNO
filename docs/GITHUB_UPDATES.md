@@ -9,7 +9,7 @@
 | 仓库 | `Okbackv/Solstice-UNO`（公开） |
 | 地址 | https://github.com/Okbackv/Solstice-UNO |
 | 默认分支 | `main` |
-| 游戏版本 | `1.10.1`（`APP_VERSION`） |
+| 游戏版本 | `1.11.0`（`APP_VERSION`；房主仍为 `1.6.1`） |
 | 房主程序版本 | `1.6.1`（exe 版本；界面支持中文 / EN / 日本語） |
 | 许可证 | MIT，覆盖仓库全部内容（含 `BGM/` 源 MP3 与 `previews/` 截图） |
 | 常驻问卷 | https://v.wjx.cn/vm/YYHQQ9v.aspx |
@@ -66,6 +66,7 @@
 
 ## 4. 开发验证记录
 
+- **v1.11.0**：游戏新增三项特色功能、8 页三语规则书、方向键焦点与手柄选色修复；房主 v1.6.1 未改。引擎断言 27 / 27、UI / DOM 断言 9 / 9（jsdom + 模拟布局）、模糊测试 720 局、真实 v1.6.1 headless 中继双客户端验证（开关同步、客人只读、质疑 / 不质疑、7 换牌目标与视图脱敏）均通过。最终 HTML 7,061,156 字节，SHA-256 `89cf8dad3d10b4b33ee3e1d385dcf424f835ccc8cb18b03f7fdcc411a42b33c3`；未做实机手柄 / 真实浏览器渲染截图。检查更新逻辑沿用 v1.10.1 / v1.6.1 的回退方案。
 - 游戏（Edge，预览副本）：真实请求 `api.github.com` 的 Releases latest 返回 `v1.9.0`；测试副本 `APP_VERSION=1.8.0` 显示「发现新版本 v1.9.0」与「前往下载」；当前版 `1.9.1` 显示「已是最新版本（v1.9.0）」；用拒绝的 `fetch` 模拟离线，显示「暂时无法检查更新，请稍后再试。」且公告正常可见。
 - 房主程序 v1.5.1：通过本地 HTTP 清单（`SOLSTICE_UPDATE_MANIFEST_URL`）验证 `host.version=1.5.1` → 「当前已是最新版本（Solstice LAN Host v1.5.1）。」；`host.version=1.5.2` / `releaseTag=v1.9.2` → 「发现新版本 Solstice LAN Host v1.5.2！」询问打开 Releases；本机默认 HTTPS 受 OS TLS 限制时的失败处理路径亦经实际点击验证。界面截图见 [`previews/lan-host-news.png`](../previews/lan-host-news.png)。
 - v1.10.0 游戏（历史）：在 Edge 中重新验证热座流程（16 / 16）、标准映射虚拟手柄（20 / 20）与键盘 / 手柄按键提示切换（12 / 12）；三语 i18n 各 464 键；`node --check` 通过。当时 HTML 6,974,879 字节、SHA-256 `ddb70948…f7f7ab6`。

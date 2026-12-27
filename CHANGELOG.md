@@ -2,6 +2,23 @@
 
 本项目采用「文件名带版本号」的发布方式：游戏 `Solstice UNO v<版本>.html`，房主程序 `SolsticeLanHost v<版本>.exe`。
 
+## v1.12.1 · 2026-12-27（联机接入与更新下载）
+
+### 重制联机接入（直连与转发地址自适应）
+- **房主程序 v1.6.2**：`/api/config` 现在根据请求的 `Host` / `X-Forwarded-Host`、`X-Forwarded-Proto` 与 `Forwarded` 推导外部入口，自动识别公网域名、http/https 与端口；新增 `publicUrl`、`requestUrl`、`wsUrl`，`lanUrl` 与分享地址改为当前最佳入口（已知公网地址优先，否则局域网）。私网 / 回环 / .local 主机不会被误当成公网地址。每次识别到新的转发地址会写入运行日志，窗口中的主地址、WS 参考地址与下方可复制清单自动刷新（800ms 轮询检测；`Open host page` 在已有公开地址时直接打开公开地址）。
+- 房主程序新增 `--public-url http(s)://host[:port]/` 与 `SOLSTICE_PUBLIC_URL` 环境变量，可提前指定对外转发地址（只接受无路径、无查询、无片段的根地址）。未指定时零配置：从任何经由隧道 / 反向代理到达的 HTTP 或 WebSocket 请求中自动学习。
+- **游戏 v1.12.1**：邀请链接优先使用 `config.publicUrl`，否则非回环页面使用当前页面 origin，回环页面回退 `config.lanUrl`；等待房间在轮询发现公网地址后自动更新邀请链接。手动加入的「连接地址」不再只接受 ws://：可粘贴 `http(s)://` 房主页面链接、`ws(s)://` 地址，或省略协议的主机名；自动转换为 ws/wss、保留路径并补齐 /ws 入口，错误提示与占位示例三语更新。
+- 既有局域网直连、HTTP 页面 + WebSocket 中继、消息协议、房主/客人版本校验、特色功能、热座、手柄、聊天与重连等待全部保留。没有引入第三方依赖或额外端口。
+
+### 「立即更新」直达 Release 附件下载
+- 游戏更新公告中的按钮由「前往下载」改为「立即更新」（Update now / 今すぐ更新）。无论自动弹窗还是手动检查，发现新版后都优先采用 Releases API 返回的游戏 HTML 资产的 `browser_download_url`；若 API 无有效资产，则按发布标签与标准附件名拼出 `https://github.com/Okbackv/Solstice-UNO/releases/download/vX.Y.Z/Solstice.UNO.vX.Y.Z.html`。镜像回退清单则采用 `game.releaseAsset` 并做白名单校验。点击后由浏览器直接打开该附件链接发起下载，不再先跳到 GitHub Release 页面 / 仓库；仍不会自动点击或自动执行文件。
+- 房主程序检查更新也读取 `host.releaseAsset` 与 `releaseTag`，询问后直接打开对应 `SolsticeLanHost.vX.Y.Z.exe` 附件下载链接（缺少 / 非法资产名时按标准规则回退），不自动执行所下载文件。
+
+### 公告、构建与验证
+- 游戏 `NEWS_ITEMS` 仍仅 1 条，更新为 v1.12.1 三语各 5 条（重制联机方式、邀请地址自适应、手动地址转换、立即更新直链、版本配合）；公告不提任何内网穿透品牌。房主 v1.6.2 的内置「更新公告」也改为仅显示当前版本三语说明。Skylight 原稿与 Aurora 尝试稿保持未改。
+- jsdom 测试：版本 / 三语 / 单版本公告 / 地址规范化 / 邀请地址 / 快速模式与 720 局模糊测试 6 / 6；邀请地址刷新 2 / 2；自动更新与直接下载 12 / 12；最终 v1.6.2 headless + 本地反向代理的 HTTP / WebSocket 端到端联机通过（代理公开地址、手动粘贴 http:// 页面链接加入、开关同步、客人只读、手牌隐藏）。原始本机 Host 头与转发头测试、`--public-url` / 配置 / 健康检查与字节一致性通过。
+- 发布文件：`Solstice UNO v1.12.1.html` 7,073,601 字节，SHA-256 `7517381e3ef8ebbe9cd8117196c4f6b4657c1c2c4bce1bf28240d497e0106bf2`；`lan-host/SolsticeLanHost v1.6.2.exe` 838,656 字节，SHA-256 `e590e26847500150a029a269df45f712add2869fd37c82c89eaf5b4fccb46678`（FileVersion 1.6.2.0 / ProductVersion 1.6.2）。
+
 ## v1.12.0「Skylight」· 2026-12-27（大版本）
 
 ### Skylight 晴空视觉重制

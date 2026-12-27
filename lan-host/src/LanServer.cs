@@ -68,6 +68,8 @@ namespace SolsticeLanHost
         readonly string _htmlName;
         readonly int _port;
         readonly string _roomCode;
+        readonly string _configuredPublicUrl;
+        string _detectedPublicUrl = "";
         readonly JavaScriptSerializer _json = new JavaScriptSerializer();
         readonly object _sync = new object();
         WsClient _host;
@@ -85,14 +87,26 @@ namespace SolsticeLanHost
         public DateTime StartedAt { get { return _startedAt; } }
 
         public LanServer(byte[] html, string htmlName, int port, string roomCode)
+            : this(html, htmlName, port, roomCode, null)
+        {
+        }
+
+        public LanServer(byte[] html, string htmlName, int port, string roomCode, string publicUrl)
         {
             if (html == null || html.Length == 0) throw new ArgumentException("The imported HTML file is empty.");
             if (port < 1024 || port > 65535) throw new ArgumentException("Port must be between 1024 and 65535.");
             _html = html;
-            _htmlName = htmlName ?? "Solstice UNO v1.10.1.html";
+            _htmlName = htmlName ?? "Solstice UNO v1.12.1.html";
             _port = port;
             _roomCode = NormalizeRoom(roomCode);
             RoomCode = _roomCode;
+            string normalizedPublicUrl;
+            if (!string.IsNullOrWhiteSpace(publicUrl))
+            {
+                if (!TryNormalizePublicUrl(publicUrl, out normalizedPublicUrl))
+                    throw new ArgumentException("Public URL must be an http:// or https:// address with a host and no path, query or fragment.");
+                _configuredPublicUrl = normalizedPublicUrl;
+            }
             _listener = new TcpListener(IPAddress.Any, port);
             DiscoverLanUrls();
         }
@@ -147,6 +161,150 @@ namespace SolsticeLanHost
             }
         }
 
+        /// <summary>The public/tunnel entry point learned from a forwarded request or supplied by the user.</summary>
+        public string PublicUrl
+        {
+            get
+            {
+                lock (_logLock)
+                {
+                    if (!string.IsNullOrEmpty(_configuredPublicUrl)) return _configuredPublicUrl;
+                    return _detectedPublicUrl;
+                }
+            }
+        }
+
+        /// <summary>Best page URL to share: public/tunnel address when known, otherwise the primary LAN URL.</summary>
+        public string PrimaryShareUrl
+        {
+            get
+            {
+                string publicUrl = PublicUrl;
+                return string.IsNullOrEmpty(publicUrl) ? PrimaryLanUrl : publicUrl;
+            }
+        }
+
+        public static bool TryNormalizePublicUrl(string raw, out string normalized)
+        {
+            normalized = null;
+            string value = (raw ?? "").Trim();
+            if (value.Length == 0) return false;
+            Uri uri;
+            if (!Uri.TryCreate(value, UriKind.Absolute, out uri)) return false;
+            if (uri.Scheme != Uri.UriSchemeHttp && uri.Scheme != Uri.UriSchemeHttps) return false;
+            if (string.IsNullOrEmpty(uri.Host) || !string.IsNullOrEmpty(uri.UserInfo)) return false;
+            if (uri.AbsolutePath != "/" || !string.IsNullOrEmpty(uri.Query) || !string.IsNullOrEmpty(uri.Fragment)) return false;
+            normalized = uri.Scheme + "://" + uri.Authority + "/";
+            return true;
+        }
+
+        static bool TryBuildOrigin(string scheme, string hostHeader, out string origin)
+        {
+            origin = null;
+            scheme = (scheme ?? "http").Trim().ToLowerInvariant();
+            if (scheme != "http" && scheme != "https") return false;
+            string host = (hostHeader ?? "").Trim();
+            int comma = host.IndexOf(',');
+            if (comma >= 0) host = host.Substring(0, comma).Trim();
+            if (host.Length == 0 || host.Length > 255) return false;
+            for (int i = 0; i < host.Length; i++)
+            {
+                char c = host[i];
+                bool ok = (c >= 'a' && c <= 'z') || (c >= 'A' && c <= 'Z') || (c >= '0' && c <= '9') || c == '.' || c == '-' || c == '_' || c == ':' || c == '[' || c == ']';
+                if (!ok) return false;
+            }
+            Uri uri;
+            if (!Uri.TryCreate(scheme + "://" + host + "/", UriKind.Absolute, out uri)) return false;
+            if (uri.AbsolutePath != "/" || !string.IsNullOrEmpty(uri.Query) || !string.IsNullOrEmpty(uri.Fragment)) return false;
+            origin = uri.Scheme + "://" + uri.Authority + "/";
+            return true;
+        }
+
+        string RequestOrigin(Dictionary<string, string> headers)
+        {
+            string host;
+            if (headers == null || !headers.TryGetValue("x-forwarded-host", out host) || string.IsNullOrWhiteSpace(host))
+            {
+                if (headers == null || !headers.TryGetValue("host", out host)) host = "";
+            }
+            string proto = "http";
+            string forwardedProto;
+            if (headers != null && headers.TryGetValue("x-forwarded-proto", out forwardedProto) && !string.IsNullOrWhiteSpace(forwardedProto))
+            {
+                string candidate = forwardedProto.Split(',')[0].Trim().ToLowerInvariant();
+                if (candidate == "http" || candidate == "https") proto = candidate;
+            }
+            else
+            {
+                string forwarded;
+                if (headers != null && headers.TryGetValue("forwarded", out forwarded))
+                {
+                    string first = (forwarded ?? "").Split(',')[0];
+                    foreach (string part in first.Split(';'))
+                    {
+                        string piece = part.Trim();
+                        if (piece.StartsWith("proto=", StringComparison.OrdinalIgnoreCase))
+                        {
+                            string candidate = piece.Substring(6).Trim().Trim('"').ToLowerInvariant();
+                            if (candidate == "http" || candidate == "https") proto = candidate;
+                            break;
+                        }
+                    }
+                }
+                else
+                {
+                    string ssl;
+                    if (headers != null && headers.TryGetValue("x-forwarded-ssl", out ssl) && ssl.Trim().Equals("on", StringComparison.OrdinalIgnoreCase)) proto = "https";
+                }
+            }
+            string origin;
+            if (TryBuildOrigin(proto, host, out origin)) return origin;
+            return "http://127.0.0.1:" + _port + "/";
+        }
+
+        static bool IsPublicOrigin(string origin)
+        {
+            Uri uri;
+            if (!Uri.TryCreate(origin, UriKind.Absolute, out uri)) return false;
+            string host = (uri.Host ?? "").ToLowerInvariant().TrimEnd('.');
+            if (host.Length == 0) return false;
+            if (host == "localhost" || host.EndsWith(".localhost") || host.EndsWith(".local")) return false;
+            IPAddress ip;
+            if (IPAddress.TryParse(host, out ip))
+            {
+                if (ip.IsIPv4MappedToIPv6) ip = ip.MapToIPv4();
+                if (IPAddress.IsLoopback(ip)) return false;
+                byte[] b = ip.GetAddressBytes();
+                if (b.Length == 4)
+                {
+                    if (b[0] == 10 || b[0] == 127) return false;
+                    if (b[0] == 169 && b[1] == 254) return false;
+                    if (b[0] == 172 && b[1] >= 16 && b[1] <= 31) return false;
+                    if (b[0] == 192 && b[1] == 168) return false;
+                    if (b[0] == 100 && b[1] >= 64 && b[1] <= 127) return false;
+                }
+                return true;
+            }
+            return host.IndexOf('.') >= 0;
+        }
+
+        void ObserveRequest(Dictionary<string, string> headers)
+        {
+            string origin = RequestOrigin(headers);
+            string normalized;
+            if (!IsPublicOrigin(origin) || !TryNormalizePublicUrl(origin, out normalized)) return;
+            bool changed = false;
+            lock (_logLock)
+            {
+                if (string.IsNullOrEmpty(_configuredPublicUrl) && !string.Equals(_detectedPublicUrl, normalized, StringComparison.OrdinalIgnoreCase))
+                {
+                    _detectedPublicUrl = normalized;
+                    changed = true;
+                }
+            }
+            if (changed) Log(HostLoc.F("已识别转发地址: {0}", normalized));
+        }
+
         static string ToWebSocketUrl(string httpUrl)
         {
             string value = (httpUrl ?? "").Trim().TrimEnd('/');
@@ -174,13 +332,18 @@ namespace SolsticeLanHost
         {
             get
             {
+                List<string> list = new List<string>();
+                HashSet<string> seen = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
                 string[] http = LocalUrls;
-                string[] ws = LocalWsUrls;
-                List<string> list = new List<string>(http.Length + ws.Length);
-                for (int i = 0; i < http.Length && i < ws.Length; i++)
+                string[] candidates = new string[http.Length + 1];
+                candidates[0] = PrimaryShareUrl;
+                for (int i = 0; i < http.Length; i++) candidates[i + 1] = http[i];
+                foreach (string page in candidates)
                 {
-                    list.Add(http[i]);
-                    list.Add(ws[i]);
+                    if (string.IsNullOrEmpty(page)) continue;
+                    if (seen.Add(page)) list.Add(page);
+                    string ws = ToWebSocketUrl(page);
+                    if (!string.IsNullOrEmpty(ws) && seen.Add(ws)) list.Add(ws);
                 }
                 return list.ToArray();
             }
@@ -188,7 +351,7 @@ namespace SolsticeLanHost
 
         public string PrimaryWsUrl
         {
-            get { return ToWebSocketUrl(PrimaryLanUrl); }
+            get { return ToWebSocketUrl(PrimaryShareUrl); }
         }
 
         void DiscoverLanUrls()
@@ -247,6 +410,8 @@ namespace SolsticeLanHost
             for (int i = 0; i < urls.Length; i++) Log(HostLoc.F("访问地址: {0}", urls[i]));
             string[] wsUrls = LocalWsUrls;
             for (int i = 0; i < wsUrls.Length; i++) Log(HostLoc.F("加入对局 WS 地址: {0}", wsUrls[i]));
+            string configured = PublicUrl;
+            if (!string.IsNullOrEmpty(configured)) Log(HostLoc.F("当前分享地址: {0}", configured));
             Log(HostLoc.T("请在“窗口防火墙”提示中允许“专用网络”，否则同一 Wi-Fi 下的朋友可能无法连接。"));
         }
 
@@ -334,6 +499,7 @@ namespace SolsticeLanHost
                     int c = lines[i].IndexOf(':');
                     if (c > 0) headers[lines[i].Substring(0, c).Trim().ToLowerInvariant()] = lines[i].Substring(c + 1).Trim();
                 }
+                ObserveRequest(headers);
                 string upgrade;
                 headers.TryGetValue("upgrade", out upgrade);
                 if (path == "/ws" && upgrade != null && upgrade.ToLowerInvariant() == "websocket")
@@ -361,7 +527,7 @@ namespace SolsticeLanHost
                 }
                 else if (path == "/api/config")
                 {
-                    WriteHttp(stream, 200, "OK", "application/json; charset=utf-8", Encoding.UTF8.GetBytes(ConfigJson()), head);
+                    WriteHttp(stream, 200, "OK", "application/json; charset=utf-8", Encoding.UTF8.GetBytes(ConfigJson(headers)), head);
                 }
                 else if (path == "/api/health")
                 {
@@ -411,18 +577,24 @@ namespace SolsticeLanHost
             catch { }
         }
 
-        string ConfigJson()
+        string ConfigJson(Dictionary<string, string> headers)
         {
+            string publicUrl = PublicUrl;
+            string requestUrl = RequestOrigin(headers);
+            string shareUrl = !string.IsNullOrEmpty(publicUrl) ? publicUrl : (IsPublicOrigin(requestUrl) ? requestUrl : PrimaryLanUrl);
             Dictionary<string, object> d = new Dictionary<string, object>();
             d["ok"] = true;
             d["app"] = "solstice-lan";
-            d["version"] = "1.6.1";
+            d["version"] = "1.6.2";
             d["transport"] = "HTTP + WebSocket over TCP";
             d["room"] = _roomCode;
             d["wsPath"] = "/ws";
             d["port"] = _port;
-            d["lanUrl"] = PrimaryLanUrl;
+            d["lanUrl"] = shareUrl;
             d["lanUrls"] = LanUrls;
+            d["publicUrl"] = publicUrl;
+            d["requestUrl"] = requestUrl;
+            d["wsUrl"] = ToWebSocketUrl(shareUrl);
             d["localUrl"] = "http://127.0.0.1:" + _port + "/";
             d["htmlName"] = _htmlName;
             d["htmlBytes"] = _html.Length;
@@ -436,7 +608,7 @@ namespace SolsticeLanHost
             {
                 d["ok"] = _running;
                 d["app"] = "solstice-lan";
-                d["version"] = "1.6.1";
+                d["version"] = "1.6.2";
                 d["transport"] = "HTTP + WebSocket over TCP";
                 d["room"] = _roomCode;
                 d["hostConnected"] = _host != null;
@@ -445,6 +617,9 @@ namespace SolsticeLanHost
                 d["htmlBytes"] = _html.Length;
                 d["htmlName"] = _htmlName;
                 d["port"] = _port;
+                d["publicUrl"] = PublicUrl;
+                d["shareUrl"] = PrimaryShareUrl;
+                d["wsUrl"] = PrimaryWsUrl;
             }
             return _json.Serialize(d);
         }

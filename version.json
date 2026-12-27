@@ -11,25 +11,25 @@
     "manifestUrl": "https://raw.githubusercontent.com/Okbackv/Solstice-UNO/main/version.json",
     "releaseDownloadBase": "https://github.com/Okbackv/Solstice-UNO/releases/download/"
   },
-  "releaseTag": "v1.12.0",
+  "releaseTag": "v1.12.1",
   "releasedAt": "2026-12-27",
   "game": {
-    "version": "1.12.0",
-    "file": "Solstice UNO v1.12.0.html",
-    "releaseAsset": "Solstice.UNO.v1.12.0.html",
-    "size": 7066765,
-    "sha256": "89ae41cc3d2e863a324218cf4c3aeb3f4fd9fa9ccc848b62067746da6e103c88"
+    "version": "1.12.1",
+    "file": "Solstice UNO v1.12.1.html",
+    "releaseAsset": "Solstice.UNO.v1.12.1.html",
+    "size": 7073601,
+    "sha256": "7517381e3ef8ebbe9cd8117196c4f6b4657c1c2c4bce1bf28240d497e0106bf2"
   },
   "host": {
-    "version": "1.6.1",
-    "file": "SolsticeLanHost v1.6.1.exe",
-    "releaseAsset": "SolsticeLanHost.v1.6.1.exe",
-    "size": 833536,
-    "sha256": "a468b85a4997a0cd96723c9ba9b32789c19e50501eb8279d0bc75ca74b2b0ba4"
+    "version": "1.6.2",
+    "file": "lan-host/SolsticeLanHost v1.6.2.exe",
+    "releaseAsset": "SolsticeLanHost.v1.6.2.exe",
+    "size": 838656,
+    "sha256": "e590e26847500150a029a269df45f712add2869fd37c82c89eaf5b4fccb46678"
   },
   "survey": "https://v.wjx.cn/vm/YYHQQ9v.aspx",
   "updateChecker": {
-    "game": "Automatic background check once on every launch (GitHub Releases latest, falls back to jsDelivr / raw version.json releaseTag); opens update-notes popup when newer; manual re-check remains",
-    "host": "GitHub Contents API -> version.json host.version; manual check in What's new window"
+    "game": "Automatic background check once on every launch; GitHub Releases API with jsDelivr / raw manifest fallback; Update now opens the direct release-asset download URL for the game HTML; manual re-check remains",
+    "host": "GitHub Contents API -> version.json host.version, with jsDelivr / raw fallback; manual check; Update now opens the direct download URL for the matching host executable asset"
   }
 }

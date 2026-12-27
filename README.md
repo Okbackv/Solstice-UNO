@@ -1,9 +1,9 @@
 # Solstice UNO · 至日优诺
 
-以晴空蓝、玻璃白与暖阳黄为主色的 UNO 游戏。**单文件、零外部依赖、可离线游玩**：**Skylight 视觉重制**、完整规则、1–3 位 AI 对手、热座同屏（2–4 人共用一台设备）、完整手柄支持、三语界面、**8 页图解规则书**、三项可选的「特色功能」（+2/+4 叠加、0-7 换牌、+4 质疑）、自动存档、可局域网联机的多人模式（等待房间、聊天、掉线重连等待）、打开时自动检查一次更新的公告与两首内嵌循环播放的背景音乐。
+以晴空蓝、玻璃白与暖阳黄为主色的 UNO 游戏。**单文件、零外部依赖、可离线游玩**：**Skylight 视觉重制**、完整规则、1–3 位 AI 对手、热座同屏（2–4 人共用一台设备）、完整手柄支持、三语界面、**8 页图解规则书**、三项可选的「特色功能」（+2/+4 叠加、0-7 换牌、+4 质疑）、自动存档、可局域网或经隧道 / 反向代理联机的多人模式（等待房间、聊天、掉线重连等待、访问地址自适应）、打开时自动检查一次更新的公告（「立即更新」直达附件下载）与两首内嵌循环播放的背景音乐。
 
 作者 / 发布者：**回梦小依 (BackDream)**  
-当前版本：游戏 **v1.12.0「Skylight」** · 房主程序 **v1.6.1**（2026-12-27；房主未改，无需更新）
+当前版本：游戏 **v1.12.1** · 房主程序 **v1.6.2**（2026-12-27；重制联机接入与直接下载的小更新，需同时更新游戏与房主）
 
 仓库地址：**https://github.com/Okbackv/Solstice-UNO** · [Releases](https://github.com/Okbackv/Solstice-UNO/releases)
 
@@ -11,20 +11,28 @@
 
 ## 立即开始
 
-- **单机 / AI 对战**：下载或克隆本仓库后，用现代浏览器（Edge / Chrome / Firefox / Safari）直接打开 `Solstice UNO v1.12.0.html` 即可；无需安装、无需联网，也可以把这一份 HTML 单独发给朋友离线玩。
+- **单机 / AI 对战**：下载或克隆本仓库后，用现代浏览器（Edge / Chrome / Firefox / Safari）直接打开 `Solstice UNO v1.12.1.html` 即可；无需安装、无需联网，也可以把这一份 HTML 单独发给朋友离线玩。
 - **热座同屏**：同一台设备上 2–4 人轮流玩，在大厅把「对战模式」切到「热座同屏」并选人数；每回合会先盖上传机隐私遮罩，由当前玩家确认后查看自己的手牌。
-- **局域网多人（Windows）**：运行 `lan-host/SolsticeLanHost v1.6.1.exe`（主窗口可切换 中文 / EN / 日本語）→ 点「导入游戏文件…」选择 `Solstice UNO v1.12.0.html` → 启动服务（默认端口 8765）→ 打开房主页面；朋友们用浏览器打开窗口显示的局域网地址并加入房间。
-- **GitHub Release（推荐发布方式）**：在 [Releases](https://github.com/Okbackv/Solstice-UNO/releases) 中下载 v1.12.0 附件。GitHub 会把附件名里的空格规范为点号，所以 Release 里实际文件名是 `Solstice.UNO.v1.12.0.html` 与 `SolsticeLanHost.v1.6.1.exe`（仓库内路径仍为带空格的 `Solstice UNO v1.12.0.html` / `lan-host/SolsticeLanHost v1.6.1.exe`，内容相同）。
+- **联机多人（Windows 房主）**：运行 `lan-host/SolsticeLanHost v1.6.2.exe`（主窗口可切换 中文 / EN / 日本語）→ 点「导入游戏文件…」选择 `Solstice UNO v1.12.1.html` → 启动联机服务（默认端口 8765，HTTP 与 WebSocket 共用）→ 本机 / 同一 Wi-Fi 打开窗口显示的地址，或经 TCP 隧道 / 反向代理打开分配给你的公网网页地址，即可创建房间并自动分享当前入口；详见下方「联机 / 穿透玩法速览」。
+- **GitHub Release（推荐发布方式）**：在 [Releases](https://github.com/Okbackv/Solstice-UNO/releases) 中下载 v1.12.1 附件。GitHub 会把附件名里的空格规范为点号，所以 Release 里实际文件名是 `Solstice.UNO.v1.12.1.html` 与 `SolsticeLanHost.v1.6.2.exe`（仓库内路径仍为带空格的 `Solstice UNO v1.12.1.html` / `lan-host/SolsticeLanHost v1.6.2.exe`，内容相同）。
 - 当前发布文件的完整校验值见 [`version.json`](version.json) 与 [`CHANGELOG.md`](CHANGELOG.md)。
 
 | 游戏文件 | 大小 | SHA-256 |
 | --- | --- | --- |
-| `Solstice UNO v1.12.0.html` | 7,066,765 字节 | `89ae41cc3d2e863a324218cf4c3aeb3f4fd9fa9ccc848b62067746da6e103c88` |
-| `lan-host/SolsticeLanHost v1.6.1.exe` | 833,536 字节 | `a468b85a4997a0cd96723c9ba9b32789c19e50501eb8279d0bc75ca74b2b0ba4` |
+| `Solstice UNO v1.12.1.html` | 7,073,601 字节 | `7517381e3ef8ebbe9cd8117196c4f6b4657c1c2c4bce1bf28240d497e0106bf2` |
+| `lan-host/SolsticeLanHost v1.6.2.exe` | 838,656 字节 | `e590e26847500150a029a269df45f712add2869fd37c82c89eaf5b4fccb46678` |
 
 > 房主 exe 是用 Windows 自带 .NET Framework 4.x 的 `csc.exe` 本地编译的小工具，没有购买商业代码签名证书，SmartScreen 可能提示未知发布者；可用源码与 `lan-host/build.ps1` 自行重编译。
 
-## v1.12.0「Skylight」：晴空视觉重制、仅当前版本公告、自动检查更新
+## v1.12.1：重制联机方式、手动地址兼容与「立即更新」直达下载
+
+- **重制联机方式（房主程序 v1.6.2）**：房主程序会从请求的 `Host` / `X-Forwarded-Host`、`X-Forwarded-Proto` 与 `Forwarded` 自动识别浏览器实际访问使用的域名、http/https 与端口；回环、私网、CGNAT、`.local` 不会被误认成公开地址。`/api/config` 新增 `publicUrl` / `requestUrl` / `wsUrl`，`lanUrl` 与 `/api/health` 的 `shareUrl` 自动切到最佳分享入口。房主窗口的「复制网页地址」「复制 WS 地址」、下方清单与「打开房主页面」都会跟随公开入口自动刷新，不再只给出局域网 IP。新增可选启动参数 `--public-url http(s)://host[:port]/` 与环境变量 `SOLSTICE_PUBLIC_URL` 预填根地址；不填则零配置，从任何经隧道 / 反向代理到达的 HTTP 或 WebSocket 请求中自动学习。
+- **游戏 v1.12.1 邀请与手动加入**：邀请链接优先使用 `config.publicUrl`，否则非回环页面使用当前页面 origin，回环页面回退 `config.lanUrl`；房主停在等待房间时，只要中转入口进入过一次，每 2.5 秒的配置轮询会自动刷新邀请链接。朋友即使打开的是本地 HTML，也能在「连接地址」直接粘贴 `http://` / `https://` 房主网页链接、`ws://` / `wss://` 地址或省略协议的主机名；游戏自动转换协议、保留路径并补齐 `/ws` 入口，占位符、错误提示与说明三语更新。
+- **「立即更新」直达 Release 附件下载**：按钮从「前往下载」改为「立即更新」（Update now / 今すぐ更新）。检查到新版后，Releases API 成功时取 `assets` 中游戏 HTML 的 `browser_download_url`；无有效资产时按标签拼出 `https://github.com/Okbackv/Solstice-UNO/releases/download/vX.Y.Z/Solstice.UNO.vX.Y.Z.html`；镜像清单回退使用 `game.releaseAsset`。只接受官方 `/releases/download/` 链接，点击后浏览器直接发起附件下载，不再先到 Release 页面或 GitHub 仓库。房主程序 v1.6.2 的「检查更新」也改为直接打开对应 `SolsticeLanHost.vX.Y.Z.exe` 附件链接。仍必须在玩家点击后才打开下载，不会自动下载或执行文件。
+- **公告**：游戏公告仍只保留当前版本 v1.12.1（三语各 5 条）。房主程序 v1.6.2 的内置「更新公告」也改为只显示当前版本三语说明。公告只称「重制联机方式」，不提任何内网穿透品牌。Skylight 原稿、Aurora 尝试稿未改；Skylight 界面、规则、特色功能、热座、手柄、聊天、重连全部保留。
+- **验证摘要**：jsdom 专项与 720 局模糊测试 6 / 6、邀请地址刷新 2 / 2、自动更新与直链下载 12 / 12；最终 v1.6.2 headless + 本地 HTTP / WebSocket 反向代理端到端通过（`--public-url` 配置、邀请链接、从 `file://` 页面粘贴 `http://` 页面链接自动转换为 ws 加入、开关同步、客人只读、手牌隐藏、HTTP 字节一致）。直接 `Host` / `X-Forwarded-Host` / `X-Forwarded-Proto` 自动识别测试通过；房主更新下载链接构造器经反射测试显式资产、缺省回退与非法资产名回退。**限制**：未在真实第三方穿透服务或真实浏览器 GUI 中实机测试；本轮没有重拍预览。
+
+## 往期（v1.12.0「Skylight」）：晴空视觉重制、仅当前版本公告、自动检查更新
 
 - **Skylight 晴空新装**：大厅、牌桌、手牌、设置、规则书与各类弹窗全面换装——晴空蓝 / 玻璃白 / 暖阳黄配色、云朵纸飞机主视觉、新的品牌徽记、玻璃胶囊顶栏、BGM / AUTHOR 署名固定区、重新绘制的卡面、牌背与功能图标，并针对手机、窄屏和高手牌数量重新整理了布局。美术原稿来自用户提供的 `Solstice UNO - Skylight.html`；正式版副本只做版本号、单版本公告与自动更新接入，**原稿保持逐字节不变**。
 - **公告只显示当前版本**：`NEWS_ITEMS` 精简为唯一一条 v1.12.0 公告（三语各 6 条：Skylight 视觉、署名布局、处罚张数修复、手牌溢出修复、联机延迟 / 调试存档修复、自动更新），v1.8.0–v1.11.0 的旧公告条目全部移除，不再在更新公告窗口中展示。
@@ -59,11 +67,11 @@
 - **完整手柄支持**：标准映射（Xbox / DualSense / Switch Pro 等）。方向键 / 左摇杆导航所有菜单与弹窗，并显示蓝色焦点高亮；A 确认、B 返回、Start 菜单 / 设置、View 规则书、LB/RB 翻规则页或切换选色；游戏内方向键选牌、A 选中 / 打出、B / LT 摸牌、Y / RT 喊 UNO、X 保留所摸牌、LB/RB 切换手牌；设置滑块以左右键调整。游戏内选色弹窗按提示模式显示手柄操作或键盘 1–4，不再混用。连接 / 断开时显示提示与顶栏徽标。
 - **可见按键提示**：大厅、牌桌中央、变色 / 结算 / 规则书等弹窗与热座传机遮罩均显示 keycap 按键徽标；摸牌堆、UNO!、保留按钮与传机按钮也带键帽。在 设置 → 操作方式 中切换「按键提示：键盘 / 手柄」；只切换提示显示，鼠标、触控、键盘与手柄始终可用。键盘新增 `K` 保留所摸牌。
 - **三语界面**：游戏与房主程序都支持简体中文 / English / 日本語。游戏可在设置中切换；房主程序点标题旁「中文 · EN · 日本語」即时切换，并记住偏好。
-- **局域网联机**：房主浏览器为权威端，房主 exe 原样发送 HTML 并中继 WebSocket 消息；最多 4 人桌，空位 AI 补齐；等待房间与局内聊天；房主可踢出等待中的客人。
+- **联机（直连与转发地址）**：房主浏览器为权威端，房主 exe 原样发送 HTML 并中继 WebSocket 消息；除同机 / 同一 Wi-Fi 外，也支持经 TCP 隧道或反向代理访问。房主自动识别转发入口并刷新分享地址，游戏邀请链接随公网域名 / 端口 / https 变化；手动加入接受网页链接或 ws 地址并自动补全 /ws。最多 4 人桌，空位 AI 补齐；等待房间与局内聊天；房主可踢出等待中的客人。
 - **掉线重连等待**：房主可选 5（默认）/ 10 / 15 / 20 秒。客人短暂断线时保留座位、手牌与重连令牌，自动带令牌重连；局内等待时轮次、选色、UNO 待回应与 AI 行动计时暂停，重连成功后从剩余时间继续；超过等待时间才由 AI 接管。该保护针对客人端短暂断网；房主关闭 / 离开仍会结束房间。
 - **结算后回等待房间**：多人对局结束后点「回到等待房间」，保留房间、座位与聊天，直接准备下一局；也可用「离开房间」回大厅。单机结算仍为「回到大厅」。
 - **背景音乐与署名**：左下角显示两行彩色渐变字——`BGM: 至日与轻摇` / `AUTHOR: 回梦小依`（牌桌为 `BGM: 轻跃至日之上`）；两首 MP3 完整内嵌，不依赖外部文件或网络。
-- **更新公告与自动检查更新**：顶栏扩音器按钮，三语公告弹窗（v1.12.0 起只显示当前版本公告），当前版本未读小红点。**每次打开游戏都会在后台自动检查一次最新版本**：发现新版本时自动弹出更新公告窗口并显示「前往下载」，不会自动下载或执行文件；已是最新、离线或失败时静默，游戏内或已有弹窗时会延后。公告底部仍可手动再次检查。v1.10.1 起 GitHub 匿名 API 被限流或失败时会自动回退到 jsDelivr / raw 上的官方 `version.json`。房主 exe v1.6.1 未改，仍在公告窗口手动检查。
+- **更新公告与自动检查更新**：顶栏扩音器按钮，三语公告弹窗（只显示当前版本公告），当前版本未读小红点。**每次打开游戏都会在后台自动检查一次最新版本**：发现新版本时自动弹出更新公告窗口，点击「立即更新」直接打开对应 Release 附件的下载链接，由浏览器发起下载，不经过 GitHub Release 页面；不自动下载或执行文件。已是最新、离线或失败时静默，游戏内或已有弹窗时会延后。公告底部仍可手动再次检查。GitHub 匿名 API 被限流或失败时自动回退到 jsDelivr / raw 上的官方 `version.json`，并按 `game.releaseAsset` 构造同一附件直链。房主 exe v1.6.2 的「检查更新」仍是手动，但同样直接打开发布包中对应版本的房主程序附件链接。
 - **界面与无障碍**：桌面 / 手机适配、键盘与手柄操作、读屏标签、减弱动画偏好、自绘 SVG 图标。
 
 ## 问卷调查
@@ -112,36 +120,33 @@
 | --- | --- |
 | <img src="previews/mobile-lobby.png" width="250" alt="手机大厅"> | <img src="previews/mobile-game.png" width="250" alt="手机牌桌"> |
 
-> 预览说明（v1.12.0）：顶部大厅与上表牌桌图来自用户提供的 Skylight 截图（缩放到 1600px 宽，并将版本徽标改为正式版 v1.12.0）；其余规则书、设置、结算、重连、房主窗口、聊天与手机端图片沿用 v1.10 / v1.11 / v1.6 历史预览，仍为旧版绿金视觉，不代表 v1.12.0 的 Skylight 外观。自动更新弹窗与仅当前版本的公告界面未截图；联机预览中的玩家名、聊天与地址为演示样本。
+> 预览说明（v1.12.1）：顶部大厅与牌桌仍是用户提供的 Skylight v1.12.0 预览（徽标显示 v1.12.0），本轮 v1.12.1 未重拍；其余规则书、设置、结算、重连、房主窗口、聊天与手机端图片仍是 v1.10 / v1.11 / v1.6 历史预览。房主程序 v1.6.2 的自动地址刷新、联机手动填写的网页链接提示、立即更新直链下载均未截图，请以实际运行结果为准；联机预览中的玩家名、聊天与地址为演示样本。
 
-## 局域网玩法速览
+## 联机 / 穿透玩法速览
 
-1. 同一 Wi-Fi / 局域网内的房主电脑运行 `lan-host/SolsticeLanHost v1.6.1.exe` 并导入当前 HTML；可在窗口左下角打开「更新公告」，并在标题旁切换 中文 / EN / 日本語。
-2. 房主打开自己的局域网页面并「创建房间（我是房主）」；把窗口显示的网页地址给朋友；朋友打开后「加入房间」。
-3. 等待房间可设本桌人数（2–4 人）、掉线重连等待（5 / 10 / 15 / 20 秒）、聊天、房主踢人；准备好后「开始对局」，空位由 AI 补齐。
-4. 结算后可「回到等待房间」开下一局；房主离开 / 结束联机时房间关闭。
-5. 连接地址占位示例为 `ws://127.0.0.1:8080/ws`（只是回环示例；实际连接请直接打开房主窗口里的网页地址，或粘贴房主窗口「复制 WS 地址」给出的地址）。
-
-更详细的房主程序说明、命令行、版本校验与排错见 [`lan-host/README.md`](lan-host/README.md)。
+1. 在房主电脑运行 `lan-host/SolsticeLanHost v1.6.2.exe`（Windows .NET Framework 4.x；主窗口可切换 中文 / EN / 日本語），导入当前 `Solstice UNO v1.12.1.html`，点「启动联机服务」，保持默认端口 8765 或你选定的其他端口。
+2. **本机 / 同一 Wi-Fi**：房主点「打开房主页面」或在浏览器打开窗口显示的地址 →「局域网联机」→ 填昵称 →「创建房间（我是房主）」。朋友打开同一地址 →「加入房间」。
+3. **跨网络（TCP 隧道 / 反向代理）**：用你选用的穿透工具新建到本机 `127.0.0.1:8765` 的 TCP 隧道（HTTP 页面与 WebSocket 共用此端口），然后在浏览器打开它分配给你的 **公网网页入口**（`http://分配域名:远程端口/`，经 HTTPS 反代则用对应 `https://`）；或在启动房主程序时加上 `--public-url http://分配域名:远程端口/`。房主程序会自动识别公网域名、协议与端口，把「复制网页地址 / 复制 WS 地址」和清单切换为这个入口；等待房间的邀请链接也会自动更新。
+4. 房主把页面显示的邀请地址和 4 位房间号发给朋友；朋友打开该网页加入即可。朋友若打开的是本地 HTML：在「连接地址」可直接粘贴 `http://分配域名:远程端口/`（或 `https://`、`ws://…/ws`、`wss://…/ws`、省略协议的主机名），游戏会自动转为正确的 ws / wss 地址并补上 `/ws`；再填房间号。若你们直接用 ws 地址，房主窗口「复制 WS 地址」会给出对应的 `ws(s)://公网入口/ws`。
+5. 等待房间可设 2–4 人桌、掉线重连等待（5 / 10 / 15 / 20 秒）、聊天、房主踢人；准备好后「开始对局」，空位由 AI 补齐。结算后可「回到等待房间」开下一局；房主离开 / 结束联机时房间关闭。尽量使用同一个版本的 `v1.12.1` 页面，否则会提示版本不一致。
+6. 更详细的房主程序说明、命令行、版本校验与排错见 [`lan-host/README.md`](lan-host/README.md)。
 
 ## 检查更新
 
-v1.10.0 游戏与 v1.6.0 房主程序都已内置**手动检查更新**：
-
-- **游戏 v1.12.0**：每次打开后在后台自动检查一次 → 请求 GitHub Releases API 的 `releases/latest` → 用 `tag_name` 与本地 `APP_VERSION` 按数字段比较；API 受限 / 失败时回退 jsDelivr → raw `version.json`）。有新版本时自动弹出更新公告窗口，版本更新栏显示「发现新版本 v…」与「前往下载」按钮，点击才在新窗口打开 GitHub Releases 页面；已是最新、离线或失败时保持安静。游戏内或已有弹窗时会延后到回到大厅 / 弹窗关闭后再弹出；公告底部「检查更新」可手动再次检查。**不会自动下载或执行文件**。房主程序仍是手动检查。
-- **房主程序**：在「更新公告」右上角点「检查更新」→ 通过 GitHub Contents API 读取仓库 `main` 分支的 `version.json`（自动解码 base64）→ 比较 `host.version` 与程序版本。已是最新 / 发现新版 / 暂时无法检查都会弹窗提示；发现新版可选择打开 Releases 页面。不自动下载、安装或执行任何文件。
-- 房主程序支持环境变量 `SOLSTICE_UPDATE_MANIFEST_URL` 指向自定义清单 URL（镜像 / 测试；支持 GitHub Contents API 结构或直接 manifest JSON）。
-- 机器可读清单为 [`version.json`](version.json)（版本、文件名、大小、SHA-256、发布标签、仓库与更新接口地址），各版本记录见 [`CHANGELOG.md`](CHANGELOG.md)，发布与更新检查约定见 [`docs/GITHUB_UPDATES.md`](docs/GITHUB_UPDATES.md)。
+- **游戏 v1.12.1（自动 + 手动）**：每次打开后在后台自动检查一次 → 请求 GitHub Releases API 的 `releases/latest`，用 `tag_name` 与 `APP_VERSION` 按数字段比较；API 受限 / 失败时回退 jsDelivr → raw 的官方 `version.json`。有新版本时自动弹出更新公告窗口，版本更新栏显示「发现新版本 v…」与**「立即更新」**：点击后直接打开该版本 Release 游戏 HTML 附件的下载链接（`https://github.com/Okbackv/Solstice-UNO/releases/download/vX.Y.Z/Solstice.UNO.vX.Y.Z.html`），由浏览器直接发起下载，不再访问 Release 页面或仓库。已是最新、离线或失败时保持安静；游戏内或已有弹窗时会延后到大厅 / 弹窗关闭后再弹；公告底部「检查更新」可手动再次检查。**不会自动点击下载或执行文件**。
+- **房主程序 v1.6.2（手动）**：在「更新公告」右上角点「检查更新」→ 通过 GitHub Contents API 读取 `main` 分支的 `version.json`（失败自动回退 jsDelivr → raw）→ 比较 `host.version`。已是最新 / 发现新版 / 暂时无法检查都会弹窗提示；发现新版时直接打开对应 `SolsticeLanHost.vX.Y.Z.exe` 附件下载链接（不经过 Release 页面），不自动执行下载的文件。
+- 房主程序支持环境变量 `SOLSTICE_UPDATE_MANIFEST_URL` 指向自定义清单 URL（镜像 / 测试；支持 GitHub Contents API 结构或直接 manifest JSON），以及 `SOLSTICE_UPDATE_MANIFEST_FALLBACKS` 覆盖回退列表。
+- 机器可读清单为 [`version.json`](version.json)（版本、文件名、大小、SHA-256、发布标签、`releaseAsset`、仓库与更新接口地址），各版本记录见 [`CHANGELOG.md`](CHANGELOG.md)，发布与更新检查约定见 [`docs/GITHUB_UPDATES.md`](docs/GITHUB_UPDATES.md)。
 - 更新接口：`https://api.github.com/repos/Okbackv/Solstice-UNO/releases/latest`（游戏）；`https://api.github.com/repos/Okbackv/Solstice-UNO/contents/version.json?ref=main`（房主）。附件名以 `version.json` 的 `releaseAsset` 为准。
 
 ## 项目结构
 
 ```text
 .
-├─ Solstice UNO v1.12.0.html      Skylight 正式版单文件游戏（v1.12.0；内联 CSS / JS / SVG / Web Audio / 两首 MP3）
+├─ Solstice UNO v1.12.1.html      单文件游戏（v1.12.1；联机接入与立即更新直达下载；Skylight 界面；内联 CSS / JS / SVG / Web Audio / 两首 MP3）
 ├─ BGM/                            两首背景音乐源 MP3（回梦小依）
 ├─ lan-host/
-│  ├─ SolsticeLanHost v1.6.1.exe   房主程序（Windows，.NET Framework 4.x；中文 / EN / 日本語）
+│  ├─ SolsticeLanHost v1.6.2.exe   房主程序（Windows，.NET Framework 4.x；中文 / EN / 日本語；转发地址自适应）
 │  ├─ README.md                   使用、版本校验与排错
 │  ├─ build.ps1                   用系统 csc.exe 重编译
 │  ├─ assets/solstice-icon.ico    自绘图标
@@ -166,10 +171,14 @@ HTML 本身无需构建。房主程序在装有 Windows 自带 .NET Framework 4.
 powershell -ExecutionPolicy Bypass -File .\lan-host\build.ps1
 ```
 
-产物是 `lan-host/SolsticeLanHost v1.6.1.exe`（v1.11.0 / v1.12.0 未改房主源码）。详细说明见 [`lan-host/README.md`](lan-host/README.md)。
+产物是 `lan-host/SolsticeLanHost v1.6.2.exe`（v1.12.0 未改房主源码；v1.12.1 更新为 v1.6.2）。详细说明见 [`lan-host/README.md`](lan-host/README.md)。
 
 ## 验证摘要
 
+- **v1.12.1 HTML 专项（jsdom 调试桥）6 / 6 通过**：`<meta name="version">` 与 `APP_VERSION` 均为 1.12.1；三语各 523 个叶子键且对齐；规则书各 8 页；`NEWS_ITEMS` 仅 1 条 v1.12.1、三语各 5 条、无内网穿透品牌；版本徽标 v1.12.1；`lanManualServerToWs` 18 个地址样例（http/https/ws/wss/裸主机/带路径与 index.html/非法地址）；邀请地址在非回环页面、publicUrl 与缓存间的优先级；720 局 8 种特色组合模糊测试（108 张牌守恒，0 失败），快速模式不改玩家存档 / 战绩。
+- **v1.12.1 邀请地址自动刷新 2 / 2 通过**：回环页面依次尝试 `config.publicUrl` → `config.lanUrl`；房主等待房间在轮询得到的配置出现 `publicUrl` 后自动将邀请链接从局域网地址切到公开地址并重绘。
+- **v1.12.1 自动更新与「立即更新」直链 12 / 12 通过（jsdom，模拟 fetch）**：Releases API 返回真实资产列表时链接等于游戏 HTML 的 `browser_download_url`；标签页 / 仓库 URL 不再使用；API 无有效资产或只有站外资产时按标准名构造官方 `/releases/download/` 链接；API 403 时 CDN 清单用 `game.releaseAsset` 构造；CDN 失败时 raw 清单无资产字段也能按标准名构造；最新版静默且隐藏按钮；离线无弹窗；关闭不重开、不重复检查；设置弹窗中延后弹出；手动复查仍指向直链。三语按钮标签静态核对为 立即更新 / Update now / 今すぐ更新。
+- **v1.12.1 房主 v1.6.2 真实构建与转发测试**：`build.ps1` 编译成功，exe 838,656 字节，SHA-256 `e590e26847500150a029a269df45f712add2869fd37c82c89eaf5b4fccb46678`，FileVersion 1.6.2.0 / ProductVersion 1.6.2 · 回梦小依 (BackDream)。v1.6.2 headless 起真实服务；原始 HTTP 请求验证：回环与私网 Host 不写入 publicUrl，公网 `Host: demo-tunnel.example:45678` → publicUrl/lanUrl `http://demo-tunnel.example:45678/`、wsUrl `ws://…:45678/ws`；`Host: uno.example.com` + `X-Forwarded-Proto: https` → https / wss；`X-Forwarded-Host: game.example.net:9443` + 多值 https proto → https://game.example.net:9443/。`--public-url http://127.0.0.1:18784/` 与真实 HTTP/WS 反向代理：/api/config 与 /api/health 版本 1.6.2、shareUrl 为该入口、代理下 GET / 返回 7,073,601 字节且与最终源文件逐字节一致（SHA-256 7517381e3ef8ebbe9cd8117196c4f6b4657c1c2c4bce1bf28240d497e0106bf2 短值 `7517381e…e0106bf2`）。两个 jsdom 客户端——房主经代理打开，客人从 `file://` 打开本地 HTML 并粘贴 `http://127.0.0.1:18784/`——成功经代理 WebSocket 建房 / 加入；客人 `wsUrl` / `manualServer` 归一为 `ws://127.0.0.1:18784/ws`、座位 1、无自动 config；等待房间房主开关可点、客人 disabled 且 setFeature 返回 false，房主开启 +4 质疑即时同步；开局双方 features 一致、客人视图隐藏房主手牌。房主更新链接构造器经反射核对：显式资产名 / 缺失标签与资产名回退 / 非法资产名回退 / 标签与资产版本不同仍按给出的合法名直链。**限制**：未接入真实第三方穿透服务（本地反向代理 + 原始 Host/转发头模拟），未做真实浏览器 GUI 更新弹窗点击、实机手柄或新截图；游戏内直链下载由真实发布后附件回下载验证。
 - **v1.12.0 回归（jsdom 调试桥）17 / 17 通过**：版本 / 三语键集合 / 单版本公告；处罚与实际抽牌张数（普通 +2 / +4、叠加、质疑成功 / 失败、UNO 超时；牌堆不足时 1 张与 0 张均如实显示）；调试快速模式不改存档与战绩；720 局 8 种特色组合 × 2/3/4 人模糊测试无异常、无卡死、108 张牌守恒；叠加 / 质疑 / 0-7 语义回归；罚牌后密集手牌布局；延迟徽标只在真实联机真人座位显示；菜单与顶栏 BGM/AUTHOR；Skylight 样式、主视觉与图标节点。
 - **v1.12.0 自动更新 9 / 9 通过（jsdom，模拟 fetch）**：有新版时一次后台检查后自动弹出更新公告窗口并显示版本号与前往下载链接；关闭后不重开、不重复请求；手动再次检查可用；最新版静默且只请求一次；API 403 时经 jsDelivr 回退发现新版并弹窗；全部离线 / 失败时无弹窗且游戏可用（API + 两镜像）；已有设置弹窗或游戏内时延后，关闭回到大厅后再弹。真实发版后的最新版本检查另见帖子发布记录；自动检查不会下载或执行文件。
 - **v1.12.0 UI / 兼容 6 / 6 通过**：手柄选色提示与方向键 / A 确认、键盘 1–4 仍保留、大厅方向键焦点、三特色开关默认关与设置风险提示、规则书 07 / 08、热座遮罩揭示。

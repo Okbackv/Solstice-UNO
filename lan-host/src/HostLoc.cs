@@ -99,6 +99,18 @@ namespace SolsticeLanHost
             Add("房主创建房间 {0} · {1}", "Host created room {0} · {1}", "ホストがルーム {0} を作成 · {1}");
             Add("{0} 加入房间（{1}/{2} 位朋友）", "{0} joined the room ({1}/{2} guests)", "{0} がルームに参加（友達 {1}/{2} 人）");
             Add("房主已离开，房间关闭；已通知 {0} 位玩家。", "The host left and the room closed; {0} players were notified.", "ホストが退出してルームが閉じました。{0} 人のプレイヤーに通知しました。");
+            // v1.6.2 — tunnel-friendly connections and direct asset downloads
+            Add("启动联机服务", "Start multiplayer service", "対戦サービスを開始");
+            Add("选择随游戏提供的 Solstice UNO 游戏 HTML（文件名可带版本号）；exe 校验后原样发给浏览器（本机、同一 Wi-Fi 或转发地址均可访问）。", "Choose the supplied Solstice UNO HTML (versioned filename allowed). After validation the host serves it unchanged to browsers on this PC, on the same Wi-Fi or through a forwarded address.", "ゲーム付属の Solstice UNO HTML を選択（バージョン付きファイル名も可）。検証後、この PC・同じ Wi-Fi・転送アドレスのブラウザーへそのまま配信します。");
+            Add("端口默认 8765，HTTP + WebSocket 共用同一个 TCP 端口。可用穿透工具的 TCP 隧道指向本机端口；防火墙询问时请允许「专用网络」。", "Default port 8765; one TCP port carries both HTTP and WebSocket. A tunnelling tool's TCP tunnel can point to this local port. If Windows Firewall asks, allow Private networks.", "ポートは 8765。HTTP と WebSocket が同じ TCP ポートを使います。トンネルツールの TCP トンネルをこのローカルポートへ向けられます。ファイアウォールでは「プライベート ネットワーク」を許可してください。");
+            Add("把网页地址和房间号发给朋友即可。通过内网穿透或反向代理访问时，这里会自动切换为对外的分享地址与 WS 地址。", "Share the page URL and room code with friends. When the room is reached through a tunnel or reverse proxy, the shared page and WS addresses switch to the external entry automatically.", "ページ URL とルーム番号を友達に共有するだけです。トンネルやリバースプロキシ経由でアクセスされた場合、共有ページと WS のアドレスは自動的に対外の入口へ切り替わります。");
+            Add("发网页地址和房间号即可", "Share the page URL + room code", "ページ URL とルーム番号を共有");
+            Add("已自动切换到新的分享地址", "Switched to the new share address automatically", "新しい共有アドレスに自動で切り替えました");
+            Add("已识别转发地址: {0}", "Forwarded address detected: {0}", "転送アドレスを認識しました: {0}");
+            Add("当前分享地址: {0}", "Current share address: {0}", "現在の共有アドレス: {0}");
+            Add("HTTP + WebSocket · TCP · 本机 / 局域网 / 转发地址", "HTTP + WebSocket · TCP · local PC / LAN / forwarded address", "HTTP + WebSocket · TCP · この PC / LAN / 転送アドレス");
+            Add("已导入：{0} · {1} KB · 将原样提供给浏览器（本机、局域网或转发地址）", "Imported: {0} · {1} KB · served unchanged to browsers on this PC, your LAN or a forwarded address", "読み込み済み：{0} · {1} KB · この PC・LAN・転送アドレスのブラウザーへそのまま配信");
+            Add("发现新版本 Solstice LAN Host v{0}！\n\n是否立即打开下载链接？浏览器会直接下载对应版本的房主程序。", "New version available: Solstice LAN Host v{0}!\n\nOpen the download link now? Your browser will download the matching host executable directly.", "新しい版 Solstice LAN Host v{0} があります！\n\nダウンロードリンクをすぐに開きますか？対応するホスト実行ファイルをブラウザーが直接ダウンロードします。");
         }
 
         static void Add(string zh, string en, string ja) { En[zh] = en; Ja[zh] = ja; }

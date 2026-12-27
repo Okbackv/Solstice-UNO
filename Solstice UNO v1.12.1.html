@@ -9,7 +9,7 @@
 <meta name="publisher" content="回梦小依 (BackDream)">
 <meta name="copyright" content="Copyright © 回梦小依 (BackDream)">
 <meta name="application-name" content="Solstice UNO · 至日优诺">
-<meta name="version" content="1.12.0">
+<meta name="version" content="1.12.1">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%2360adf2'/%3E%3Crect x='17' y='11' width='30' height='42' rx='6' transform='rotate(-8 32 32)' fill='%23ffffff'/%3E%3Ccircle cx='32' cy='32' r='9' fill='%234b98e2'/%3E%3Cg stroke='%23ffffff' stroke-width='3' stroke-linecap='round'%3E%3Cpath d='M32 16v5M32 43v5M16 32h5M43 32h5'/%3E%3C/g%3E%3C/svg%3E">
 <title>Solstice UNO · 至日优诺 · Skylight</title>
 <style>
@@ -2322,7 +2322,7 @@ body{background:#edf7ff;color:#16395d}.bg-art{background:radial-gradient(ellipse
 <script>
 (function () {
   'use strict';
-const APP_VERSION = "1.12.0";
+const APP_VERSION = "1.12.1";
 /* ==========================================================================
    SOLSTICE UNO — copy deck (简体中文 / English / 日本語)
    ========================================================================== */
@@ -2606,12 +2606,12 @@ const I18N = {
       "protocol": "内部连接：HTTP（页面）+ WebSocket（房间消息）· TCP",
       "timerHint": "联机思考限时：出牌 / 补牌选择 30 秒，指定颜色 12 秒；超时会自动打出、摸牌或选色。+4 质疑与 7 换牌限时 30 秒，超时按不质疑或自动选择处理。",
       "hostOnlyHint": "要创建房间，请运行 Solstice LAN Host 并导入本游戏的 HTML，再从它显示的地址打开页面。",
-      "joinManualHint": "房主会把地址和房间号告诉你；也可以在下方手动填写连接地址。",
+      "joinManualHint": "房主会把网页地址和房间号告诉你；即使你打开的是本地文件，也可以直接粘贴房主的网页链接（或 ws:// 地址），会自动找出 /ws 入口。",
       "nickname": "你的昵称",
       "nicknamePlaceholder": "例如：小芳",
       "roomCode": "房间号",
       "serverUrl": "连接地址",
-      "serverPlaceholder": "ws://127.0.0.1:8080/ws",
+      "serverPlaceholder": "http://域名:端口/ 或 ws://域名:端口/ws",
       "create": "创建房间（我是房主）",
       "join": "加入房间",
       "leave": "离开房间",
@@ -2648,7 +2648,7 @@ const I18N = {
         "roomClosedByYou": "房间已关闭。",
         "connectionLost": "与房主服务的连接已断开。",
         "inGame": "房主正在对局中，请等房主开新房间。",
-        "badServer": "连接地址需要以 ws:// 或 wss:// 开头。",
+        "badServer": "请填写房主分享的网页链接（http:// 或 https://），或 ws:// / wss:// 连接地址。",
         "versionMismatch": "错误！与房主的版本号不一致！",
         "kicked": "你已被房主移出房间。",
         "reconnectExpired": "重连超时，已返回大厅；牌局中会由 AI 接管你的牌。"
@@ -3083,7 +3083,7 @@ const I18N = {
       "updateCurrent": "已是最新版本（v{version}）",
       "updateAvailable": "发现新版本 v{version}",
       "updateError": "暂时无法检查更新，请稍后再试。",
-      "updateDownload": "前往下载"
+      "updateDownload": "立即更新"
     },
     "hotseat": {
       "eyebrow": "HOTSEAT · 热座同屏",
@@ -3429,12 +3429,12 @@ const I18N = {
       "protocol": "Internal transport: HTTP (page) + WebSocket (room messages) · TCP",
       "timerHint": "Online thinking limits: 30 seconds to play or resolve a draw, 12 seconds to name a color; on timeout the game plays, draws or picks a color. +4 challenge and 7-swap choice also allow 30 seconds; timeout means declining or auto-selecting.",
       "hostOnlyHint": "To create a room, run Solstice LAN Host, import this game's HTML, then open the page from the address it shows.",
-      "joinManualHint": "The host will share the address and room code. You can also enter a connection address below.",
+      "joinManualHint": "The host will share the page link and room code. Even if you opened a local copy, paste the host's page link (or a ws:// address) and the /ws endpoint is found automatically.",
       "nickname": "Your nickname",
       "nicknamePlaceholder": "e.g. Alex",
       "roomCode": "Room code",
       "serverUrl": "Connection address",
-      "serverPlaceholder": "ws://127.0.0.1:8080/ws",
+      "serverPlaceholder": "http://host:port/ or ws://host:port/ws",
       "create": "Create room (I'm the host)",
       "join": "Join room",
       "leave": "Leave room",
@@ -3471,7 +3471,7 @@ const I18N = {
         "roomClosedByYou": "Room closed.",
         "connectionLost": "The connection to the host service was lost.",
         "inGame": "The host is in a game — wait for them to open a new room.",
-        "badServer": "The connection address must start with ws:// or wss://.",
+        "badServer": "Enter the page link shared by the host (http:// or https://), or a ws:// / wss:// address.",
         "versionMismatch": "Error! Your version number does not match the host's!",
         "kicked": "The host removed you from the room.",
         "reconnectExpired": "Reconnect timed out; returned to lobby. An AI takes over your hand during a game."
@@ -3906,7 +3906,7 @@ const I18N = {
       "updateCurrent": "You're up to date (v{version})",
       "updateAvailable": "New version available: v{version}",
       "updateError": "Couldn't check for updates right now. Please try again later.",
-      "updateDownload": "Get the update"
+      "updateDownload": "Update now"
     },
     "hotseat": {
       "eyebrow": "HOTSEAT",
@@ -4252,12 +4252,12 @@ const I18N = {
       "protocol": "内部通信：HTTP（ページ）+ WebSocket（ルーム）· TCP",
       "timerHint": "オンラインの思考制限：カードを出す・ドロー後の選択は 30 秒、色指定は 12 秒。時間切れで自動的にプレイ・ドロー・色選択を行います。+4 チャレンジと 7 の交換相手選択も 30 秒で、時間切れは不チャレンジまたは自動選択になります。",
       "hostOnlyHint": "ルームを作るには Solstice LAN Host を起動してこのゲームの HTML を読み込み、表示されるアドレスからページを開いてください。",
-      "joinManualHint": "ホストからアドレスとルームコードを受け取り、下の手動接続からも参加できます。",
+      "joinManualHint": "ホストがページ URL とルーム番号を共有します。ローカルのファイルから開いた場合でも、ホストのページ URL（または ws:// アドレス）を貼り付ければ /ws を自動で見つけます。",
       "nickname": "ニックネーム",
       "nicknamePlaceholder": "例：あおい",
       "roomCode": "ルームコード",
       "serverUrl": "接続先",
-      "serverPlaceholder": "ws://127.0.0.1:8080/ws",
+      "serverPlaceholder": "http://ホスト:ポート/ または ws://ホスト:ポート/ws",
       "create": "ルームを作成（ホスト）",
       "join": "ルームに参加",
       "leave": "ルームを出る",
@@ -4294,7 +4294,7 @@ const I18N = {
         "roomClosedByYou": "ルームを閉じました。",
         "connectionLost": "ホストサービスとの接続が切れました。",
         "inGame": "ホストが対戦中です。新しいルームが開かれるまでお待ちください。",
-        "badServer": "接続先は ws:// または wss:// で始まる必要があります。",
+        "badServer": "ホストが共有したページ URL（http:// または https://）、または ws:// / wss:// のアドレスを入力してください。",
         "versionMismatch": "エラー！ホストのバージョン番号と一致しません！",
         "kicked": "ホストによりルームから外されました。",
         "reconnectExpired": "再接続がタイムアウトしたためロビーへ戻りました。対戦中だった場合は AI が手札を引き継ぎます。"
@@ -4729,7 +4729,7 @@ const I18N = {
       "updateCurrent": "最新版です（v{version}）",
       "updateAvailable": "新しい版があります：v{version}",
       "updateError": "現在アップデートを確認できません。しばらくしてから再度お試しください。",
-      "updateDownload": "ダウンロードへ"
+      "updateDownload": "今すぐ更新"
     },
     "hotseat": {
       "eyebrow": "HOTSEAT · ホットシート",
@@ -8223,42 +8223,40 @@ const UPDATE_MANIFEST_MIRRORS = [
   "https://raw.githubusercontent.com/Okbackv/Solstice-UNO/main/version.json"
 ];
 const UPDATE_RELEASES_URL = "https://github.com/Okbackv/Solstice-UNO/releases/latest";
+const UPDATE_DOWNLOAD_BASE = "https://github.com/Okbackv/Solstice-UNO/releases/download/";
 const UPDATE_TIMEOUT_MS = 12000;
-let newsUpdateState = { status: "idle", latest: "", url: "" };
+let newsUpdateState = { status: "idle", latest: "", url: "", downloadUrl: "" };
 let autoUpdateBootStarted = false, autoUpdatePending = false, autoUpdatePromptShown = false, autoUpdatePromptTimer = null;
 const NEWS_ITEMS = [
   {
-    "version": "1.12.0",
+    "version": "1.12.1",
     "date": "2026-12-27",
     "title": {
-      "zh": "Skylight 晴空新装 · v1.12.0 正式版",
-      "en": "Skylight — a brighter new look · v1.12.0",
-      "ja": "Skylight 晴れ空の新装 · v1.12.0 正式版"
+      "zh": "重制联机方式 · 立即更新直达下载",
+      "en": "Reworked LAN connections · Update now downloads directly",
+      "ja": "LAN 接続を刷新 · 「今すぐ更新」で直接ダウンロード"
     },
     "items": {
       "zh": [
-        "全新 Skylight 晴空界面：大厅、牌桌、手牌、设置、规则书与各类弹窗全面换装。以晴空蓝、玻璃白与暖阳黄重绘标题插画、卡面、牌背、功能图标与布局，并重新适配手机和窄屏。",
-        "BGM / AUTHOR 署名改为顶栏中的玻璃胶囊与对局菜单底部的固定署名区，不再作为悬浮层遮挡操作；音乐与作者信息继续使用彩色渐变字。",
-        "修复抽牌堆不足时的处罚记录：+2 / +4、叠加惩罚、质疑与漏喊 UNO 现在按实际抽到的张数显示，不再写死为 2 或 4 张，也不会在牌堆抽空时误报抽到了牌；三语提示同步更新。",
-        "修复手牌很多或叠加受罚后手牌可能溢出牌桌的问题：手牌间距会按可用宽度收紧，空间不足时自动切换为密集排列，仍可正常选中与出牌。",
-        "修复非联机 / AI 座位误显示延迟徽标的问题；快速调试模式不再写入或清除玩家存档、也不改动本地战绩。规则书、三项特色功能、热座同屏、手柄与联机功能全部保留。",
-        "更新检查改为自动：每次打开游戏都会在后台检查一次最新版本；发现新版本时自动弹出更新公告窗口并显示「前往下载」，不会自动下载或执行文件。未发现更新或离线时不会打扰游戏；公告中的手动检查仍可再次使用。"
+        "重制联机方式：房主程序现在会自动识别浏览器访问时使用的公网域名、协议（http / https）与端口，也能读取反向代理 / 隧道转发的标准地址头。无论本机、同一 Wi-Fi 还是通过内网穿透访问，分享与复制出来的网页地址和 WS 地址都会跟随实际访问入口，不再固定写成局域网 IP。",
+        "游戏邀请链接会优先使用房主程序识别到的公开地址，否则使用当前页面的访问地址；房主页面停留在本机时，只要收到一次转发访问，等待房间会自动刷新邀请链接。房主程序地址栏的「复制网页地址 / 复制 WS 地址」与下方清单同步更新，「打开房主页面」在有公开地址时也会直接打开它。",
+        "手动加入不再只认 ws://：朋友即使打开的是本地 HTML，也可以在「连接地址」直接粘贴房主分享的网页链接（http:// 或 https://），或输入 ws:// / wss://、甚至不带协议的主机名；游戏会自动转换协议、补上 /ws 入口并连接。房主程序另支持启动参数 --public-url 或环境变量 SOLSTICE_PUBLIC_URL 预先指定转发地址。",
+        "检查更新后的按钮改为「立即更新」：无论自动弹窗还是手动检查，点击后都直接打开对应版本 Release 附件（游戏 HTML）的下载链接，由浏览器直接发起文件下载，不再先跳到 GitHub 的 Release 页面或仓库。房主程序的检查更新同样改为直接打开发布包里对应版本的房主程序下载链接。",
+        "版本配合：游戏升级到 v1.12.1，房主程序升级到 v1.6.2。所有玩家与房主请一起更新到新版本；旧版 v1.12.0 页面仍可连接新版房主，但不包含本次的手动网页地址转换、邀请地址自动刷新与立即更新直达下载。本版只重制联机接入与更新下载，Skylight 界面、规则、特色功能、热座、手柄、聊天与断线重连全部保留。"
       ],
       "en": [
-        "A brand-new Skylight look: the lobby, table, hand, Settings, rulebook and dialogs have been restyled. Sunny blue, glass white and warm yellow now drive the hero illustration, card faces, card backs, icons and layout, with a fresh pass for phones and narrow screens.",
-        "BGM / AUTHOR credits now sit in a glass capsule in the top bar and in a fixed credit block at the bottom of the game menu instead of floating over controls; the colourful gradient lettering remains.",
-        "Fixed penalty records when the draw pile runs short: +2 / +4, stacking penalties, challenges and missed UNO calls now report the number of cards actually drawn instead of hard-coded 2s or 4s, and no longer claim a full draw when the piles are empty. All three languages were updated.",
-        "Fixed large hands overflowing the table after heavy stack penalties: card spacing now tightens to the available width and switches to a dense layout when needed; cards can still be selected and played normally.",
-        "Latency badges no longer appear on solo AI seats or other non-network players. Debug fast mode no longer writes or clears player saves or changes local stats. The rulebook, all three special features, hotseat, gamepad support and LAN play are retained.",
-        "Update checks are now automatic: each time the game opens it checks once in the background for the latest release. When a newer version exists, the update-notes window pops up automatically with a Get the update button; nothing is downloaded or executed without your click. No update or an offline connection causes no interruption, and the manual check in the notes window remains available."
+        "LAN connections reworked: Solstice LAN Host now detects the public hostname, scheme (http / https) and port used by incoming browser requests, and reads the standard forwarding headers set by reverse proxies and tunnels. Whether players connect on this PC, on the same Wi-Fi or through a tunnel, the shared page URL and WS URL follow the actual entry point instead of always using a LAN IP.",
+        "The game’s invite link prefers the public address learned by the host, and otherwise uses the current page origin. If the host page stays on localhost, the waiting room refreshes its invite link as soon as a forwarded request arrives. The host window’s Copy page / Copy WS buttons and address list update with it, and Open host page prefers the public address once one is known.",
+        "Manual join no longer requires a raw ws:// address: friends opening a local HTML file can paste the host’s page link (http:// or https://), a ws:// or wss:// address, or even a bare host without a scheme. The game converts the scheme, adds the /ws endpoint when needed and connects. The host also accepts --public-url or the SOLSTICE_PUBLIC_URL environment variable to supply a forwarding address in advance.",
+        "The update button is now Update now: from both the automatic popup and a manual check, it opens the release asset (game HTML) download link for that version directly, so the browser starts the file download instead of first opening the GitHub release or repository page. The host’s own Check for updates likewise opens the matching host executable asset directly.",
+        "Version pairing: the game is now v1.12.1 and Solstice LAN Host is v1.6.2. Players and the host should update together; an older v1.12.0 page can still connect to the new host but does not include the new page-link conversion for manual joins, automatic invite refresh or direct Update now downloads. This release only reworks connection entry points and update downloads; the Skylight interface, rules, special features, hotseat, gamepad, chat and reconnection are unchanged."
       ],
       "ja": [
-        "Skylight の新しい見た目：ロビー、牌卓、手札、設定、ルールブック、各ダイアログを全面的に刷新しました。晴れ空の青、ガラス白、太陽の黄でキービジュアル、カード表・裏、アイコン、レイアウトを描き直し、スマートフォンと狭い画面にもあらためて対応しています。",
-        "BGM / AUTHOR のクレジットをトップバーのガラスカプセルと対局メニュー下部の固定領域に移動し、操作を覆うフロート表示をやめました。カラフルなグラデーション文字はそのままです。",
-        "山札が不足したときのペナルティ記録を修正しました。+2 / +4、積み重ねペナルティ、チャレンジ、UNO の宣言漏れは、固定の 2 枚・4 枚ではなく実際に引いた枚数を表示し、山札が空のときに引いたと誤表示しなくなります。3 言語の文言も更新しました。",
-        "手札が大量にあるときや積み重ねペナルティのあとに牌卓からはみ出す問題を修正しました。手札の間隔が利用可能な幅に合わせて縮まり、必要な場合は自動で密集表示に切り替わります。選択とプレイは従来どおり可能です。",
-        "ソロの AI 席やネットワーク以外の席に遅延バッジが表示される問題を修正しました。デバッグ用の高速モードはプレイヤーのセーブを書き込んだり消去したりせず、戦績も変更しません。ルールブック、3 つの特殊ルール、ホットシート、ゲームパッド、LAN 対戦はすべて維持されています。",
-        "アップデート確認を自動化しました。ゲームを開くたびに最新版をバックグラウンドで 1 回確認し、新しい版があれば更新情報ウィンドウを自動で表示して「ダウンロードへ」ボタンを出します。クリックしない限りダウンロードや実行は行いません。最新版の場合やオフライン時はプレイを邪魔せず、更新情報内の手動確認も引き続き使えます。"
+        "LAN 接続方式を刷新：ソラスティス LAN ホストは、ブラウザーからのアクセスに使われた公開ホスト名、スキーム（http / https）、ポートを自動で認識し、リバースプロキシやトンネルが付ける標準の転送ヘッダーも読み取ります。同じ PC、同じ Wi-Fi、内網貫通のどれで接続しても、共有するページ URL と WS URL は実際の入口に追従し、LAN の IP に固定されなくなりました。",
+        "ゲームの招待リンクは、ホストが認識した公開アドレスを優先し、なければ現在のページのオリジンを使います。ホストページを localhost のまま開いていても、転送経由のアクセスが一度届けば待機ルームの招待リンクが自動で更新されます。ホスト画面の「ページ URL をコピー / WS をコピー」と一覧も連動し、「ホストページを開く」も公開アドレスが分かっていればそちらを開きます。",
+        "手動参加は ws:// だけに限らなくなりました。ローカルの HTML を開いた友達でも、ホストが共有したページ URL（http:// または https://）、ws:// / wss://、さらにはスキームなしのホスト名を「接続先」に貼り付けられます。ゲームがスキームを変換し、必要なら /ws を補って接続します。ホストは起動引数 --public-url または環境変数 SOLSTICE_PUBLIC_URL で転送先を事前指定することもできます。",
+        "アップデート確認後のボタンは「今すぐ更新」になりました。自動ポップアップでも手動確認でも、押すとそのバージョンの Release 添付ファイル（ゲーム HTML）のダウンロードリンクを直接開き、GitHub の Release ページやリポジトリを経由せずにブラウザーがファイルのダウンロードを開始します。ホスト本体のアップデート確認も、対応するホスト実行ファイルの添付リンクを直接開くようになりました。",
+        "バージョンの組み合わせ：ゲームは v1.12.1、ソラスティス LAN ホストは v1.6.2 です。プレイヤーとホストは揃えて更新してください。旧 v1.12.0 のページも新しいホストに接続できますが、手動参加でのページ URL 変換、招待リンクの自動更新、直接ダウンロード付きの「今すぐ更新」は含まれません。今回は接続の入口とアップデートのダウンロードだけを刷新し、Skylight の画面、ルール、特殊機能、ホットシート、ゲームパッド、チャット、再接続はすべて維持しています。"
       ]
     }
   }
@@ -8295,6 +8293,17 @@ function compareAppVersions(a, b) {
   }
   return 0;
 }
+function updateDirectDownloadUrl(tag, assetName) {
+  const cleanTag = String(tag || "").replace(/^v/i, "").trim();
+  const cleanAsset = String(assetName || "").trim();
+  if (!/^\d+(?:\.\d+)*(?:[-+][0-9A-Za-z.-]+)?$/.test(cleanTag)) return "";
+  if (cleanAsset && !/^[0-9A-Za-z._-]+$/.test(cleanAsset)) return "";
+  const asset = cleanAsset || ("Solstice.UNO.v" + cleanTag + ".html");
+  return UPDATE_DOWNLOAD_BASE + encodeURIComponent("v" + cleanTag) + "/" + encodeURIComponent(asset);
+}
+function isReleaseDownloadUrl(url) {
+  return typeof url === "string" && /^https:\/\/github\.com\/Okbackv\/Solstice-UNO\/releases\/download\/[^/\s]+\/[^/\s]+$/.test(url);
+}
 function newsUpdateStatusText() {
   const st = newsUpdateState || { status: "idle" };
   if (st.status === "checking") return t("news.updateChecking");
@@ -8306,9 +8315,9 @@ function newsUpdateStatusText() {
 function newsUpdateBarHTML() {
   const st = newsUpdateState || { status: "idle" };
   const busy = st.status === "checking";
-  const available = st.status === "available" && /^https:\/\/github\.com\/Okbackv\/Solstice-UNO\/releases(?:\/|$)/.test(String(st.url || ""));
-  const linkUrl = available ? st.url : UPDATE_RELEASES_URL;
-  return '<div class="news-update-bar"><div class="news-update-copy"><span class="news-update-label">' + escHTML(t("news.updateLabel")) + '</span><span class="news-update-status" id="newsUpdateStatus" role="status" aria-live="polite">' + escHTML(newsUpdateStatusText()) + '</span></div><div class="news-update-actions"><button type="button" class="btn btn-ghost btn-sm" id="btnNewsUpdate" data-action="check-update"' + (busy ? ' disabled aria-busy="true"' : "") + '><span>' + escHTML(t(busy ? "news.updateCheckingAction" : "news.updateAction")) + '</span></button><a class="btn btn-primary btn-sm news-update-link" id="newsUpdateLink" href="' + escHTML(linkUrl) + '" target="_blank" rel="noopener noreferrer"' + (available ? "" : " hidden") + '>' + escHTML(t("news.updateDownload")) + ' ↗</a></div></div>';
+  const available = st.status === "available" && isReleaseDownloadUrl(st.downloadUrl);
+  const linkUrl = available ? st.downloadUrl : UPDATE_RELEASES_URL;
+  return '<div class="news-update-bar"><div class="news-update-copy"><span class="news-update-label">' + escHTML(t("news.updateLabel")) + '</span><span class="news-update-status" id="newsUpdateStatus" role="status" aria-live="polite">' + escHTML(newsUpdateStatusText()) + '</span></div><div class="news-update-actions"><button type="button" class="btn btn-ghost btn-sm" id="btnNewsUpdate" data-action="check-update"' + (busy ? ' disabled aria-busy="true"' : "") + '><span>' + escHTML(t(busy ? "news.updateCheckingAction" : "news.updateAction")) + '</span></button><a class="btn btn-primary btn-sm news-update-link" id="newsUpdateLink" href="' + escHTML(linkUrl) + '" target="_blank" rel="noopener noreferrer"' + (available ? "" : " hidden") + '>' + escHTML(t("news.updateDownload")) + '</a></div></div>';
 }
 function refreshNewsUpdateBar() {
   if (!hasModal("modal-news")) return;
@@ -8355,11 +8364,12 @@ function checkSolsticeUpdatesOnBoot() {
 async function checkSolsticeUpdates(opts) {
   opts = opts || {};
   if (newsUpdateState && newsUpdateState.status === "checking") return;
-  newsUpdateState = { status: "checking", latest: "", url: "" };
+  newsUpdateState = { status: "checking", latest: "", url: "", downloadUrl: "" };
   refreshNewsUpdateBar();
   try {
     let tag = "";
     let releaseUrl = UPDATE_RELEASES_URL;
+    let downloadUrl = "";
     let lastError = null;
     try {
       const data = await fetchUpdateJson(UPDATE_LATEST_RELEASE_API, { "Accept": "application/vnd.github+json" }, UPDATE_TIMEOUT_MS);
@@ -8367,6 +8377,9 @@ async function checkSolsticeUpdates(opts) {
       if (!/^\d+(?:\.\d+)*(?:[-+][0-9A-Za-z.-]+)?$/.test(candidate)) throw new Error("Invalid release tag");
       tag = candidate;
       releaseUrl = (data && typeof data.html_url === "string" && /^https:\/\/github\.com\/Okbackv\/Solstice-UNO\/releases(?:\/|$)/.test(data.html_url)) ? data.html_url : UPDATE_RELEASES_URL;
+      const assets = (data && Array.isArray(data.assets)) ? data.assets : [];
+      const htmlAsset = assets.find(function (a) { return a && /^Solstice\.UNO\.v.+\.html$/i.test(String(a.name || "")) && isReleaseDownloadUrl(a.browser_download_url); });
+      downloadUrl = htmlAsset ? htmlAsset.browser_download_url : updateDirectDownloadUrl(candidate, "");
     } catch (apiErr) {
       lastError = apiErr;
     }
@@ -8380,6 +8393,8 @@ async function checkSolsticeUpdates(opts) {
           if (!/^\d+(?:\.\d+)*(?:[-+][0-9A-Za-z.-]+)?$/.test(candidate)) throw new Error("Invalid manifest tag");
           tag = candidate;
           releaseUrl = UPDATE_RELEASES_URL;
+          const assetName = (data && data.game && typeof data.game.releaseAsset === "string" && /\.html$/i.test(data.game.releaseAsset)) ? data.game.releaseAsset : "";
+          downloadUrl = updateDirectDownloadUrl(candidate, assetName);
           lastError = null;
           break;
         } catch (mirrorErr) {
@@ -8388,10 +8403,10 @@ async function checkSolsticeUpdates(opts) {
       }
     }
     if (!tag) throw lastError || new Error("Update check failed");
-    if (compareAppVersions(tag, APP_VERSION) > 0) newsUpdateState = { status: "available", latest: tag, url: releaseUrl };
-    else newsUpdateState = { status: "latest", latest: tag, url: releaseUrl };
+    if (compareAppVersions(tag, APP_VERSION) > 0) newsUpdateState = { status: "available", latest: tag, url: releaseUrl, downloadUrl: downloadUrl };
+    else newsUpdateState = { status: "latest", latest: tag, url: releaseUrl, downloadUrl: "" };
   } catch (err) {
-    newsUpdateState = { status: "error", latest: "", url: "" };
+    newsUpdateState = { status: "error", latest: "", url: "", downloadUrl: "" };
     try { console.warn("Solstice update check failed:", err); } catch (e) { /* ignore */ }
   }
   refreshNewsUpdateBar();
@@ -9654,6 +9669,10 @@ function setupDebug() {
     APP_VERSION: APP_VERSION,
     getNewsUpdateState: function () { return Object.assign({}, newsUpdateState); },
     checkSolsticeUpdates: checkSolsticeUpdates,
+    lanManualServerToWs: lanManualServerToWs,
+    lanInviteBase: lanInviteBase,
+    lanInviteUrl: lanInviteUrl,
+    lanWsUrlFromConfig: lanWsUrlFromConfig,
     Gamepad: Gamepad,
     hotseatLocked: hotseatLocked,
     hotseatActorSeat: hotseatActorSeat,
@@ -10088,9 +10107,53 @@ function lanWsUrlFromConfig(cfg) {
   const proto = location.protocol === "https:" ? "wss://" : "ws://";
   return proto + location.host + ((cfg && cfg.wsPath) || "/ws");
 }
+function lanIsLoopbackHost(hostname) {
+  const h = String(hostname || "").toLowerCase().replace(/^\[|\]$/g, "");
+  return h === "localhost" || /\.localhost$/.test(h) || h === "::1" || /^127\./.test(h);
+}
+function lanInviteBase(l) {
+  const cfg = l && l.config;
+  if (cfg && typeof cfg.publicUrl === "string" && /^https?:\/\/[^\s]+$/i.test(cfg.publicUrl)) {
+    return cfg.publicUrl.replace(/\/?$/, "/");
+  }
+  if ((location.protocol === "http:" || location.protocol === "https:") && !lanIsLoopbackHost(location.hostname)) {
+    return location.origin + "/";
+  }
+  if (cfg && typeof cfg.lanUrl === "string" && /^https?:\/\/[^\s]+$/i.test(cfg.lanUrl)) {
+    return cfg.lanUrl.replace(/\/?$/, "/");
+  }
+  if (location.protocol === "http:" || location.protocol === "https:") return location.origin + "/";
+  return "";
+}
 function lanInviteUrl(l) {
-  return l.inviteUrl || (l.config && l.config.lanUrl) ||
-    (location.protocol === "http:" || location.protocol === "https:" ? location.origin + "/" : "");
+  return l.inviteUrl || lanInviteBase(l);
+}
+// Accept a page URL (http/https) or a WebSocket URL (ws/wss), with or without a scheme.
+// Page links are converted to their matching ws/wss endpoint; a missing /ws suffix is added.
+function lanManualServerToWs(raw) {
+  let value = String(raw || "").trim();
+  if (!value || /\s/.test(value)) return "";
+  if (!/^[a-z][a-z0-9+.-]*:\/\//i.test(value)) {
+    if (/^[A-Za-z0-9.\-\[\]:]+(?:\/.*)?$/.test(value)) value = "ws://" + value;
+    else return "";
+  }
+  let u;
+  try { u = new URL(value); } catch (err) { return ""; }
+  const scheme = u.protocol.toLowerCase();
+  if (scheme !== "ws:" && scheme !== "wss:" && scheme !== "http:" && scheme !== "https:") return "";
+  if (!u.host) return "";
+  const pathName = u.pathname || "/";
+  const trailingSlash = /\/$/.test(pathName);
+  let wsPath;
+  if ((scheme === "ws:" || scheme === "wss:") && /(^|\/)ws\/?$/i.test(pathName)) {
+    wsPath = pathName.replace(/\/+$/, "");
+  } else {
+    let prefix = pathName.replace(/\/+$/, "");
+    // A final path segment with a file extension (index.html, game.htm) is a page, not a directory.
+    if (!trailingSlash && /\.[^\/]+$/.test(prefix)) prefix = prefix.replace(/\/[^\/]*$/, "");
+    wsPath = (prefix === "" || prefix === "/" ? "" : prefix) + "/ws";
+  }
+  return (scheme === "https:" || scheme === "wss:" ? "wss://" : "ws://") + u.host + (wsPath || "/ws");
 }
 function normalizeLatency(ms) {
   const n = Number(ms);
@@ -10565,6 +10628,33 @@ const Lan = {
       }
       if (hasModal("modal-lan")) renderLanCard();
     }).catch(function () { l.detected = false; });
+    if (!this._configPoll) {
+      const self = this;
+      this._configPoll = setInterval(function () {
+        const cur = lanState();
+        if (!cur.sessionActive || cur.role !== "host" || !hasModal("modal-lan")) return;
+        if (document.visibilityState && document.visibilityState === "hidden") return;
+        self.refreshConfig();
+      }, 2500);
+    }
+  },
+  refreshConfig: function () {
+    if (location.protocol !== "http:" && location.protocol !== "https:") return;
+    fetch("/api/config", { cache: "no-store" }).then(function (r) {
+      if (!r.ok) return null;
+      return r.json();
+    }).then(function (cfg) {
+      if (!cfg || cfg.app !== "solstice-lan") return;
+      const l = lanState();
+      const oldInvite = l.inviteUrl;
+      l.detected = true;
+      l.config = cfg;
+      if (!l.room) l.room = cfg.room;
+      if (!l.roomDraft) l.roomDraft = cfg.room;
+      if (!l.manualServer) l.manualServer = lanWsUrlFromConfig(cfg);
+      if (l.sessionActive && l.role === "host") l.inviteUrl = lanInviteBase(l);
+      if (hasModal("modal-lan") && l.sessionActive && l.role === "host" && oldInvite !== l.inviteUrl) renderLanCard();
+    }).catch(function () { /* config polling is best-effort */ });
   },
   hasSession: function () {
     const l = lanState();
@@ -10737,9 +10827,10 @@ const Lan = {
       url = lanWsUrlFromConfig(l.config);
       room = String(l.config.room || l.room || "").trim().toUpperCase();
     } else {
-      url = String(l.manualServer || "").trim();
+      url = lanManualServerToWs(l.manualServer);
       room = String(l.roomDraft || "").trim().toUpperCase();
-      if (!/^wss?:\/\/[^\s]+$/i.test(url)) { l.error = "badServer"; playSfx("error"); renderLanCard(); return; }
+      if (!url) { l.error = "badServer"; playSfx("error"); renderLanCard(); return; }
+      l.manualServer = url;
       if (!/^[A-Z0-9]{3,8}$/.test(room)) { l.error = "roomNotFound"; playSfx("error"); renderLanCard(); return; }
     }
     l.nickname = name;
@@ -11008,8 +11099,7 @@ const Lan = {
         l.pause = null;
         l.remoteWaiting = [];
         l.resumeToken = "";
-        l.inviteUrl = (l.config && l.config.lanUrl) ? l.config.lanUrl :
-          (location.protocol === "http:" || location.protocol === "https:" ? location.origin + "/" : "");
+        l.inviteUrl = lanInviteBase(l);
         Chat.reset();
         renderLanCard();
         break;

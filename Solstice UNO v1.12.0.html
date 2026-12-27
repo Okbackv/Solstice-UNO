@@ -9,9 +9,9 @@
 <meta name="publisher" content="回梦小依 (BackDream)">
 <meta name="copyright" content="Copyright © 回梦小依 (BackDream)">
 <meta name="application-name" content="Solstice UNO · 至日优诺">
-<meta name="version" content="1.11.0">
+<meta name="version" content="1.12.0">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%2360adf2'/%3E%3Crect x='17' y='11' width='30' height='42' rx='6' transform='rotate(-8 32 32)' fill='%23ffffff'/%3E%3Ccircle cx='32' cy='32' r='9' fill='%234b98e2'/%3E%3Cg stroke='%23ffffff' stroke-width='3' stroke-linecap='round'%3E%3Cpath d='M32 16v5M32 43v5M16 32h5M43 32h5'/%3E%3C/g%3E%3C/svg%3E">
-<title>Solstice UNO</title>
+<title>Solstice UNO · 至日优诺 · Skylight</title>
 <style>
 /* ==========================================================================
    SOLSTICE UNO — visual system
@@ -2016,6 +2016,68 @@ html.no-animation .pill--timer.is-urgent{animation:none}
   .fig-special-risk{padding:6px 8px}
 }
 
+
+/* Skylight / clear blue, glass white and sunshine */
+:root{--display:var(--sans);--ink:#14375f;--cream:#14375f;--gold:#1272cf;--gold-2:#166bcd;--muted:#516f91;--line:#dceaf8;--azure:#1177eb;--lift:0 5px 0 #d0e5fa,0 14px 28px #2467a80c;--sky-btn:linear-gradient(170deg,#208bff,#1160df)}
+body{background:#edf7ff;color:#16395d}.bg-art{background:radial-gradient(ellipse at 80% 5%,#d6f3ff,transparent 52%),linear-gradient(#f9fdff,#e5f2ff)}.bg-art>*{display:none}.bg-art:after{content:'';position:absolute;inset:0;background:radial-gradient(#6da5db2b .9px,transparent 1px) 0 0/19px 19px;mask-image:linear-gradient(90deg,black,transparent 65%,black)}
+.topbar{max-width:1410px;gap:12px}.brand{gap:10px}.brand-mark{color:white;border-radius:13px;background:var(--sky-btn);padding:5px;box-shadow:0 3px 0 #105abb;filter:none;transform:rotate(-7deg)}.brand-word{color:#145bb9;font:italic 1000 20px/1 var(--card-font);letter-spacing:-.035em}.brand-copy{gap:3px}.brand-sub{display:none}.brand-copy .app-version{padding:0;height:auto;color:#54779c;background:none;border:0;letter-spacing:.05em;font:700 10px/1.1 var(--sans)}
+.top-actions .icon-btn,.modal-head .icon-btn{border-radius:14px;color:#1961b7;background:#fff;box-shadow:0 3px 0 #ccdef5;border:1px solid #deecfa}.top-actions .icon-btn:hover,.modal-head .icon-btn:hover{color:white;background:#1d80f6;box-shadow:0 3px 0 #155dc4}
+/* The credit occupies layout space, never a fixed overlay. */
+#bgmNowPlaying,.music-credit{position:static;display:grid;grid-template-columns:auto auto;align-items:center;column-gap:9px;max-width:none;opacity:1;z-index:auto;padding:5px 15px;border-radius:16px;background:#ffffffd9;border:1px solid #dcecff;box-shadow:0 2px 0 #bfdaf444;min-width:0}
+#bgmNowPlaying{margin-left:auto;margin-right:6px}#bgmNowPlaying .icon{grid-row:1/3;color:#2388e7;width:22px;height:22px}
+.music-credit{display:flex;flex-wrap:wrap;justify-content:center;margin:12px auto 0;width:fit-content}
+#bgmNowPlaying span,.music-credit span{margin:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font:900 13px/1.45 var(--sans);letter-spacing:.01em;background:linear-gradient(100deg,#df425f 2%,#de7721 23%,#019b85 46%,#0979d9 70%,#8d49ce 96%);color:transparent;-webkit-text-fill-color:transparent;background-clip:text;-webkit-background-clip:text}
+#bgmNowPlaying .bgm-now-artist,.music-credit span+span{font-size:11px;background-image:linear-gradient(95deg,#026ecb,#008c94 34%,#ab56bf 68%,#db3863)}
+@media(forced-colors:active){#bgmNowPlaying span,.music-credit span{-webkit-text-fill-color:CanvasText}}
+/* Lobby */
+.lobby{align-items:flex-start;padding-top:6px}.lobby-inner{max-width:1346px;gap:20px}.lobby-hero{position:relative;isolation:isolate;display:grid;grid-template-columns:55% 45%;align-items:stretch;gap:0;min-height:0;border-radius:30px;overflow:hidden;background:radial-gradient(ellipse at 86% 66%,#99e8ff 1%,transparent 52%),linear-gradient(112deg,#1262e3 3%,#1186fa 45%,#44c6ff 92%);box-shadow:var(--lift)}
+.lobby-hero:before{content:'';position:absolute;inset:0;pointer-events:none;background:repeating-conic-gradient(from 7deg at 76% 49%,#ffffff12 0 8deg,transparent 8deg 22deg);mask-image:linear-gradient(90deg,transparent 15%,#000 95%);z-index:-2}
+.sky-scene{position:absolute;width:100%;height:calc(100% - 65px);top:0;left:0;z-index:-1;pointer-events:none}
+.hero-copy{width:auto;min-width:0;max-width:none;margin:0;padding:clamp(24px,2.6vw,38px) 0 clamp(28px,3vw,45px) clamp(27px,4vw,62px);color:white;align-self:center}
+.hero-eyebrow{display:flex;gap:8px;align-items:center;color:white;font-size:13px;letter-spacing:.21em;font-weight:800;margin:0}.hero-eyebrow .icon{width:23px;height:23px;color:#ffed99}.hero-title{display:flex;align-items:baseline;flex-wrap:nowrap;gap:.17em;font-size:min(7.65vw,110px);line-height:1;margin:3px 0 10px;transform:skew(-9deg) rotate(-3deg);transform-origin:left bottom;width:fit-content;filter:drop-shadow(0 .045em 0 #074fbd) drop-shadow(0 .08em .06em #07489c44)}
+.hero-solstice,.hero-uno-oval{font:1000 1em/1.12 var(--card-font);letter-spacing:-.064em;padding:0 .06em 0 0;color:white;background:none;filter:none;text-shadow:none;-webkit-text-stroke:.018em currentColor}
+.hero-uno{height:auto;width:auto;transform:none;background:none;border:none;box-shadow:none;margin:0}.hero-uno-oval{font-size:.62em;color:#ffdf49;letter-spacing:-.05em}
+.hero-kicker{font:750 clamp(15px,1.38vw,21px)/1.5 var(--sans);color:white;margin:2px 0 4px;letter-spacing:.015em}.hero-lede{color:#ebf8ff;font-size:clamp(12px,1.06vw,16px);font-weight:500;line-height:1.5;margin:0 0 21px}
+.hero-actions{display:flex;gap:12px;align-items:stretch;flex-wrap:wrap}.hero-actions .btn{--btn-h:clamp(44px,3.8vw,56px);border:0;border-radius:16px;font-weight:800;font-size:clamp(13px,1.13vw,17px);padding:0 clamp(14px,1.65vw,24px);gap:8px;box-shadow:0 4px 0 #a9d6ff,0 9px 12px #0454b332;background:white;color:#135bbd;transition:transform .18s,box-shadow .18s}.hero-actions .btn .icon{color:inherit;width:1.23em;height:1.23em;stroke-width:2.3}
+#btnStart{background:linear-gradient(#ffec82,#ffd12b);box-shadow:0 4px 0 #f5a319,0 9px 12px #0454b340;color:#173c78;min-width:clamp(118px,12vw,177px);font-size:clamp(16px,1.36vw,20px)}.hero-actions .btn:hover{transform:translateY(-3px);filter:brightness(1.04)}.hero-actions .btn:active{transform:translateY(3px)}.hero-actions .btn:focus-visible,.resume-strip:focus-visible{outline:3px solid white;outline-offset:5px}
+.hero-copy .resume-strip{margin-top:17px;max-width:460px;background:#ffffffed;border:0;padding:8px 14px;border-radius:15px;box-shadow:0 3px 0 #054abc45}.resume-copy small{color:#446f93}
+.hero-art{position:relative;display:block;min-height:0;height:100%;pointer-events:none}.showcase{--cw:clamp(88px,10.8vw,156px);top:49%;left:48%}.showcase-a{transform:translate(-139%,-42%) rotate(-6deg)}.showcase-c{transform:translate(39%,-44%) rotate(7deg)}.showcase-b{transform:translate(-50%,-56%) rotate(6deg)}.showcase .card{filter:drop-shadow(0 12px 9px #0359b84d)}
+.lobby-stats{grid-column:1/-1;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));align-items:center;justify-content:center;max-width:none;margin:0;padding:0;background:#fff;min-height:66px}
+.lobby-stat,.lobby-stat:first-child{display:flex;gap:16px;align-items:center;justify-content:center;padding:0 10px;min-width:0}.lobby-stat dt{display:flex;align-items:center;gap:9px;color:#476786;font:650 13px/1.3 var(--sans);letter-spacing:0;text-transform:none;white-space:normal}.lobby-stat dt .icon{color:#1683ed;width:21px;height:21px}.lobby-stat:nth-child(2) .icon{color:#ed9d04}.lobby-stat:nth-child(3) .icon{color:#00a698}.lobby-stat:nth-child(4) .icon{color:#9364e7}.lobby-stat dd,.lobby-stat dd.is-empty{font:850 22px/1.2 var(--sans);color:#143e78;margin:0}
+/* Table preferences */
+.prefs-panel.glass{background:white;border-radius:24px;box-shadow:var(--lift);display:flex;flex-direction:column;align-items:stretch;gap:18px;padding:22px 28px;backdrop-filter:none}
+.prefs-head{flex-direction:row;justify-content:space-between;align-items:center;gap:10px}.prefs-title-wrap{flex-direction:row;gap:10px;align-items:center;flex-shrink:0}.prefs-head h2{font:850 20px/1.3 var(--sans);color:#163c70;letter-spacing:0}.pref-emblem{display:grid;place-items:center;width:33px;height:33px;border-radius:10px;background:#e3f3ff;color:#0b79eb}.pref-note{font-size:13px;color:#55708f;max-width:none}
+.prefs-grid,.prefs-grid.is-four{grid-template-columns:repeat(2,minmax(0,1fr));gap:15px 28px}.prefs-grid:not(.is-four) .pref-group:last-child{grid-column:1/-1}.pref-label{display:flex;align-items:center;gap:6px;font-size:13px;letter-spacing:.02em;text-transform:none;color:#335278}.pref-label .icon{width:16px;height:16px;color:#267fe1;stroke-width:2}.pref-group{gap:7px}.prefs-grid .seg{padding:4px;border:0;gap:4px;background:#edf5ff;border-radius:15px}.prefs-grid .seg-btn{font-size:14px;min-height:48px;white-space:normal;padding:7px 5px;color:#496a91;border-radius:12px;font-weight:700}.prefs-grid .seg-btn small{font-size:11px;line-height:1.2}.seg-btn.is-active,.seg-btn.is-active:hover,.prefs-grid .seg-btn.is-active,.btn-primary,.btn-primary:hover{color:#fff;background:var(--sky-btn);box-shadow:0 3px 7px #106acf36,inset 0 1px 1px #ffffff40}.prefs-grid .seg-btn.is-active small{color:white;opacity:.95}
+.lobby-features{padding-top:14px;gap:11px 22px;border-top:1px solid #e1ecfa}.lobby-features-title{font-size:14px;color:#1b467a}.feature-chips{gap:10px}.lobby-features .feature-chip{padding:8px 12px;font-size:12.5px;border-radius:12px;background:#f3f8ff;color:#34567a;border-color:#dbeafa}.lobby-features .feature-chip.is-on{color:#0959bd;background:#e1efff;border-color:#78b7ff}.lobby-features .feature-chip-dot{width:18px;height:11px;background:#a4bad2;border-radius:20px;position:relative;box-shadow:none}.lobby-features .feature-chip-dot:before{content:'';position:absolute;width:7px;height:7px;border-radius:50%;background:white;top:2px;left:2px}.lobby-features .is-on .feature-chip-dot{background:#0b7ef9}.lobby-features .is-on .feature-chip-dot:before{left:9px}.lobby-features .feature-risk{font-size:11.5px;color:#886344}.lobby-foot{color:#4c7299}
+/* Deck: translucent wave layers around a white enamel medallion. */
+.card--blue{--face-hi:#28bbff;--face:#0879f8;--face-lo:#1252cf;--print:#1166e6}
+.card--red{--face-hi:#ff8266;--face:#fa3552;--face-lo:#d81950;--print:#e91c44}
+.card--green{--face-hi:#30e6b7;--face:#00b686;--face-lo:#00856d;--print:#008966}
+.card--yellow{--face-hi:#fff288;--face:#ffce22;--face-lo:#f7a00a;--print:#bf6b00;--glyph:#744000}
+.card--wild,.card--wild4{--face-hi:#6555c6;--face:#303789;--face-lo:#112257;--print:#182767}
+.card{border-radius:calc(var(--cw,112px)*.125);box-shadow:0 3px 0 #bad4f5,0 8px 16px #09347f38}.card .card-face{box-shadow:inset 0 0 0 .31em white,inset 0 -.5em .2em #0b265323;background:linear-gradient(155deg,var(--face-hi),var(--face) 42%,var(--face-lo))}
+.card-edge{inset:.32em;border-radius:.94em;overflow:hidden;background:radial-gradient(ellipse 135% 80% at 2% -18%,#fff3 0 63%,transparent 64%),radial-gradient(ellipse 130% 61% at 109% 116%,#fff3 0 68%,transparent 69%),linear-gradient(130deg,transparent 42%,#ffffff1c 42% 51%,transparent 51% 56%,#fff2 56% 59%,transparent 59%)}
+.card-edge:before,.card-edge:after{content:'';position:absolute;top:7%;right:12%;width:.92em;height:1.28em;background:#ffffffe8;clip-path:polygon(50% 0,63% 36%,100% 50%,63% 63%,50% 100%,37% 63%,0 50%,37% 36%)}.card-edge:after{top:auto;right:auto;bottom:7%;left:12%}
+.card .card-oval{width:74%;height:57%;left:13%;top:21.5%;border-radius:50%;transform:rotate(27deg);border:none;background:linear-gradient(135deg,#fff 50%,#ecf5ff);box-shadow:0 0 0 .21em #fff5,0 .34em 0 #10287225;color:var(--print)}.card .oval-glyph{transform:rotate(-27deg)}
+.card .glyph-number,.card .glyph-draw{font-family:var(--card-font);font-weight:1000;letter-spacing:-.065em;line-height:1;text-shadow:none;-webkit-text-stroke:.02em currentColor;padding-right:.06em}.card .glyph-number{font-size:5.9em}.card .glyph-draw{font-size:4.05em}.card .glyph-number.is-underlined{text-underline-offset:.01em}.card .glyph-svg{filter:none}.oval-glyph .glyph-svg{width:5.25em;height:5.25em}.card-corner{width:1.42em;height:1.3em;font-size:1.95em;text-shadow:none}.card-corner.tl{top:.27em;left:.21em}.card-corner.br{bottom:.27em;right:.21em}.card-corner .glyph-svg{width:1.15em;height:1.15em}.card-corner .corner-plus4{color:white}.card .wild-emblem{width:6.15em;height:6.15em}.wild-emblem:before{transform:rotate(-20deg)}.wild-emblem b{background:#202b6a;color:#fff}
+.card-back,.draw-layer.card-back{border:0;background:repeating-linear-gradient(135deg,#ffffff12 0 3%,transparent 3% 10%),linear-gradient(145deg,#19b8ff,#046ee9 55%,#1344b2);box-shadow:inset 0 0 0 3px white,0 3px 0 #a7c7ed,0 7px 12px #0e4da13b}.card-back::before{display:none}.back-ornament{inset:4%;width:92%;height:92%;opacity:1}.back-ornament svg{width:100%;height:100%}.mini-card .card-back{border:1px solid white}
+/* Table and dialogs */
+.arena.glass{border:3px solid white;box-shadow:var(--lift);border-radius:27px}.arena-decor{background:radial-gradient(ellipse at 50% 43%,#e9fbff 0,#a4e2ff 48%,#55bbff 83%,#2695fb);overflow:hidden}
+.arena-decor:before{width:76%;top:45%;aspect-ratio:1.42;border:2px solid #fff9;box-shadow:0 0 0 8px #fff3,0 0 0 10px #fff7,0 0 0 56px #ffffff14,0 0 0 57px #fff5;background:radial-gradient(ellipse,#fff2,#ffffff26);opacity:1}
+.arena-decor:after{background:radial-gradient(#fff7 1px,transparent 1.4px) 0 0/14px 14px;opacity:.8;mask-image:radial-gradient(ellipse,#0000 50%,#000)}
+.seat{background:#ffffffd9;border-color:#ffffffdd;box-shadow:0 4px 0 #2777bf25;border-radius:18px}.seat.is-active{background:white;border-color:white;box-shadow:0 0 0 3px #0b77fd,0 0 0 6px #fff,0 10px 18px #085ec536}.seat-name,.seat.is-active .seat-name{font-weight:800;color:#163d72}.seat-count,.hand-meta .seat-count,.pill{color:#164583;background:#fff;border-color:white;box-shadow:0 2px 0 #316fbb25}.seat .seat-count{background:#e2f2ff;box-shadow:none}.draw-count-label,.prompt,.prompt.is-your-turn,.human-name,.hand-turn-tag{color:#113e7c;font-weight:800}.hand-meta{border-radius:16px;background:#ffffffeb;padding:4px 10px;box-shadow:0 3px 0 #3d8bd72b}.hand-turn-tag:before{background:#00b680}.hand .card.is-unplayable{opacity:1;filter:saturate(.54) brightness(.92)}.hand .card.is-unplayable:hover{opacity:1;filter:saturate(.82)}.hand .card.is-playable{box-shadow:0 0 0 .21em #155fff,0 0 0 .36em #fff,0 9px 15px #005fbe40}.hand .card.is-playable:after{top:-11px;width:10px;height:10px;background:#065bee;box-shadow:0 0 0 3px white}.hand.dense-hand .card-corner{font-size:1.57em}.hand.dense-hand .card-corner.tl{left:.23em;top:.38em}#hand .card:is(:hover,:focus-visible,.is-selected,.is-dragging){z-index:120!important}
+.panel-card,.modal-card{border-radius:23px;background:white;border:1px solid #e2efff;box-shadow:var(--lift)}.panel-title{font-size:12px;letter-spacing:.06em;color:#175dba}.modal-card{box-shadow:0 7px 0 #bdd9fc,0 32px 88px #04438b47}.modal-card h2,.modal-card h3,.settings-section-title{font-family:var(--sans);font-weight:850;letter-spacing:0;color:#123e79}.modal-card .eyebrow,.settings-kicker{color:#116ccf;letter-spacing:.12em}.modal-backdrop{background:#09377559}.modal-card .menu-row,.settings-section{border-radius:16px;border:1px solid #dceafb;background:#f6faff}.modal-card .menu-row:hover{background:#eaf5ff}.modal-card .btn{border-radius:13px}.modal-card .btn-primary{background:var(--sky-btn);color:white}
+@media(min-width:1180px){.prefs-grid.is-four{grid-template-columns:1.08fr 1fr 1.15fr .92fr;gap:16px}.prefs-grid:not(.is-four){grid-template-columns:repeat(3,1fr)}.prefs-grid:not(.is-four) .pref-group:last-child{grid-column:auto}.prefs-grid .seg-btn{font-size:13px}.prefs-grid .seg-btn small{font-size:10px}}
+@media(min-width:761px) and (max-width:970px){.hero-actions{gap:7px}.hero-actions .btn{padding:0 10px;gap:5px;font-size:12px;border-radius:12px}#btnStart{min-width:91px}.hero-lede{max-width:90%}.hero-title{font-size:7.15vw}.hero-copy{padding-left:24px}.hero-art .showcase{--cw:10.6vw}.prefs-panel.glass{padding:19px}.lobby-stat{gap:8px}.lobby-stat dt{font-size:12px}.lobby-stat dt .icon{width:17px}.prefs-grid{gap:12px}}
+@media(max-width:900px){.topbar{gap:7px}#bgmNowPlaying{margin-right:0;padding:4px 9px;column-gap:5px}#bgmNowPlaying span{font-size:11px}#bgmNowPlaying .bgm-now-artist{font-size:10px}#bgmNowPlaying .icon{width:16px}.brand-word{font-size:17px}}
+@media(max-width:760px){.lobby{padding:6px 13px 20px}.lobby-inner{gap:16px}.lobby-hero{display:block;border-radius:22px}.sky-scene{height:calc(100% - 66px);width:136%;left:-36%}.hero-art{position:absolute;top:0;right:0;width:39%;height:clamp(132px,31vw,198px)}.showcase{--cw:10.25vw;left:46%;top:52%}.showcase-a{transform:translate(-129%,-41%) rotate(-4deg)}.showcase-c{transform:translate(30%,-44%) rotate(4deg)}.hero-copy{padding:20px 18px 22px}.hero-eyebrow{font-size:11px;gap:6px}.hero-eyebrow .icon{width:18px;height:18px}.hero-title{font-size:8.35vw;margin:6px 0 9px}.hero-kicker{font-size:clamp(12px,2.5vw,17px);max-width:60%;line-height:1.45}.hero-lede{display:none}.hero-actions{margin-top:clamp(23px,5.5vw,39px);display:grid;grid-template-columns:1.18fr .94fr 1.16fr;gap:8px}.hero-actions .btn,#btnStart{min-width:0;--btn-h:45px;padding:0 5px;gap:5px;font-size:13px;border-radius:12px;white-space:normal;line-height:1.18}#btnStart{font-size:15px}.hero-copy .resume-strip{max-width:none}.lobby-stat,.lobby-stat:first-child{flex-direction:column;gap:4px;padding:0 4px}.lobby-stat dt .icon{display:none}.lobby-stat dt{font-size:10px;text-align:center}.lobby-stat dd,.lobby-stat dd.is-empty{font-size:18px}.prefs-panel.glass{padding:17px 15px;border-radius:21px;gap:14px}.prefs-head{align-items:flex-start;flex-direction:column;gap:6px}.prefs-head h2{font-size:18px}.pref-emblem{width:29px;height:29px}.pref-note{font-size:12px;text-align:left}.prefs-grid,.prefs-grid.is-four{grid-template-columns:1fr;gap:12px}.prefs-grid .seg-btn{min-height:39px;font-size:13px}.prefs-grid small{display:none}.pref-label{font-size:12px}.lobby-features{grid-template-columns:1fr}.feature-chips{gap:6px}.lobby-features .feature-chip{font-size:11px;padding:7px 9px;gap:5px}.lobby-features .feature-chip-state{display:none}.arena.glass{border-width:2px;border-radius:20px}.arena-decor:before{width:86%;aspect-ratio:.9}.seat{border-radius:13px}.hand-meta{padding:3px 6px}.topbar{padding-inline:12px}.top-actions .icon-btn{border-radius:12px}.brand{gap:6px}.brand-word{font-size:15px}.brand-mark{width:29px;height:29px;padding:3px;border-radius:10px}.brand-copy .app-version{font-size:9px}}
+@media(max-width:680px){#bgmNowPlaying[data-track=game]{display:flex;margin-inline:auto}.topbar:has(#bgmNowPlaying[data-track=game]) .top-actions{margin-left:0}#bgmNowPlaying{padding:3px 7px;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;border-radius:10px;gap:0}#bgmNowPlaying .icon{display:none}#bgmNowPlaying span{font-size:10px;max-width:100%}#bgmNowPlaying .bgm-now-artist{font-size:9px}}
+@media(max-width:470px){.topbar:has([data-track=game]) .brand-copy{display:none}.topbar:has([data-track=game]) .brand{padding:0;min-width:0}.topbar:has([data-track=game]) .gamepad-badge{display:none}}
+@media(max-width:345px){.topbar:has([data-track=game]) .top-actions{gap:2px}.topbar:has([data-track=game]) .icon-btn{width:27px;height:29px}}
+@media(min-width:681px) and (max-width:825px){.topbar:has([data-track=game]) .top-status{display:none}}
+@media(max-width:460px){.hero-copy{padding:16px 13px 20px}.hero-kicker{font-size:11px;max-width:59%}.hero-actions{margin-top:25px}.hero-actions .btn{font-size:12px;gap:3px}.hero-art{height:116px}.hero-title{font-size:8vw}.lobby-features .feature-chip{padding-inline:7px}.brand-copy .app-version{font-size:8px}.topbar{padding-inline:9px;gap:4px}.brand-word{font-size:14px}.brand{gap:4px}.top-actions{gap:4px}.hero-actions .btn .icon{width:15px}.hero-actions .btn{--btn-h:42px}}
+@media(max-width:370px){.hero-actions .btn:not(#btnStart) .icon{display:none}.topbar .brand-word{font-size:12px}.brand-mark{width:24px;height:24px}.topbar #bgmNowPlaying{padding-inline:3px}.topbar #bgmNowPlaying span{font-size:9px}.hero-kicker{font-size:10px}.hero-art{height:106px}.hero-copy{padding-inline:10px}.prefs-grid .seg-btn{font-size:12px}.hero-actions{gap:6px}.prefs-panel.glass{padding-inline:12px}}
+
 </style>
 </head>
 <body>
@@ -2066,7 +2128,7 @@ html.no-animation .pill--timer.is-urgent{animation:none}
   <symbol id="i-copy" viewBox="0 0 24 24"><rect x="8.5" y="8.5" width="11" height="11" rx="2"/><path d="M15.5 8.5V6a2 2 0 00-2-2H6a2 2 0 00-2 2v7.5a2 2 0 002 2h2.5"/></symbol>
   <symbol id="i-settings" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 00.33 1.82l.06.06a2 2 0 01-2.83 2.83l-.06-.06a1.65 1.65 0 00-1.82-.33 1.65 1.65 0 00-1 1.51V21a2 2 0 01-4 0v-.09A1.65 1.65 0 008.6 19.4a1.65 1.65 0 00-1.82.33l-.06.06a2 2 0 01-2.83-2.83l.06-.06a1.65 1.65 0 00.33-1.82 1.65 1.65 0 00-1.51-1H2.6a2 2 0 010-4h.09A1.65 1.65 0 004.2 8.6a1.65 1.65 0 00-.33-1.82l-.06-.06a2 2 0 012.83-2.83l.06.06a1.65 1.65 0 001.82.33h.08a1.65 1.65 0 001-1.51V2.6a2 2 0 014 0v.09a1.65 1.65 0 001 1.51 1.65 1.65 0 001.82-.33l.06-.06a2 2 0 012.83 2.83l-.06.06a1.65 1.65 0 00-.33 1.82v.08a1.65 1.65 0 001.51 1h.09a2 2 0 010 4h-.09a1.65 1.65 0 00-1.51 1z"/></symbol>
   <symbol id="g-skip" viewBox="0 0 64 64"><circle cx="32" cy="32" r="21" fill="none" stroke="currentColor" stroke-width="8"/><path d="M17 17l30 30" fill="none" stroke="currentColor" stroke-width="8" stroke-linecap="round"/></symbol>
-  <symbol id="g-reverse" viewBox="0 0 64 64"><g fill="none" stroke="currentColor" stroke-width="7.5" stroke-linecap="round" stroke-linejoin="round"><path d="M13 23h28M31 10l13 13-13 13M51 41H23M33 54L20 41l13-13"/></g></symbol>
+  <symbol id="g-reverse" viewBox="0 0 64 64"><g fill="currentColor" stroke="none"><path d="M6 28v-4C6 14 13 10 22 10h14V4q0-3 3-1l18 11q3 2 0 4L39 29q-3 2-3-1v-6H21q-7 0-11 7-4 4-4-1Z"/><path transform="rotate(180 32 32)" d="M6 28v-4C6 14 13 10 22 10h14V4q0-3 3-1l18 11q3 2 0 4L39 29q-3 2-3-1v-6H21q-7 0-11 7-4 4-4-1Z"/></g></symbol>
   <symbol id="i-suit-circle" viewBox="0 0 16 16"><circle cx="8" cy="8" r="5" fill="currentColor"/></symbol>
   <symbol id="i-suit-triangle" viewBox="0 0 16 16"><path d="M8 2.5l6 10.5H2z" fill="currentColor"/></symbol>
   <symbol id="i-suit-square" viewBox="0 0 16 16"><rect x="3" y="3" width="10" height="10" rx="1.2" fill="currentColor"/></symbol>
@@ -2085,9 +2147,10 @@ html.no-animation .pill--timer.is-urgent{animation:none}
   <header class="topbar" id="topbar">
     <button type="button" class="brand" id="brandBtn" data-action="brand" aria-label="Solstice UNO">
       <span class="brand-mark"><svg viewBox="0 0 40 40" aria-hidden="true"><use href="#i-sunmark"></use></svg></span>
-      <span class="brand-copy"><span class="brand-word">SOLSTICE</span><span class="brand-sub">UNO · DAYLIGHT SALON</span><span class="app-version" data-app-version></span></span>
+      <span class="brand-copy"><span class="brand-word">SOLSTICE</span><span class="brand-sub">SKYLIGHT</span><span class="app-version" data-app-version></span></span>
     </button>
     <div class="top-status" id="topStatus" hidden><span class="status-dot"></span><span id="topStatusText"></span></div>
+    <div id="bgmNowPlaying" class="bgm-now" role="note" hidden></div>
     <div class="top-actions">
       <span class="gamepad-badge" id="gamepadBadge" hidden></span>
       <button type="button" class="icon-btn" id="btnSettings" data-action="open-settings"></button>
@@ -2103,8 +2166,15 @@ html.no-animation .pill--timer.is-urgent{animation:none}
     <section id="screen-lobby" class="screen lobby" aria-labelledby="heroTitle">
       <div class="lobby-inner">
         <div class="lobby-hero">
+          <svg class="sky-scene" aria-hidden="true" viewBox="0 0 1200 330" preserveAspectRatio="none"><defs><g id="cloud-puff"><path fill="currentColor" d="M0 103Q4 75 39 76C40 47 68 33 92 44C111 -12 198 -8 208 58C237 46 260 65 265 83Q304 79 312 103Z"/></g></defs>
+<g color="#fff" opacity=".19"><use href="#cloud-puff" transform="translate(-108 7) scale(.7)"/><use href="#cloud-puff" transform="translate(570 179) scale(.72)"/><use href="#cloud-puff" transform="translate(1030 80) scale(.92)"/></g>
+<g color="#b7efff"><use href="#cloud-puff" transform="translate(893 167) scale(1.7)"/><use href="#cloud-puff" transform="translate(658 215) scale(1.4)"/><use href="#cloud-puff" transform="translate(460 260) scale(1.1)"/></g>
+<path fill="#e9faff" d="M380 330Q440 289 499 321Q546 270 609 296Q670 223 759 286Q843 219 936 280Q968 238 1028 250Q1057 181 1134 222Q1156 183 1200 187V330Z"/>
+<path fill="#fff" d="M500 330Q566 297 614 320Q659 275 721 303Q801 243 880 306Q920 265 991 295Q1042 240 1099 267Q1148 217 1200 234V330Z"/>
+<path fill="none" stroke="white" opacity=".75" stroke-dasharray="6 7" stroke-width="2" stroke-linecap="round" d="M453 267C684 259 705 107 617 133C558 149 615 227 728 73"/>
+<g transform="translate(718 68) rotate(-14)"><path fill="white" d="M-38 -15L40 -21L-2 22L-8 1Z"/><path fill="#99ddff" d="M-8 1L40 -21L-18 13Z"/><path fill="#1973cf" d="M-18 13L-14 -2L40 -21L-8 1Z"/></g><path transform="translate(524 72) scale(0.9)" fill="#ffe678" d="M0 -13Q1 -1 10 0Q1 1 0 13Q-1 1 -10 0Q-1 -1 0 -13Z"/><path transform="translate(607 262) scale(1.3)" fill="#fff" d="M0 -13Q1 -1 10 0Q1 1 0 13Q-1 1 -10 0Q-1 -1 0 -13Z"/><path transform="translate(1130 63) scale(1.3)" fill="#fff" d="M0 -13Q1 -1 10 0Q1 1 0 13Q-1 1 -10 0Q-1 -1 0 -13Z"/><path transform="translate(1027 255) scale(1)" fill="#ffe678" d="M0 -13Q1 -1 10 0Q1 1 0 13Q-1 1 -10 0Q-1 -1 0 -13Z"/><path transform="translate(860 42) scale(0.7)" fill="#fff" d="M0 -13Q1 -1 10 0Q1 1 0 13Q-1 1 -10 0Q-1 -1 0 -13Z"/><path transform="translate(691 108) scale(0.6)" fill="#fff" d="M0 -13Q1 -1 10 0Q1 1 0 13Q-1 1 -10 0Q-1 -1 0 -13Z"/><path transform="translate(1081 146) scale(0.6)" fill="#ffe678" d="M0 -13Q1 -1 10 0Q1 1 0 13Q-1 1 -10 0Q-1 -1 0 -13Z"/><path transform="translate(397 38) scale(0.7)" fill="#fff" d="M0 -13Q1 -1 10 0Q1 1 0 13Q-1 1 -10 0Q-1 -1 0 -13Z"/></svg>
           <div class="hero-copy">
-            <div class="eyebrow hero-eyebrow"><span class="eyebrow-line"></span><span data-i18n="lobby.eyebrow">至日优诺</span></div>
+            <div class="eyebrow hero-eyebrow"><svg class="icon" aria-hidden="true"><use href="#i-sunmark"></use></svg><span data-i18n="lobby.eyebrow">至日优诺</span></div>
             <h1 id="heroTitle" class="hero-title">
               <span class="hero-solstice">Solstice</span>
               <span class="hero-uno"><span class="hero-uno-oval">UNO</span></span>
@@ -2130,15 +2200,16 @@ html.no-animation .pill--timer.is-urgent{animation:none}
               <span class="resume-copy"><strong data-i18n="lobby.resume"></strong><small id="resumeMeta"></small></span>
               <svg class="icon resume-arrow" aria-hidden="true"><use href="#i-arrow-right"></use></svg>
             </button>
-            <dl class="lobby-stats" id="lobbyStats"></dl>
+            
           </div>
           <div class="hero-art" id="heroArt" aria-hidden="true"></div>
+          <dl class="lobby-stats" id="lobbyStats"></dl>
         </div>
 
         <section class="prefs-panel glass" aria-labelledby="prefsTitle">
           <div class="prefs-head">
             <div class="prefs-title-wrap">
-              <span class="section-index" data-i18n="lobby.prefsIndex"></span>
+              <span class="pref-emblem"><svg class="icon" aria-hidden="true"><use href="#i-settings"></use></svg></span>
               <h2 id="prefsTitle" data-i18n="lobby.prefsTitle"></h2>
             </div>
             <p class="pref-note" id="prefNote"></p>
@@ -2244,14 +2315,14 @@ html.no-animation .pill--timer.is-urgent{animation:none}
 </div>
 
 <div id="fxLayer" class="fx-layer" aria-hidden="true"></div>
-<div id="bgmNowPlaying" class="bgm-now" role="note" hidden></div>
+
 <div id="toastRegion" class="toast-region" aria-live="assertive" aria-atomic="true"></div>
 <div id="live" class="sr-only" aria-live="polite"></div>
 
 <script>
 (function () {
   'use strict';
-const APP_VERSION = "1.11.0";
+const APP_VERSION = "1.12.0";
 /* ==========================================================================
    SOLSTICE UNO — copy deck (简体中文 / English / 日本語)
    ========================================================================== */
@@ -2288,8 +2359,8 @@ const I18N = {
     },
     "lobby": {
       "eyebrow": "至日优诺",
-      "kicker": "一款基于html运行的开源UNO。",
-      "lede": "与 AI 对手或局域网好友对战，通过巧计战胜对手，获得胜利。",
+      "kicker": "配对颜色或数字，率先出完手牌。",
+      "lede": "挑战 AI，或与好友同屏、局域网对战。",
       "start": "开局",
       "rules": "规则书",
       "resume": "继续未完成的牌局",
@@ -2461,12 +2532,11 @@ const I18N = {
       "skip": "{name} 被跳过。",
       "reverse": "出牌方向改为{dir}。",
       "reverseTwo": "反转牌视同禁止 · {name} 被跳过。",
-      "drawPenalty2": "{name} 抽 2 张并被跳过。",
-      "drawPenalty4": "{name} 抽 4 张并被跳过。",
+      "drawPenalty": "{name} 抽 {n} 张并被跳过。",
       "drawOne": "{name} 抽了 1 张牌。",
       "drawMany": "{name} 抽了 {n} 张牌。",
       "uno": "{name} 喊出了 UNO！",
-      "unoMiss": "{name} 没来得及喊 UNO，罚抽 2 张。",
+      "unoMiss": "{name} 没来得及喊 UNO，罚抽 {n} 张。",
       "roundWin": "{name} 清空手牌，本局拿下 {pts} 分。",
       "champion": "{name} 率先到达 500 分，成为今晚的俱乐部冠军。",
       "reshuffle": "抽牌堆用尽，弃牌堆重新洗入牌堆。",
@@ -2496,7 +2566,7 @@ const I18N = {
       "drawnOnly": "补牌后只能打出刚抽到的那张牌，或选择保留。",
       "callUnoFirst": "先喊 UNO！倒计时结束后再继续出牌。",
       "alreadyDrawn": "这回合已经抽过牌了：打出刚抽到的牌，或选择保留。",
-      "unoMiss": "错过了 UNO 倒计时 — 罚抽 2 张。",
+      "unoMiss": "错过了 UNO 倒计时 — 罚抽 {n} 张。",
       "keep": "已保留这张牌，回合结束。",
       "colorChosen": "已指定{color}。",
       "recordCleared": "战绩已清空。",
@@ -3006,7 +3076,7 @@ const I18N = {
       "surveyDesc": "你的体验和建议对我们很重要，欢迎填写。",
       "surveyAria": "打开问卷调查（在新窗口）",
       "updateLabel": "版本更新",
-      "updateHint": "检查 GitHub 上是否有更新版本",
+      "updateHint": "启动时会自动在后台检查更新，也可手动再次检查",
       "updateAction": "检查更新",
       "updateCheckingAction": "检查中…",
       "updateChecking": "正在连接 GitHub 检查最新版本…",
@@ -3112,8 +3182,8 @@ const I18N = {
     },
     "lobby": {
       "eyebrow": "SOLSTICE UNO",
-      "kicker": "An open-source UNO game that runs in HTML.",
-      "lede": "Play against AI opponents or LAN friends, outthink your rivals, and win.",
+      "kicker": "Match a color or number. Empty your hand first.",
+      "lede": "Play against AI, share a screen or join a LAN game.",
       "start": "Start Game",
       "rules": "Rulebook",
       "resume": "Resume your table",
@@ -3285,12 +3355,11 @@ const I18N = {
       "skip": "{name} is skipped.",
       "reverse": "Direction reverses — play now moves {dir}.",
       "reverseTwo": "Reverse acts as Skip in a duel — {name} is skipped.",
-      "drawPenalty2": "{name} draws two and is skipped.",
-      "drawPenalty4": "{name} draws four and is skipped.",
+      "drawPenalty": "{name} draws {n} and is skipped.",
       "drawOne": "{name} draws a card.",
       "drawMany": "{name} draws {n} cards.",
       "uno": "{name} calls UNO!",
-      "unoMiss": "{name} misses the UNO call — draws two as a penalty.",
+      "unoMiss": "{name} misses the UNO call — draws {n} as a penalty.",
       "roundWin": "{name} empties their hand and takes {pts} points.",
       "champion": "{name} reaches 500 points and claims the club crown.",
       "reshuffle": "The draw pile ran dry. The discard pile is shuffled back in.",
@@ -3320,7 +3389,7 @@ const I18N = {
       "drawnOnly": "After drawing, only the drawn card can be played — or keep it and end your turn.",
       "callUnoFirst": "Call UNO first! Play resumes once the countdown is settled.",
       "alreadyDrawn": "You already drew this turn: play the drawn card or keep it.",
-      "unoMiss": "The UNO countdown ran out — draw two as a penalty.",
+      "unoMiss": "The UNO countdown ran out — draw {n} as a penalty.",
       "keep": "Card kept. Your turn is over.",
       "colorChosen": "{color} it is.",
       "recordCleared": "Your record has been cleared.",
@@ -3830,7 +3899,7 @@ const I18N = {
       "surveyDesc": "Your experience and suggestions matter — we'd love to hear from you.",
       "surveyAria": "Open the survey in a new window",
       "updateLabel": "Updates",
-      "updateHint": "Check GitHub for a newer version",
+      "updateHint": "Updates are checked automatically in the background on launch; you can also check again manually",
       "updateAction": "Check for updates",
       "updateCheckingAction": "Checking…",
       "updateChecking": "Connecting to GitHub for the latest release…",
@@ -3936,8 +4005,8 @@ const I18N = {
     },
     "lobby": {
       "eyebrow": "Solstice UNO",
-      "kicker": "HTML で動作するオープンソースの UNO ゲーム。",
-      "lede": "AI の対戦相手や LAN の友人と対戦し、戦略を駆使して勝利を目指します。",
+      "kicker": "色や数字を合わせて、手札をゼロに。",
+      "lede": "AI 対戦、同じ画面での対戦、LAN 対戦が楽しめます。",
       "start": "ゲーム開始",
       "rules": "ルールブック",
       "resume": "保存中の対戦を続ける",
@@ -4109,12 +4178,11 @@ const I18N = {
       "skip": "{name} はスキップ。",
       "reverse": "進行方向が{dir}に変わった。",
       "reverseTwo": "2 人対戦のリバースはスキップ扱い — {name} は飛ばされました。",
-      "drawPenalty2": "{name} は 2 枚引き、スキップ。",
-      "drawPenalty4": "{name} は 4 枚引き、スキップ。",
+      "drawPenalty": "{name} は {n} 枚引き、スキップ。",
       "drawOne": "{name} がカードを 1 枚引いた。",
       "drawMany": "{name} がカードを {n} 枚引いた。",
       "uno": "{name} が UNO と宣言！",
-      "unoMiss": "{name} は UNO を宣言できず、2 枚ドロー。",
+      "unoMiss": "{name} は UNO を宣言できず、{n} 枚ドロー。",
       "roundWin": "{name} が手札をすべて出し切り、{pts} 点を獲得。",
       "champion": "{name} が 500 点に到達。クラブチャンピオンの座に就いた。",
       "reshuffle": "山札が尽きたため、捨て札をシャッフルして山札に戻した。",
@@ -4144,7 +4212,7 @@ const I18N = {
       "drawnOnly": "山札から引いたカードだけを出せます。残す場合は「このカードを残す」を押してください。",
       "callUnoFirst": "まず UNO と宣言！カウントダウンが終わると再開します。",
       "alreadyDrawn": "このターンはもう引きました。引いたカードを出すか、残してください。",
-      "unoMiss": "UNO の宣言が間に合わず、2 枚ドロー。",
+      "unoMiss": "UNO の宣言が間に合わず、{n} 枚ドロー。",
       "keep": "カードを残しました。ターン終了です。",
       "colorChosen": "{color}に決定。",
       "recordCleared": "戦績をリセットしました。",
@@ -4654,7 +4722,7 @@ const I18N = {
       "surveyDesc": "ご意見・ご感想をお聞かせください。ぜひご協力お願いします。",
       "surveyAria": "アンケートを新しいウィンドウで開く",
       "updateLabel": "更新",
-      "updateHint": "GitHub に新しい版がないか確認します",
+      "updateHint": "起動時にバックグラウンドで自動的に更新を確認します。手動で再確認もできます",
       "updateAction": "アップデートを確認",
       "updateCheckingAction": "確認中…",
       "updateChecking": "GitHub に接続して最新版を確認しています…",
@@ -4875,6 +4943,7 @@ function loadStats() {
 }
 function saveStats() { writeStore(STORE_KEYS.stats, stats); }
 function saveState() {
+  if (fastMode) return;
   if (!state || state.phase === "matchEnd" || state.network || state.hotseat) return;
   writeStore(STORE_KEYS.save, state);
 }
@@ -5090,7 +5159,7 @@ function formatLog(s, ev) {
     case "skip": return t("log.skip", { name: name });
     case "reverse": return t("log.reverse", { dir: directionName(ev.dir) });
     case "reverseTwo": return t("log.reverseTwo", { name: name });
-    case "drawPenalty": return t(ev.amount === 4 ? "log.drawPenalty4" : "log.drawPenalty2", { name: name });
+    case "drawPenalty": return t("log.drawPenalty", { name: name, n: ev.n ?? ev.amount });
     case "stackAdd": return t("log.stackAdd", { name: name, card: cardLabel(ev.card), n: ev.n });
     case "stackPenalty": return t("log.stackPenalty", { name: name, n: ev.n });
     case "swap7": return t("log.swap7", { name: name, target: ev.target != null && s.players[ev.target] ? nameAt(s, ev.target) : "" });
@@ -5101,7 +5170,7 @@ function formatLog(s, ev) {
     case "drawOne": return t("log.drawOne", { name: name });
     case "drawMany": return t("log.drawMany", { name: name, n: ev.n });
     case "uno": return t("log.uno", { name: name });
-    case "unoMiss": return t("log.unoMiss", { name: name });
+    case "unoMiss": return t("log.unoMiss", { name: name, n: ev.n ?? 2 });
     case "roundWin": return t("log.roundWin", { name: name, pts: ev.pts });
     case "champion": return t("log.champion", { name: name });
     case "reshuffle": return t("log.reshuffle");
@@ -5348,11 +5417,11 @@ function settlePendingPenalty(s, p, variant) {
   s.phase = "playing";
   s.drawnCardId = null;
   s.currentPlayer = nextIndex(s, p, 1, s.direction);
-  if (variant === "challengeAccepted") addLog(s, "challengeAccepted", { p: p, n: drawn.length || total });
-  else addLog(s, "stackPenalty", { p: p, n: drawn.length || total, amount: total });
-  setLastAction(s, { kind: "draw", player: p, n: drawn.length || total, reason: variant || "stack", effect: { type: "stackPenalty", target: p, amount: drawn.length || total } });
+  if (variant === "challengeAccepted") addLog(s, "challengeAccepted", { p: p, n: drawn.length });
+  else addLog(s, "stackPenalty", { p: p, n: drawn.length, amount: total });
+  setLastAction(s, { kind: "draw", player: p, n: drawn.length, reason: variant || "stack", effect: { type: "stackPenalty", target: p, amount: drawn.length } });
   queueUnoForCurrent(s);
-  return { ok: true, n: drawn.length || total, skipped: true };
+  return { ok: true, n: drawn.length, skipped: true };
 }
 function acceptPendingDraw(p) {
   const s = state;
@@ -5373,15 +5442,15 @@ function challengePendingDraw(p) {
   s.drawnCardId = null;
   if (success) {
     const drawn = drawCards(s, attacker, 4);
-    addLog(s, "challengeSuccess", { p: p, attacker: attacker, n: drawn.length || 4 });
-    setLastAction(s, { kind: "challenge", player: p, attacker: attacker, success: true, n: drawn.length || 4, effect: { type: "challenge", success: true, target: attacker, amount: drawn.length || 4 } });
+    addLog(s, "challengeSuccess", { p: p, attacker: attacker, n: drawn.length });
+    setLastAction(s, { kind: "challenge", player: p, attacker: attacker, success: true, n: drawn.length, effect: { type: "challenge", success: true, target: attacker, amount: drawn.length } });
     if (s.players[attacker].hand.length > 1) s.players[attacker].saidUno = false;
     queueUnoForCurrent(s);
   } else {
     const drawn = drawCards(s, p, 6);
-    addLog(s, "challengeFail", { p: p, attacker: attacker, n: drawn.length || 6 });
+    addLog(s, "challengeFail", { p: p, attacker: attacker, n: drawn.length });
     s.currentPlayer = nextIndex(s, p, 1, s.direction);
-    setLastAction(s, { kind: "challenge", player: p, attacker: attacker, success: false, n: drawn.length || 6, effect: { type: "challenge", success: false, target: p, amount: drawn.length || 6 } });
+    setLastAction(s, { kind: "challenge", player: p, attacker: attacker, success: false, n: drawn.length, effect: { type: "challenge", success: false, target: p, amount: drawn.length } });
     queueUnoForCurrent(s);
   }
   afterAction();
@@ -5600,7 +5669,7 @@ function applyPostPlay(s, p, card, action) {
     }
     const target = nextIndex(s, p, 1);
     const drawn = drawCards(s, target, 2);
-    addLog(s, "drawPenalty", { p: target, n: drawn.length || 2, amount: 2 });
+    addLog(s, "drawPenalty", { p: target, n: drawn.length, amount: 2 });
     action.effect = { type: "draw2", target: target, amount: 2, drawn: drawn.length };
     s.currentPlayer = nextIndex(s, target, 1);
   } else if (card.type === "wild") {
@@ -5628,7 +5697,7 @@ function applyPostPlay(s, p, card, action) {
     if (stacking || challengeOn) {
       if (s.players[p].hand.length === 0) {
         const drawn = drawCards(s, target, 4);
-        addLog(s, "drawPenalty", { p: target, n: drawn.length || 4, amount: 4 });
+        addLog(s, "drawPenalty", { p: target, n: drawn.length, amount: 4 });
         action.effect = { type: "wild4", target: target, amount: 4, drawn: drawn.length, color: s.currentColor, lastCard: true };
         s.currentPlayer = nextIndex(s, target, 1);
         finishTurn(s, p, card, action);
@@ -5647,7 +5716,7 @@ function applyPostPlay(s, p, card, action) {
       return;
     }
     const drawn = drawCards(s, target, 4);
-    addLog(s, "drawPenalty", { p: target, n: drawn.length || 4, amount: 4 });
+    addLog(s, "drawPenalty", { p: target, n: drawn.length, amount: 4 });
     action.effect = { type: "wild4", target: target, amount: 4, drawn: drawn.length, color: s.currentColor };
     s.currentPlayer = nextIndex(s, target, 1);
   }
@@ -5702,7 +5771,7 @@ function finalizeRound(winner) {
     s.phase = "matchEnd";
     if (s.mode === "match") addLog(s, "champion", { p: winner });
     if (!s.statsRecorded) {
-      if (!s.network && !s.hotseat) {
+      if (!fastMode && !s.network && !s.hotseat) {
         stats.games += 1;
         if (winner === 0) {
           stats.wins += 1;
@@ -5715,7 +5784,7 @@ function finalizeRound(winner) {
       }
       s.statsRecorded = true;
     }
-    if (!s.network && !s.hotseat) clearSavedState();
+    if (!fastMode && !s.network && !s.hotseat) clearSavedState();
   }
   announceRoundOutcome(s, winner);
 }
@@ -5747,7 +5816,7 @@ function unoTimeout() {
   s.pendingUno = null;
   s.phase = "playing";
   const drawn = drawCards(s, p, 2);
-  addLog(s, "unoMiss", { p: p });
+  addLog(s, "unoMiss", { p: p, n: drawn.length });
   setLastAction(s, { kind: "draw", player: p, n: drawn.length, reason: "uno" });
   if (s.pendingDraw && s.pendingDraw.direct && featureOn(s, "wild4Challenge")) {
     s.phase = "wild4Challenge";
@@ -5757,7 +5826,7 @@ function unoTimeout() {
   }
   if (!fastMode) {
     playSfx("penalty");
-    showToast("toast.unoMiss", {}, "warn", 2800);
+    showToast("toast.unoMiss", { n: drawn.length }, "warn", 2800);
   }
   afterAction();
 }
@@ -5974,7 +6043,7 @@ const AVATAR_ART = {
   kai: '<svg viewBox="0 0 48 48" aria-hidden="true" focusable="false"><path d="M5 22c5.5-7 11-7 16.5 0s11 7 21.5-2M5 32c5.5-7 11-7 16.5 0s11 7 21.5-2M5 42c5.5-7 11-7 16.5 0s11 7 21.5-2" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round"/><circle cx="33.5" cy="10.5" r="4" fill="currentColor"/></svg>'
 };
 const ORBIT_SVG = '<svg viewBox="0 0 220 220" aria-hidden="true" focusable="false"><path d="M174.24 38.66 A96 96 0 0 1 45.76 181.34"/><polygon points="36.1,172.64 42.02,185.5 49.51,177.18"/><path d="M45.76 181.34 A96 96 0 0 1 174.24 38.66"/><polygon points="183.9,47.36 177.98,34.5 170.49,42.82"/></svg>';
-const CARD_BACK_INNER = '<span class="back-ornament"><svg viewBox="0 0 100 148" preserveAspectRatio="none" aria-hidden="true" focusable="false"><rect x="4" y="4" width="92" height="140" rx="8" fill="none" stroke="currentColor" stroke-opacity=".35" stroke-width="1"/><circle cx="50" cy="74" r="30" fill="none" stroke="currentColor" stroke-opacity=".5" stroke-width="1"/><circle cx="50" cy="74" r="23" fill="none" stroke="currentColor" stroke-opacity=".26" stroke-width=".7" stroke-dasharray="1.5 3"/><path d="M50 40l4.6 25.4L80 74l-25.4 8.6L50 108l-4.6-25.4L20 74l25.4-8.6z" fill="currentColor" fill-opacity=".86"/><g stroke="currentColor" stroke-opacity=".45" stroke-width=".8"><path d="M50 12v12M50 124v12M14 74h8M78 74h8M22 34l7 7M71 107l7 7M78 34l-7 7M29 107l-7 7"/></g><path d="M28 20h12M60 20h12M28 128h12M60 128h12" stroke="currentColor" stroke-opacity=".5" stroke-width="1.2"/></svg></span><span class="back-mono">S</span>';
+const CARD_BACK_INNER = '<span class="back-ornament"><svg viewBox="0 0 100 148" aria-hidden="true"><g stroke="white" fill="none"><rect x="4" y="4" width="92" height="140" rx="8" stroke-width="1.6"/><ellipse cx="50" cy="74" rx="33" ry="56" transform="rotate(26 50 74)" stroke-width="2"/><ellipse cx="50" cy="74" rx="29" ry="51" transform="rotate(26 50 74)" stroke-dasharray="2 3"/></g><path fill="#fff" d="M11 60L87 38 55 105 42 79Z"/><path fill="#88dfff" d="M42 79L87 38 34 96Z"/><path fill="#1365ca" d="M34 96L33 74 87 38 42 79Z"/><path fill="#fff" d="M17 11L20 19 26 21 20 23 17 31 14 23 8 21 14 19ZM83 117L86 125 92 127 86 129 83 137 80 129 74 127 80 125Z"/></svg></span>';
 
 let els = null;
 let debugCardSeq = 0;
@@ -6462,7 +6531,7 @@ const Music = {
     el.hidden = false;
     el.dataset.track = key;
     el.setAttribute("aria-label", t("music.nowPlaying", { title: track.title, artist: track.artist }));
-    el.innerHTML = '<span class="bgm-now-title">BGM: ' + escHTML(track.title) + '</span><span class="bgm-now-artist">AUTHOR: ' + escHTML(track.artist) + "</span>";
+    el.innerHTML = icon('music') + '<span class="bgm-now-title">BGM: ' + escHTML(track.title) + '</span><span class="bgm-now-artist">AUTHOR: ' + escHTML(track.artist) + "</span>";
   },
   debugInfo: function () {
     const a = this.audio;
@@ -6864,7 +6933,7 @@ function afterAction() {
    -------------------------------------------------------------------------- */
 function applyI18n() {
   document.documentElement.lang = settings.lang === "zh" ? "zh-CN" : settings.lang === "ja" ? "ja" : "en";
-  document.title = t("meta.title");
+  document.title = t("meta.title") + " · Skylight";
   const meta = document.querySelector('meta[name="description"]');
   if (meta) meta.setAttribute("content", t("meta.desc"));
   for (const badge of document.querySelectorAll("[data-app-version]")) badge.textContent = "v" + APP_VERSION;
@@ -6938,23 +7007,11 @@ function renderTopbar() {
    Lobby
    -------------------------------------------------------------------------- */
 function renderHeroArt() {
-  const skip = exampleCard("blue", "skip", null);
-  const reverse = exampleCard("red", "reverse", null);
-  const wild = exampleCard(null, "wild", null);
-  els.heroArt.innerHTML =
-    '<div class="art-glow"></div>' +
-    '<div class="art-orbit orbit-a"></div><div class="art-orbit orbit-b"></div>' +
-    '<div class="art-tray"></div>' +
-    '<div class="showcase showcase-a">' + staticCardHTML(skip) + "</div>" +
-    '<div class="showcase showcase-b">' + staticCardHTML(reverse) + "</div>" +
-    '<div class="showcase showcase-c">' + staticCardHTML(wild) + "</div>" +
-    '<div class="art-chip chip-a">' + icon("deck") + "<span>" + escHTML(t("art.chipA")) + "</span></div>" +
-    '<div class="art-chip chip-b">' + icon("moon") + "<span>" + escHTML(t("art.chipB")) + "</span></div>" +
-    '<div class="art-seal"><svg viewBox="0 0 40 40" aria-hidden="true" focusable="false"><use href="#i-sunmark"></use></svg><span>' + escHTML(t("art.est")) + "</span></div>" +
-    '<span class="art-spark spark-a">' + icon("spark") + "</span>" +
-    '<span class="art-spark spark-b">' + icon("spark") + "</span>" +
-    '<span class="art-spark spark-c">' + icon("spark") + "</span>" +
-    '<div class="art-caption">' + escHTML(t("lobby.previewWhisper")) + "</div>";
+  // Static illustration: keep the same nodes while changing table preferences.
+  if (els.heroArt.firstElementChild) return;
+  els.heroArt.innerHTML = [exampleCard('red','skip'),exampleCard('blue','reverse'),exampleCard('yellow','number',7)].map(function(card,i){
+    return '<div class="showcase showcase-' + 'abc'[i] + '">' + staticCardHTML(card) + '</div>';
+  }).join('');
 }
 function renderStatsInto(container, compact) {
   const defs = [
@@ -6973,7 +7030,7 @@ function renderStatsInto(container, compact) {
   } else {
     container.innerHTML = defs.map(function (d, i) {
       const empty = i >= 2 && !stats.games;
-      return '<div class="lobby-stat"><dt>' + escHTML(t(d[0])) + '</dt><dd class="' + (empty ? "is-empty" : "") + '">' + (empty ? "—" : d[1]) + "</dd></div>";
+      return '<div class="lobby-stat"><dt>' + icon(['deck','trophy','spark','crown'][i]) + escHTML(t(d[0])) + '</dt><dd class="' + (empty ? "is-empty" : "") + '">' + (empty ? "—" : d[1]) + "</dd></div>";
     }).join("");
   }
 }
@@ -7012,7 +7069,7 @@ function renderPrefs() {
       const active = String(settings[g.key]) === String(o.v);
       return '<button type="button" class="seg-btn ' + (active ? "is-active" : "") + '" data-pref="' + g.key + '" data-value="' + o.v + '" aria-pressed="' + (active ? "true" : "false") + '">' + escHTML(o.label) + (o.small ? "<small>" + escHTML(o.small) + "</small>" : "") + "</button>";
     }).join("");
-    return '<div class="pref-group"><span class="pref-label">' + escHTML(g.label) + '</span><div class="seg" role="group" aria-label="' + escHTML(g.label) + '">' + options + "</div></div>";
+    return '<div class="pref-group"><span class="pref-label">' + icon(({hotseat:'gamepad',difficulty:'bulb',opponents:'users',hotseatPlayers:'users',mode:'trophy'})[g.key]) + escHTML(g.label) + '</span><div class="seg" role="group" aria-label="' + escHTML(g.label) + '">' + options + "</div></div>";
   }).join("");
   const diffKey = "lobby.diff" + settings.difficulty.charAt(0).toUpperCase() + settings.difficulty.slice(1) + "Hint";
   const modeHint = settings.mode === "match" ? t("lobby.modeMatchHint") : t("lobby.modeQuickHint");
@@ -7232,16 +7289,16 @@ function layoutHand() {
   if (!cw) return;
   const avail = els.hand.clientWidth || cw;
   const fit = n > 1 ? (avail - cw - 10) / (n - 1) : cw * 0.8;
-  let step = Math.min(cw * 0.8, fit);
-  if (n > 1) step = Math.max(step, Math.min(14, fit));
-  step = Math.max(step, 6);
+  // Never push the outer cards off-screen, even after a large stack penalty.
+  const step = Math.max(0, Math.min(cw * 0.8, fit));
+  els.hand.classList.toggle('dense-hand', step < cw * .33);
   cards.forEach(function (el, i) {
     const centre = i - (n - 1) / 2;
     const norm = n > 1 ? centre / ((n - 1) / 2) : 0;
     const rot = norm * (n > 9 ? 1.0 : 2.0);
     el.style.setProperty("--x", (step * centre).toFixed(2) + "px");
     el.style.setProperty("--rot", rot.toFixed(2) + "deg");
-    el.style.zIndex = String(10 + i);
+    el.style.zIndex = String(1 + i);
   });
 }
 function renderMatchPanel() {
@@ -8104,6 +8161,10 @@ function renderMenuCard() {
     '<div class="modal-foot modal-foot--end"><span class="modal-version">' + escHTML(t(net ? "menu.versionLan" : "menu.version")) + " · v" + escHTML(APP_VERSION) + "</span></div>";
   const ms = document.getElementById("menuStats");
   if (ms) renderStatsInto(ms, true);
+  const credit = document.createElement('p');
+  credit.className = 'music-credit';
+  credit.innerHTML = '<span>BGM: ' + escHTML(BGM_TRACKS.game.title) + '</span><span>AUTHOR: ' + escHTML(BGM_TRACKS.game.artist) + '</span>';
+  layer.querySelector('.modal-card').appendChild(credit);
 }
 function renderNotesCard() {
   if (!hasModal("modal-notes")) return;
@@ -8164,151 +8225,40 @@ const UPDATE_MANIFEST_MIRRORS = [
 const UPDATE_RELEASES_URL = "https://github.com/Okbackv/Solstice-UNO/releases/latest";
 const UPDATE_TIMEOUT_MS = 12000;
 let newsUpdateState = { status: "idle", latest: "", url: "" };
+let autoUpdateBootStarted = false, autoUpdatePending = false, autoUpdatePromptShown = false, autoUpdatePromptTimer = null;
 const NEWS_ITEMS = [
   {
-    version: "1.11.0", date: "2026-12-20",
-    title: { zh: "特色功能登场 · 方向键与手柄说明补齐", en: "Special features arrive · Arrow keys and gamepad guide completed", ja: "特殊ルール登場・矢印キーとゲームパッドの説明を補完" },
-    items: {
-      zh: [
-        "新增大厅 / 设置 / 联机等待房间的「特色功能」：+2 / +4 叠加、0-7 换牌、+4 质疑。默认全部关闭，每项独立开关，可同时开启多个；界面与规则书均提示：特色功能可能破坏游戏体验与平衡。单人 / 热座在大厅或设置中调整；联机时只有房主能在等待房间修改，并实时同步给所有客人。",
-        "三项规则按线上 UNO 的常见玩法实现：+2 可叠 +2；+4 可叠 +2 或 +4；+2 不能叠 +4。打出 7 可与自选的另一名玩家交换整手牌；0 让所有人按当前出牌方向把牌交给下家；以 0 或 7 作为最后一张牌立即获胜、不换牌；因换牌只剩 1 张牌也要喊 UNO。+4 质疑成功时出 +4 者摸 4 张、质疑方正常出牌；失败时质疑方摸 6 张并被跳过；不质疑则摸 4 张并被跳过；叠加中的 +4 不可质疑。完整边界以规则书第 08 页为准。",
-        "规则书第 07 页「快捷键与牌桌诀窍」补全手柄示例：方向键 / 左摇杆、A / B / X / Y、LB / RB、LT / RT、View / Start，并补上键盘 K 保留、Tab 切换焦点；新增第 08 页三语特色功能规则与风险说明，基础规则页也标明哪些限制只在默认关闭时适用。",
-        "修复大厅主界面方向键不生效：键盘 ↑↓←→ 现在与手柄共用空间焦点导航，在大厅、菜单和弹窗中都能移动焦点；牌桌上的 ←/→ 仍用于切换手牌。联机中新增 +4 质疑、7 换牌选择 30 秒限时，超时分别按不质疑、自动选择处理；网络同步不会提前泄露 +4 出牌者是否持有同色牌。同时修复手柄选择变色界面仍显示键盘 1–4 的问题：手柄模式下改为方向键 / 左摇杆选择颜色、A 确认、LB / RB 切换，并为手柄焦点加上清楚的可见高亮。",
-        "版本升至 v1.11.0；房主程序仍为 v1.6.1，无需更新即可使用。对局中修改的特色功能将在下一局生效；所有新内容提供简体中文、English、日本語。"
+    "version": "1.12.0",
+    "date": "2026-12-27",
+    "title": {
+      "zh": "Skylight 晴空新装 · v1.12.0 正式版",
+      "en": "Skylight — a brighter new look · v1.12.0",
+      "ja": "Skylight 晴れ空の新装 · v1.12.0 正式版"
+    },
+    "items": {
+      "zh": [
+        "全新 Skylight 晴空界面：大厅、牌桌、手牌、设置、规则书与各类弹窗全面换装。以晴空蓝、玻璃白与暖阳黄重绘标题插画、卡面、牌背、功能图标与布局，并重新适配手机和窄屏。",
+        "BGM / AUTHOR 署名改为顶栏中的玻璃胶囊与对局菜单底部的固定署名区，不再作为悬浮层遮挡操作；音乐与作者信息继续使用彩色渐变字。",
+        "修复抽牌堆不足时的处罚记录：+2 / +4、叠加惩罚、质疑与漏喊 UNO 现在按实际抽到的张数显示，不再写死为 2 或 4 张，也不会在牌堆抽空时误报抽到了牌；三语提示同步更新。",
+        "修复手牌很多或叠加受罚后手牌可能溢出牌桌的问题：手牌间距会按可用宽度收紧，空间不足时自动切换为密集排列，仍可正常选中与出牌。",
+        "修复非联机 / AI 座位误显示延迟徽标的问题；快速调试模式不再写入或清除玩家存档、也不改动本地战绩。规则书、三项特色功能、热座同屏、手柄与联机功能全部保留。",
+        "更新检查改为自动：每次打开游戏都会在后台检查一次最新版本；发现新版本时自动弹出更新公告窗口并显示「前往下载」，不会自动下载或执行文件。未发现更新或离线时不会打扰游戏；公告中的手动检查仍可再次使用。"
       ],
-      en: [
-        "New Special features in the lobby, Settings and the online waiting room: +2 / +4 stacking, 0-7 hand swap and +4 challenge. All are off by default; each has its own switch and several can be on together. The UI and rulebook warn that special features may disrupt the game experience and balance. Solo and hotseat players change them in the lobby or Settings; online, only the host can edit them in the waiting room and changes sync live to every guest.",
-        "The three variants follow common online UNO rules: +2 stacks on +2; +4 stacks on +2 or +4; +2 cannot stack on +4. A 7 swaps hands with another player of your choice; a 0 passes every hand to the next player in the current direction; a final 0 or 7 wins immediately with no swap; a one-card hand received by swapping must still call UNO. A successful +4 challenge makes the +4 player draw 4 and lets the challenger play normally; failure draws 6 and skips the challenger; declining draws 4 and skips. A stacked +4 cannot be challenged. Page 08 of the rulebook gives the full boundaries.",
-        "Rulebook page 07, Shortcuts and table craft, now includes the complete gamepad guide: D-pad / left stick, A / B / X / Y, LB / RB, LT / RT and View / Start, plus keyboard K to keep and Tab to move focus. A new trilingual page 08 covers every special feature and its risk warning; the basic rule pages now mark which restrictions apply only with features off.",
-        "Fixed arrow keys not moving focus on the lobby: keyboard arrows now share the gamepad's spatial focus navigation across the lobby, menus and dialogs; ←/→ still cycles hand cards at the table. Online +4 challenges and 7-swap choices have a 30-second limit, timing out to decline or auto-select. Network views never reveal in advance whether the +4 player held the previous color. Also fixed the color chooser still showing keyboard 1–4 hints under gamepad mode: choose with the D-pad / left stick, confirm with A, cycle with LB / RB, and a clear visible focus ring now follows gamepad navigation.",
-        "Version 1.11.0; Solstice LAN Host stays at 1.6.1 and needs no update. Feature changes made during a game apply to the next game. Everything new is available in Simplified Chinese, English and Japanese."
+      "en": [
+        "A brand-new Skylight look: the lobby, table, hand, Settings, rulebook and dialogs have been restyled. Sunny blue, glass white and warm yellow now drive the hero illustration, card faces, card backs, icons and layout, with a fresh pass for phones and narrow screens.",
+        "BGM / AUTHOR credits now sit in a glass capsule in the top bar and in a fixed credit block at the bottom of the game menu instead of floating over controls; the colourful gradient lettering remains.",
+        "Fixed penalty records when the draw pile runs short: +2 / +4, stacking penalties, challenges and missed UNO calls now report the number of cards actually drawn instead of hard-coded 2s or 4s, and no longer claim a full draw when the piles are empty. All three languages were updated.",
+        "Fixed large hands overflowing the table after heavy stack penalties: card spacing now tightens to the available width and switches to a dense layout when needed; cards can still be selected and played normally.",
+        "Latency badges no longer appear on solo AI seats or other non-network players. Debug fast mode no longer writes or clears player saves or changes local stats. The rulebook, all three special features, hotseat, gamepad support and LAN play are retained.",
+        "Update checks are now automatic: each time the game opens it checks once in the background for the latest release. When a newer version exists, the update-notes window pops up automatically with a Get the update button; nothing is downloaded or executed without your click. No update or an offline connection causes no interruption, and the manual check in the notes window remains available."
       ],
-      ja: [
-        "ロビー・設定・オンラインの待機ルームに「特殊ルール」を追加しました：+2 / +4 の積み重ね、0-7 手札交換、+4 チャレンジ。既定はすべてオフで、項目ごとに個別のスイッチがあり、複数を同時にオンにできます。ゲーム体験やバランスを崩す可能性があることを UI とルールブックで注意しています。ソロ / ホットシートはロビーまたは設定で変更でき、オンラインではホストだけが待機ルームで変更し、ゲスト全員へリアルタイムに同期されます。",
-        "3 つのルールはオンライン UNO で一般的な遊び方に合わせています：+2 は +2 に、+4 は +2 または +4 に重ねられ、+2 を +4 に重ねることはできません。7 は選んだ相手と手札全体を交換、0 は全員が現在の順方向に従って次の人へ手札を渡します。最後の 1 枚が 0 / 7 なら即座に勝利し交換なし。交換で 1 枚になった人も UNO を宣言します。+4 チャレンジ成功時は +4 側が 4 枚引き、チャレンジャーは通常プレイ。失敗時はチャレンジャーが 6 枚引いて飛ばされ、不チャレンジは 4 枚引いて飛ばされます。重ねた +4 はチャレンジできません。詳細はルールブック 08 ページをご覧ください。",
-        "ルールブック 07 ページ「ショートカットと小さな心得」にゲームパッドの例を追加しました：十字キー / 左スティック、A / B / X / Y、LB / RB、LT / RT、View / Start。キーボードの K（引いた札を保持）と Tab（フォーカス移動）も追加。8 ページに 3 言語の特殊ルールと注意書きを新設し、基本ルールのページでは既定のオフ時だけ適用される制限を明記しました。",
-        "ロビーで矢印キーによるフォーカス移動が効かない問題を修正しました。キーボードの ↑↓←→ はゲームパッドと同じ空間フォーカス移動を使い、ロビー・メニュー・ダイアログで動作します。牌卓の ←/→ は従来どおり手札の切り替えです。オンラインの +4 チャレンジと 7 の交換相手選択には 30 秒の制限を設け、時間切れは不チャレンジ / 自動選択になります。+4 を出した人が前の色を持っていたかどうかは、判断前にネットワーク経由で漏れません。また、ゲームパッド使用時に色選択画面がキーボードの 1–4 表示のままになる問題を修正しました。方向キー / 左スティックで選択、A で決定、LB / RB でも切り替えでき、ゲームパッドのフォーカスには分かりやすいハイライトが表示されます。",
-        "バージョンは v1.11.0 です。Solstice LAN Host は v1.6.1 のままで更新不要です。プレイ中に変更した特殊ルールは次の対局から適用されます。新要素は簡体字中国語・English・日本語に対応しています。"
-      ]
-    }
-  },
-  {
-    version: "1.10.1", date: "2026-12-20",
-    title: { zh: "更新检查更稳了", en: "More reliable update checks", ja: "アップデート確認を改善" },
-    items: {
-      zh: [
-        "修复 GitHub 匿名 API 额度用尽（HTTP 403）时「检查更新」只会显示失败的问题：游戏仍先访问 Releases API；如果 API 受限、超时或返回异常，会自动改读 jsDelivr / raw.githubusercontent.com 上的官方 version.json 中的 releaseTag。",
-        "只有点击「检查更新」时才会访问这些地址；不自动轮询、不下载或执行任何文件。三条路径都失败时仍显示友好提示，内置公告与离线游玩不受影响。",
-        "房主程序 v1.6.1 同步加入相同的清单镜像回退；版本号升至 1.10.1 / 1.6.1。"
-      ],
-      en: [
-        "Fixed update checking showing an error when the anonymous GitHub API quota is exhausted (HTTP 403): the game still tries the Releases API first, then falls back to the official version.json on jsDelivr / raw.githubusercontent.com and reads its releaseTag when the API is rate-limited, times out or returns an error.",
-        "These addresses are only contacted after you click Check for updates. Nothing is polled, downloaded or executed automatically; when every path fails the friendly error remains, and offline play plus built-in notes are unaffected.",
-        "Solstice LAN Host v1.6.1 adds the same manifest-mirror fallback; versions are now 1.10.1 / 1.6.1."
-      ],
-      ja: [
-        "GitHub の匿名 API の利用枠が尽きた場合（HTTP 403）に「アップデートを確認」が失敗表示だけになる問題を修正しました。ゲームは Releases API を先に確認し、API の制限・タイムアウト・エラー時は jsDelivr / raw.githubusercontent.com 上の公式 version.json の releaseTag へ自動的にフォールバックします。",
-        "これらのアドレスへ接続するのは「アップデートを確認」をクリックしたときだけです。自動ポーリング・ダウンロード・実行は行いません。すべての経路が失敗した場合は従来どおり分かりやすいエラーを表示し、内蔵の更新情報とオフラインプレイはそのまま使えます。",
-        "Solstice LAN Host v1.6.1 にも同じマニフェストのミラー フォールバックを追加しました。バージョンは 1.10.1 / 1.6.1 です。"
-      ]
-    }
-  },
-  {
-    version: "1.10.0", date: "2026-12-20",
-    title: { zh: "热座同屏 · 全手柄支持", en: "Hotseat on one screen · Full gamepad support", ja: "ホットシート・ゲームパッド完全対応" },
-    items: {
-      zh: [
-        "新增「热座同屏」：2–4 位玩家轮流使用同一台设备，无需局域网。开局前把设备交给当前玩家，确认后才显示属于他的手牌，换人后旧手牌立刻从界面与辅助技术树中隐藏。",
-        "同一回合内摸到可出的牌或打出变色牌时仍由本人继续操作；回合交给下一位玩家时自动盖上传机遮罩，带玩家序号、姓名与「我是玩家 X，查看手牌」按钮。",
-        "热座对局不计入单机战绩、不写入单机存档；联机、快速双击出牌、拖动、键盘和原有单人模式全部保留。",
-        "新增完整手柄支持（标准映射：Xbox / DualSense / Switch Pro 等）：方向键或左摇杆浏览菜单与设置，A 确认、B 返回，Start 打开菜单 / 设置，View 打开规则书，LB/RB 翻规则页；游戏中方向键选牌、A 选中 / 打出、B 或 LT 摸牌、Y 或 RT 喊 UNO、X 保留所摸牌，LB/RB 切换手牌；设置滑块可用左右键调节。",
-        "按键提示更清楚：大厅、牌桌、变色 / 结算等弹窗与传机遮罩会显示对应按键徽标；在设置 → 操作方式中可切换「键盘 / 手柄」提示（键盘新增 K 保留所摸牌）。鼠标与触控始终启用，切换提示不会禁用手柄或键盘操作。",
-        "手柄只在连接时显示提示与顶栏徽标，不改变原有鼠标、触屏和键盘操作。房主程序现已同步提供简体中文 / English /日本語 界面。"
-      ],
-      en: [
-        "New Hotseat mode: 2–4 players share one device with no LAN needed. Before each turn, pass the device and confirm before that player's hand is revealed; when the turn moves on, the previous hand is removed from both the screen and the accessibility tree.",
-        "Drawing a playable card or playing a wild keeps the same player in control. Passing to the next player raises a privacy cover with player number, name and an “I'm ... — reveal my hand” button.",
-        "Hotseat games do not affect solo stats or the solo save. LAN, double-click to play, drag, keyboard and the original solo modes are all retained.",
-        "Full gamepad support (standard mapping: Xbox / DualSense / Switch Pro and similar): D-pad or left stick navigates menus and settings, A confirms, B goes back, Start opens the menu/settings, View opens the rulebook, LB/RB turn rulebook pages. In-game: D-pad picks a card, A selects/plays, B or LT draws, Y or RT calls UNO, X keeps the drawn card, LB/RB cycle the hand; settings sliders adjust with left/right.",
-        "Clearer key hints: the lobby, table, color/result dialogs and hotseat pass screen show matching keycaps. In Settings → Controls, switch between Keyboard and Gamepad hints (keyboard gains K to keep the drawn card). Mouse and touch stay available at all times; switching the hint display never disables gamepad or keyboard play.",
-        "A toast and top-bar badge show controller connection; mouse, touch and keyboard keep working as before. Solstice LAN Host is now available in Simplified Chinese, English and Japanese too."
-      ],
-      ja: [
-        "新モード「ホットシート」：2–4 人が LAN なしで 1 台の端末を交代で使えます。手番ごとに端末を渡し、確認後にそのプレイヤーの手札を表示します。次の手番に移ると、前の手札は画面とアクセシビリティツリーから即座に消えます。",
-        "引いたカードがプレイ可能な場合やワイルドを出した場合は同じプレイヤーが続けて操作します。次の人に移る時は番号・名前・「…です — 手札を表示」ボタン付きの受け渡し画面が出ます。",
-        "ホットシートの対戦はソロの戦績やセーブに影響しません。LAN、ダブルクリック、ドラッグ、キーボード、従来のソロモードはすべて残ります。",
-        "標準マッピングのゲームパッドに完全対応（Xbox / DualSense / Switch Pro など）：方向キーまたは左スティックでメニューと設定を移動、A で決定、B で戻る、Start でメニュー / 設定、View でルールブック、LB/RB でルールページ送り。対戦中は方向キーでカード選択、A で選択 / プレイ、B または LT でドロー、Y または RT で UNO、X で引いたカードをキープ、LB/RB で手札を切り替え。設定のスライダーは左右キーで調整できます。",
-        "操作ヒントを強化：ロビー、テーブル、色 / 結果ダイアログ、ホットシートの受け渡し画面に対応するキーキャップを表示します。設定 → 操作方式で「キーボード / ゲームパッド」のヒントを切り替え可能（キーボードでは K で引いたカードを保持）。マウスとタッチは常に使え、ヒントの切り替えでゲームパッドやキーボード操作が無効になることはありません。",
-        "コントローラー接続時は通知とトップバーのバッジを表示し、マウス・タッチ・キーボードも従来どおり使えます。Solstice LAN Host も簡体字中国語・English・日本語の3言語に対応しました。"
-      ]
-    }
-  },
-  {
-    version: "1.9.1", date: "2026-12-20",
-    title: { zh: "检查更新", en: "Check for updates", ja: "アップデートを確認" },
-    items: {
-      zh: [
-        "「更新公告」底部新增「检查更新」按钮：点击后查询 GitHub 上的最新正式版本，与当前版本逐段比较。",
-        "有新版本时会显示「前往下载」，点击在浏览器打开 GitHub Releases 页面；当前已是最新时也会明确提示。",
-        "检查更新只在你点击按钮时联网（访问 api.github.com 的公开 Releases 接口），不会自动下载、安装或执行任何文件；离线或检查失败时内置公告照常可看。"
-      ],
-      en: [
-        "A new Check for updates button sits at the bottom of What's new. Click it to ask GitHub for the latest stable release and compare it with your version.",
-        "When a newer version exists, Get the update opens the GitHub Releases page in your browser; if you're up to date, the panel says so.",
-        "The check only contacts the public GitHub Releases API (api.github.com) when you click. It never downloads, installs or runs files automatically; the built-in notes remain fully available offline."
-      ],
-      ja: [
-        "「更新情報」の下部に「アップデートを確認」ボタンを追加しました。クリックすると GitHub の最新安定版を取得し、現在の版と比較します。",
-        "新しい版がある場合は「ダウンロードへ」を表示し、ブラウザーで GitHub Releases を開きます。最新の場合は、そのことを表示します。",
-        "確認はボタンを押したときだけ公開 GitHub Releases API（api.github.com）へ接続します。ファイルの自動ダウンロード・インストール・実行は行いません。オフラインでも内蔵の更新情報は読めます。"
-      ]
-    }
-  },
-  {
-    version: "1.9.0", date: "2026-12-20",
-    title: { zh: "重连守护 · 双色署名 · 等待房间", en: "Reconnect care, colourful credits & a proper waiting room", ja: "再接続のぬくもり・彩りのクレジット・待機ルーム" },
-    items: {
-      zh: [
-        "牌桌左下角音乐署名改为两行：第一行「BGM: 曲名」，第二行「AUTHOR: 回梦小依」；两行都使用同款彩色渐变字。",
-        "新增「更新公告」按钮：顶栏的公告图标可随时打开，查看当前版本与往期更新；有新版本时图标出现小红点。",
-        "联机掉线重连：房主可在等待房间选择 5 / 10 / 15 / 20 秒的重连等待时间（默认 5 秒）。客人短暂掉线时座位保留、牌局计时与 AI 行动暂停，重连成功后回到原座位继续；超过等待时间才由 AI 接管。",
-        "多人对局结束后的「回到大厅」改为「回到等待房间」：保留房间、座位与聊天，可直接准备下一局；在等待房间仍可点「离开房间」退出回大厅。",
-        "游戏文件名带版本号（Solstice UNO v1.9.0.html）；房主程序 v1.5.0 支持重连令牌转发，也新增了更新公告。"
-      ],
-      en: [
-        "The lower-left music credit is now two lines: “BGM: track title” and “AUTHOR: 回梦小依”, both using the same colourful gradient text.",
-        "New What's new button: the announcement icon in the top bar opens the current and past release notes at any time; a red dot appears when a new version ships.",
-        "LAN reconnect grace: the host can pick a 5 / 10 / 15 / 20 second wait in the waiting room (default 5 s). If a guest briefly drops, their seat is held and the turn clock and AI are paused; a successful reconnect restores the same seat. Only after the grace expires does an AI take over.",
-        "After a multiplayer game, “Back to lobby” becomes “Back to waiting room”: the room, seats and chat stay put for the next game. “Leave room” in the waiting room still returns to the lobby.",
-        "The game filename now includes its version (Solstice UNO v1.9.0.html); LAN Host v1.5.0 forwards reconnect tokens and adds its own What's new dialog."
-      ],
-      ja: [
-        "左下の音楽クレジットを 2 行に変更：1 行目は「BGM: 曲名」、2 行目は「AUTHOR: 回梦小依」。どちらも同じカラフルなグラデーション文字です。",
-        "「更新情報」ボタンを追加：トップバーのアイコンから現在版と過去版のお知らせをいつでも確認できます。新しい版があると赤い点が表示されます。",
-        "LAN 再接続猶予：ホストは待機ルームで 5 / 10 / 15 / 20 秒の待機時間を選べます（既定 5 秒）。ゲストが一時的に切断すると席を確保し、ターンのタイマーと AI の行動を一時停止します。再接続に成功すれば同じ席で続行し、猶予を過ぎた場合のみ AI が引き継ぎます。",
-        "複数人対戦の終了後、「ロビーに戻る」は「待機ルームに戻る」に変更：ルーム・席・チャットを保ったまま次の対局に備えられます。待機ルームの「退出」で従来どおりロビーへ戻れます。",
-        "ゲームのファイル名にバージョンを含めました（Solstice UNO v1.9.0.html）。LAN Host v1.5.0 は再接続トークンを中継し、更新情報ダイアログも追加しました。"
-      ]
-    }
-  },
-  {
-    version: "1.8.0", date: "2026-12-20",
-    title: { zh: "联机聊天与房主踢人", en: "LAN chat and host kick", ja: "LAN チャットとホストによる追放" },
-    items: {
-      zh: [
-        "等待阶段房主可踢出真人客人；被踢客人会清空本次聊天并回到入口。",
-        "新增等待房间「房间聊天」、联机局内与单机局内「牌桌聊天」，以及未读徽标。",
-        "联机「连接地址」占位提示改为安全示例 ws://127.0.0.1:8080/ws，校验逻辑不变。"
-      ],
-      en: [
-        "Hosts can remove a human guest while waiting; the removed guest's chat is cleared and they return to the LAN entry screen.",
-        "New Room chat while waiting, Table chat for LAN and solo games, and an unread badge.",
-        "The manual connection placeholder is now ws://127.0.0.1:8080/ws; address validation is unchanged."
-      ],
-      ja: [
-        "待機中にホストが参加ゲストを追放できるようになりました。追放されたゲストはチャットが消去され、LAN 入口へ戻ります。",
-        "待機ルームの「ルームチャット」、LAN・ソロ対戦内の「テーブルチャット」、未読バッジを追加しました。",
-        "手動接続のプレースホルダーを安全な例 ws://127.0.0.1:8080/ws に変更しました（検証ルールは不変）。"
+      "ja": [
+        "Skylight の新しい見た目：ロビー、牌卓、手札、設定、ルールブック、各ダイアログを全面的に刷新しました。晴れ空の青、ガラス白、太陽の黄でキービジュアル、カード表・裏、アイコン、レイアウトを描き直し、スマートフォンと狭い画面にもあらためて対応しています。",
+        "BGM / AUTHOR のクレジットをトップバーのガラスカプセルと対局メニュー下部の固定領域に移動し、操作を覆うフロート表示をやめました。カラフルなグラデーション文字はそのままです。",
+        "山札が不足したときのペナルティ記録を修正しました。+2 / +4、積み重ねペナルティ、チャレンジ、UNO の宣言漏れは、固定の 2 枚・4 枚ではなく実際に引いた枚数を表示し、山札が空のときに引いたと誤表示しなくなります。3 言語の文言も更新しました。",
+        "手札が大量にあるときや積み重ねペナルティのあとに牌卓からはみ出す問題を修正しました。手札の間隔が利用可能な幅に合わせて縮まり、必要な場合は自動で密集表示に切り替わります。選択とプレイは従来どおり可能です。",
+        "ソロの AI 席やネットワーク以外の席に遅延バッジが表示される問題を修正しました。デバッグ用の高速モードはプレイヤーのセーブを書き込んだり消去したりせず、戦績も変更しません。ルールブック、3 つの特殊ルール、ホットシート、ゲームパッド、LAN 対戦はすべて維持されています。",
+        "アップデート確認を自動化しました。ゲームを開くたびに最新版をバックグラウンドで 1 回確認し、新しい版があれば更新情報ウィンドウを自動で表示して「ダウンロードへ」ボタンを出します。クリックしない限りダウンロードや実行は行いません。最新版の場合やオフライン時はプレイを邪魔せず、更新情報内の手動確認も引き続き使えます。"
       ]
     }
   }
@@ -8381,7 +8331,29 @@ async function fetchUpdateJson(url, headers, timeoutMs) {
     clearTimeout(timer);
   }
 }
-async function checkSolsticeUpdates() {
+function maybePromptAutoUpdate() {
+  if (!autoUpdatePending || autoUpdatePromptShown) return;
+  if (ui.screen === "game" || ui.introActive || ui.modalStack.length > 0) return;
+  autoUpdatePromptShown = true;
+  autoUpdatePending = false;
+  try { newsMarkSeen(); } catch (err) { /* ignore */ }
+  if (typeof openModal === "function") openModal("modal-news", { dismissible: true });
+}
+function queueAutoUpdatePrompt() {
+  autoUpdatePending = true;
+  if (autoUpdatePromptTimer) return;
+  autoUpdatePromptTimer = setInterval(function () {
+    if (!autoUpdatePending) { clearInterval(autoUpdatePromptTimer); autoUpdatePromptTimer = null; return; }
+    maybePromptAutoUpdate();
+  }, 500);
+}
+function checkSolsticeUpdatesOnBoot() {
+  if (autoUpdateBootStarted) return;
+  autoUpdateBootStarted = true;
+  checkSolsticeUpdates({ automatic: true });
+}
+async function checkSolsticeUpdates(opts) {
+  opts = opts || {};
   if (newsUpdateState && newsUpdateState.status === "checking") return;
   newsUpdateState = { status: "checking", latest: "", url: "" };
   refreshNewsUpdateBar();
@@ -8423,6 +8395,15 @@ async function checkSolsticeUpdates() {
     try { console.warn("Solstice update check failed:", err); } catch (e) { /* ignore */ }
   }
   refreshNewsUpdateBar();
+  if (opts.automatic && newsUpdateState.status === "available") {
+    if (ui.modalStack.some(function (m) { return m.id === "modal-news"; })) {
+      autoUpdatePromptShown = true;
+      autoUpdatePending = false;
+    } else {
+      queueAutoUpdatePrompt();
+      maybePromptAutoUpdate();
+    }
+  }
 }
 function renderNewsCard() {
   if (!hasModal("modal-news")) return;
@@ -9330,6 +9311,7 @@ function handleAction(action, el) {
       break;
     case "open-news":
       newsMarkSeen();
+      autoUpdatePending = false;
       openModal("modal-news", { dismissible: true });
       break;
     case "close-news":
@@ -10145,7 +10127,7 @@ function playerLatencyMs(player, seat) {
   return lanLatencyForPeer(player.peerId);
 }
 function latencyBadgeSeatHTML(seat) {
-  if (!state || !state.players[seat]) return "";
+  if (!state || !state.network || !state.players[seat]?.isHuman) return "";
   return latencyBadgeOuter('data-latency-seat="' + seat + '"', playerLatencyMs(state.players[seat], seat));
 }
 function refreshLatencyUI() {
@@ -11832,6 +11814,7 @@ function init() {
   renderAll();
   Lan.init();
   if (typeof Gamepad !== "undefined" && Gamepad.init) Gamepad.init();
+  setTimeout(checkSolsticeUpdatesOnBoot, 650);
   setInterval(function () { if (typeof renderReconnectUI === "function") renderReconnectUI(); }, 250);
   if (ui.debug) {
     setupDebug();

@@ -11,14 +11,14 @@
     "manifestUrl": "https://raw.githubusercontent.com/Okbackv/Solstice-UNO/main/version.json",
     "releaseDownloadBase": "https://github.com/Okbackv/Solstice-UNO/releases/download/"
   },
-  "releaseTag": "v1.11.0",
-  "releasedAt": "2026-12-20",
+  "releaseTag": "v1.12.0",
+  "releasedAt": "2026-12-27",
   "game": {
-    "version": "1.11.0",
-    "file": "Solstice UNO v1.11.0.html",
-    "releaseAsset": "Solstice.UNO.v1.11.0.html",
-    "size": 7061156,
-    "sha256": "89cf8dad3d10b4b33ee3e1d385dcf424f835ccc8cb18b03f7fdcc411a42b33c3"
+    "version": "1.12.0",
+    "file": "Solstice UNO v1.12.0.html",
+    "releaseAsset": "Solstice.UNO.v1.12.0.html",
+    "size": 7066765,
+    "sha256": "89ae41cc3d2e863a324218cf4c3aeb3f4fd9fa9ccc848b62067746da6e103c88"
   },
   "host": {
     "version": "1.6.1",
@@ -29,7 +29,7 @@
   },
   "survey": "https://v.wjx.cn/vm/YYHQQ9v.aspx",
   "updateChecker": {
-    "game": "GitHub Releases latest (tag_name vs APP_VERSION); manual check in What's new; falls back to jsDelivr / raw version.json releaseTag on API failure",
+    "game": "Automatic background check once on every launch (GitHub Releases latest, falls back to jsDelivr / raw version.json releaseTag); opens update-notes popup when newer; manual re-check remains",
     "host": "GitHub Contents API -> version.json host.version; manual check in What's new window"
   }
 }

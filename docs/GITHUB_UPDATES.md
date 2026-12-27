@@ -9,7 +9,7 @@
 | 仓库 | `Okbackv/Solstice-UNO`（公开） |
 | 地址 | https://github.com/Okbackv/Solstice-UNO |
 | 默认分支 | `main` |
-| 游戏版本 | `1.11.0`（`APP_VERSION`；房主仍为 `1.6.1`） |
+| 游戏版本 | `1.12.0`「Skylight」（`APP_VERSION`；房主仍为 `1.6.1`） |
 | 房主程序版本 | `1.6.1`（exe 版本；界面支持中文 / EN / 日本語） |
 | 许可证 | MIT，覆盖仓库全部内容（含 `BGM/` 源 MP3 与 `previews/` 截图） |
 | 常驻问卷 | https://v.wjx.cn/vm/YYHQQ9v.aspx |
@@ -31,9 +31,9 @@
 
 ## 2. 已实现的更新检查
 
-### 游戏（`Solstice UNO v1.10.1.html`）
+### 游戏（`Solstice UNO v1.12.0.html`）
 
-- 入口：「更新公告」弹窗底部的「检查更新」栏（三语：检查更新 / Check for updates / アップデートを確認）。
+- **v1.12.0 自动检查**：每次打开游戏约 650ms 后在后台调用一次 `checkSolsticeUpdates({automatic:true})`，每个页面会话仅一次；仍先请求下面的 Releases API，失败再走镜像。发现比 `APP_VERSION` 新的版本时自动打开「更新公告」弹窗（顶部显示发现新版本与前往下载），关闭后不重复弹、不重复请求；在游戏中或已有弹窗时排队到空闲后弹。已是最新 / 离线 / 全部失败时静默。公告底部的「检查更新」按钮仍可手动再次检查（三语：检查更新 / Check for updates / アップデートを確認）。
 - 用户点击后：先 `fetch("https://api.github.com/repos/Okbackv/Solstice-UNO/releases/latest", { headers: { Accept: "application/vnd.github+json" }, cache: "no-store" })`，12 秒超时。
 - **v1.10.1 回退**：API 返回 HTTP 403（匿名额度耗尽，60 次/小时/IP）、超时、非 2xx 或格式异常时，依次读取 jsDelivr CDN 与 raw.githubusercontent.com 上的官方 `version.json`（每个最多 9 秒，带时间戳），取其中的 `releaseTag`（缺省用 `game.version`）参与同样的版本比较；回退成功时「前往下载」指向 `https://github.com/Okbackv/Solstice-UNO/releases/latest`。三条路径都失败才显示友好错误。
 - 读取 `tag_name`，去掉前缀 `v` 后与 `APP_VERSION` 按数字段逐段比较：
@@ -66,6 +66,7 @@
 
 ## 4. 开发验证记录
 
+- **v1.12.0「Skylight」**：用户提供的 Skylight 原稿不改，复制为正式版并更新版本 / 单版本三语公告 / 自动更新 / 文档。jsdom 回归 17 / 17（含 720 局模糊测试）、自动更新 9 / 9、UI 兼容 6 / 6、v1.6.1 headless 真实中继与 HTTP 字节校验通过；最终 HTML 7,066,765 字节，SHA-256 `89ae41cc3d2e863a324218cf4c3aeb3f4fd9fa9ccc848b62067746da6e103c88`；房主仍为 v1.6.1。预览仅 lobby / game 由用户截图重制，其余为历史截图；未实机测试手柄。
 - **v1.11.0**：游戏新增三项特色功能、8 页三语规则书、方向键焦点与手柄选色修复；房主 v1.6.1 未改。引擎断言 27 / 27、UI / DOM 断言 9 / 9（jsdom + 模拟布局）、模糊测试 720 局、真实 v1.6.1 headless 中继双客户端验证（开关同步、客人只读、质疑 / 不质疑、7 换牌目标与视图脱敏）均通过。最终 HTML 7,061,156 字节，SHA-256 `89cf8dad3d10b4b33ee3e1d385dcf424f835ccc8cb18b03f7fdcc411a42b33c3`；未做实机手柄 / 真实浏览器渲染截图。检查更新逻辑沿用 v1.10.1 / v1.6.1 的回退方案。
 - 游戏（Edge，预览副本）：真实请求 `api.github.com` 的 Releases latest 返回 `v1.9.0`；测试副本 `APP_VERSION=1.8.0` 显示「发现新版本 v1.9.0」与「前往下载」；当前版 `1.9.1` 显示「已是最新版本（v1.9.0）」；用拒绝的 `fetch` 模拟离线，显示「暂时无法检查更新，请稍后再试。」且公告正常可见。
 - 房主程序 v1.5.1：通过本地 HTTP 清单（`SOLSTICE_UPDATE_MANIFEST_URL`）验证 `host.version=1.5.1` → 「当前已是最新版本（Solstice LAN Host v1.5.1）。」；`host.version=1.5.2` / `releaseTag=v1.9.2` → 「发现新版本 Solstice LAN Host v1.5.2！」询问打开 Releases；本机默认 HTTPS 受 OS TLS 限制时的失败处理路径亦经实际点击验证。界面截图见 [`previews/lan-host-news.png`](../previews/lan-host-news.png)。

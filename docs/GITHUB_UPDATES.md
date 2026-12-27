@@ -34,13 +34,13 @@
 ### 游戏（`Solstice UNO v1.12.0.html`）
 
 - **v1.12.0 自动检查**：每次打开游戏约 650ms 后在后台调用一次 `checkSolsticeUpdates({automatic:true})`，每个页面会话仅一次；仍先请求下面的 Releases API，失败再走镜像。发现比 `APP_VERSION` 新的版本时自动打开「更新公告」弹窗（顶部显示发现新版本与前往下载），关闭后不重复弹、不重复请求；在游戏中或已有弹窗时排队到空闲后弹。已是最新 / 离线 / 全部失败时静默。公告底部的「检查更新」按钮仍可手动再次检查（三语：检查更新 / Check for updates / アップデートを確認）。
-- 用户点击后：先 `fetch("https://api.github.com/repos/Okbackv/Solstice-UNO/releases/latest", { headers: { Accept: "application/vnd.github+json" }, cache: "no-store" })`，12 秒超时。
+- 自动触发（v1.12.0 每次打开一次）或用户手动点击后：先 `fetch("https://api.github.com/repos/Okbackv/Solstice-UNO/releases/latest", { headers: { Accept: "application/vnd.github+json" }, cache: "no-store" })`，12 秒超时。
 - **v1.10.1 回退**：API 返回 HTTP 403（匿名额度耗尽，60 次/小时/IP）、超时、非 2xx 或格式异常时，依次读取 jsDelivr CDN 与 raw.githubusercontent.com 上的官方 `version.json`（每个最多 9 秒，带时间戳），取其中的 `releaseTag`（缺省用 `game.version`）参与同样的版本比较；回退成功时「前往下载」指向 `https://github.com/Okbackv/Solstice-UNO/releases/latest`。三条路径都失败才显示友好错误。
 - 读取 `tag_name`，去掉前缀 `v` 后与 `APP_VERSION` 按数字段逐段比较：
   - 远程较新 → 状态「发现新版本 v…」并显示「前往下载」按钮，`target="_blank"` 打开 GitHub Release 页面（只接受 `https://github.com/Okbackv/Solstice-UNO/releases…`）。
   - 远程相同或较旧 → 「已是最新版本（v…）」。
   - 离线 / 超时 / 非 2xx / 返回格式异常 → 「暂时无法检查更新，请稍后再试。」，内置公告照常可看。
-- 只有点击时联网；不自动检查、不自动下载、不自动安装或执行任何文件；不加载外部脚本、样式、字体或图片。唯一常驻外链仍是公告底部的问卷 `<a href>`。
+- 游戏 v1.12.0 每次打开自动联网一次（之后仅在玩家手动点击「检查更新」时联网）；不自动下载、不自动安装或执行任何文件；不加载外部脚本、样式、字体或图片。唯一常驻超链接仍是公告底部的问卷 `<a href>`。房主 v1.6.1 未改，仍只在点击检查更新时联网。
 
 ### 房主程序（`SolsticeLanHost v1.6.1.exe`）
 
